@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { GA_MEASUREMENT_ID } from "@/lib/dataLayer";
+import { GA_MEASUREMENT_ID } from "@/lib/analyticsConstants";
 
 interface GoogleAnalyticsTagProps {
   /**

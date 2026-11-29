@@ -5,8 +5,12 @@
  * Pushes structured analytics events to window.dataLayer without overwriting.
  */
 
-export const GA_MEASUREMENT_ID = "G-NQQHZHFNKZ";
-export const PENDING_ONBOARDING_ANALYTICS_KEY = "audiment_pending_onboarding_complete";
+import {
+  GA_MEASUREMENT_ID,
+  PENDING_ONBOARDING_ANALYTICS_KEY,
+} from "@/lib/analyticsConstants";
+
+export { GA_MEASUREMENT_ID, PENDING_ONBOARDING_ANALYTICS_KEY };
 
 declare global {
   interface Window {

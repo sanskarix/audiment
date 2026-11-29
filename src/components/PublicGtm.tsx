@@ -4,8 +4,7 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useConsent } from "@/components/ConsentProvider";
 import { isPublicAnalyticsRoute } from "@/lib/dataLayer";
-
-const GTM_ID = "GTM-TGWKM9RM";
+import { GTM_ID } from "@/lib/analyticsConstants";
 
 export function PublicGtm() {
   const pathname = usePathname();

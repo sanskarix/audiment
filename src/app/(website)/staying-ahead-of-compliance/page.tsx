@@ -1,9 +1,8 @@
 import SeoContentPage from '@/components/seo/SeoContentPage'
 
 export const metadata = {
-  title: 'Staying Ahead of Compliance Across Locations: Proactive Audit Systems',
-  description:
-    'How multi-unit operations maintain continuous regulatory readiness for FDA, HACCP, OSHA, and FSSAI. Replace frantic audit prep with automated proof.',
+  title: { absolute: 'Staying Ahead of Multi-Location Compliance | Audiment' },
+  description: 'Move from reactive pre-audit scrambles to continuous compliance across every branch using scheduled checks, live photo proof, and 48-hour CAPAs.',
   alternates: {
     canonical: 'https://audiment.in/staying-ahead-of-compliance',
   },

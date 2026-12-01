@@ -2,9 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs AuditBoard | Full 2026 Comparison",
-  description: "Evaluating Audiment vs AuditBoard? Compare frontline physical store audits vs corporate financial SOX GRC, live camera proof vs desktop testing, and per-location vs enterprise licensing.",
+  title: 'Audiment vs AuditBoard | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs AuditBoard? Compare frontline physical store audits vs corporate financial SOX GRC, live camera proof vs desktop testing.',
   path: "/compare/audiment-vs-auditboard",
+  noIndex: true,
 })
 
 export default function CompareAuditboard() {

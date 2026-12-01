@@ -2,9 +2,8 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Restaurant Audit Software for Multi-Location Chains & QSRs | Audiment',
-  description:
-    'Manage restaurant audits across every kitchen with verifiable photo proof, GPS tracking, automated corrective action workflows, and head-office visibility.',
+  title: 'Restaurant Audit Software for Multi-Unit Chains',
+  description: 'Manage restaurant hygiene, safety, and brand audits across every kitchen with live photo proof, GPS tracking, and automated corrective actions.',
   path: '/solutions/restaurant-audit-software',
   keywords: [
     'restaurant audit software',

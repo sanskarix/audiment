@@ -2,9 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Corrective Action Software (CAPA) | 48-Hour SLAs & Photo Proof | Audiment',
-  description:
-    'Convert failed audit checks into owned corrective actions with 48-hour deadlines, automated deadline reminders, photo verification, and corporate escalation.',
+  title: 'Corrective Action Software (CAPA) | 48h SLAs',
+  description: 'Turn failed audit checks into assigned remediation tasks with 48-hour deadlines, automated reminders, mandatory photo proof, and escalation alerts.',
   path: '/platform/corrective-actions',
   keywords: [
     'corrective action software',

@@ -2,9 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs Veeva Vault Quality | Full 2026 Comparison",
-  description: "Evaluating Audiment vs Veeva Vault Quality? Compare frontline physical store audits vs pharmaceutical GxP eQMS, mobile live camera proof vs clinical batch records, and per-location pricing.",
+  title: 'Audiment vs Veeva Vault Quality | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs Veeva Vault Quality? Compare frontline physical store audits vs pharmaceutical GxP eQMS, mobile live camera proof vs clinical batch.',
   path: "/compare/audiment-vs-veeva-vault",
+  noIndex: true,
 })
 
 export default function CompareVeevaVault() {

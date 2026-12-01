@@ -2,9 +2,8 @@ import { buildPageMeta } from '@/lib/seo';
 import PricingClient from '@/components/website/PricingClient';
 
 export const metadata = buildPageMeta({
-  title: 'Pricing | Audiment — Multi-Location Audit Software',
-  description:
-    'Transparent audit management software pricing: Free forever for 1 location (3 auditors, 25 audits/mo) or custom Pro pricing per location with unlimited users, 48-hour CAPA SLAs, and zero per-seat fees.',
+  title: 'Pricing | Audiment Audit Management Software',
+  description: 'Free forever for 1 location (3 auditors, 25 audits/mo). Flat per-location Pro pricing with unlimited users, unlimited audits, and 48-hour CAPA SLAs.',
   path: '/pricing',
   keywords: [
     'audiment pricing',

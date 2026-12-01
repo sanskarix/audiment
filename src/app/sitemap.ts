@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://audiment.in/use-cases/audit-checklist-software', changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://audiment.in/use-cases/inspection-management-software', changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://audiment.in/use-cases/multi-location-compliance', changeFrequency: 'monthly', priority: 0.7 },
-    // Comparisons
+    // Frontline & Multi-Unit Comparisons (off-ICP GRC/QMS pages are noindex)
     { url: 'https://audiment.in/compare', changeFrequency: 'weekly', priority: 0.8 },
     { url: 'https://audiment.in/compare/audiment-vs-safetyculture', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/compare/audiment-vs-goaudits', changeFrequency: 'monthly', priority: 0.8 },
@@ -60,22 +60,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://audiment.in/compare/audiment-vs-fluix', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/compare/audiment-vs-fulcrum', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/compare/audiment-vs-myfieldaudits', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-auditboard', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-hyperproof', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-sap-audit-management', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-teammate', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-diligent-highbond', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-onspring', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-logicgate', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-metricstream', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-resolver', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-fastpath', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-firstify', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-qt9-qms', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-greenlight-guru', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-veeva-vault', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-compliancequest', changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://audiment.in/compare/audiment-vs-mastercontrol', changeFrequency: 'monthly', priority: 0.8 },
     // Platform features
     { url: 'https://audiment.in/platform/proof-based-audits', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/platform/issue-tracking', changeFrequency: 'monthly', priority: 0.8 },
@@ -94,10 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://audiment.in/fda-audit-software', changeFrequency: 'monthly', priority: 0.9 },
     { url: 'https://audiment.in/fssai-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/healthcare-audit-software', changeFrequency: 'monthly', priority: 0.8 },
-    // Legal (indexed but low priority)
-    { url: 'https://audiment.in/privacy-policy', changeFrequency: 'yearly', priority: 0.2 },
-    { url: 'https://audiment.in/cookie-policy', changeFrequency: 'yearly', priority: 0.2 },
-    { url: 'https://audiment.in/terms-of-service', changeFrequency: 'yearly', priority: 0.2 },
+    { url: 'https://audiment.in/pricing', changeFrequency: 'monthly', priority: 0.8 },
     ...docUrls,
     ...blogUrls,
   ]

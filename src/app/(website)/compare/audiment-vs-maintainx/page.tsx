@@ -2,9 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MaintainX: Frontline Store Audits vs CMMS Machine Work Orders',
-  description:
-    'Comparing Audiment vs MaintainX? Contrast store operational compliance & food safety against equipment maintenance & spare parts tracking. Real pricing, scoring engines, and CAPA.',
+  title: 'Audiment vs MaintainX | 2026 Comparison',
+  description: 'Comparing Audiment vs MaintainX? Contrast store operational compliance & food safety against equipment maintenance & spare parts tracking.',
   path: '/compare/audiment-vs-maintainx',
 })
 

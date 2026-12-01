@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs SAP Audit Management: Store Floor Audits vs SAP ERP Internal Audit',
-  description:
-    'Comparing Audiment vs SAP Audit Management? Contrast frontline physical store audits & food safety with S/4HANA ERP internal audit workpapers and financial ledger controls.',
+  title: 'Audiment vs SAP Audit Management | 2026 Comparison',
+  description: 'Comparing Audiment vs SAP Audit Management? Contrast frontline physical store audits & food safety with S/4HANA ERP internal audit workpapers and financial.',
   path: '/compare/audiment-vs-sap-audit-management',
+  noIndex: true,
 })
 
 export default function CompareSapAuditManagement() {

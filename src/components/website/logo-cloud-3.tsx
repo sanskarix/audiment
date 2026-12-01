@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { InfiniteSlider } from "@/components/ui/infinite-slider";
 import { cn } from "@/lib/utils";
 
 export type Logo = {
@@ -110,9 +109,9 @@ export function LogoCloud({ className, logos = clientLogos, ...props }: LogoClou
         WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
       }}
     >
-      <InfiniteSlider gap={64} reverse duration={30} durationOnHover={50}>
-        {[...logos, ...logos].map((logo, idx) => (
-          <div key={`logo-${logo.alt}-${idx}`} className="logo-cloud-item">
+      <div className="flex w-max shrink-0 items-center animate-[marquee_30s_linear_infinite] hover:[animation-play-state:paused]">
+        {[...logos, ...logos, ...logos, ...logos].map((logo, idx) => (
+          <div key={`logo-${logo.alt}-${idx}`} className="logo-cloud-item mr-16 shrink-0">
             <img
               alt={logo.alt}
               className={cn(
@@ -123,11 +122,12 @@ export function LogoCloud({ className, logos = clientLogos, ...props }: LogoClou
               width={logo.width || 120}
               style={logo.style}
               loading="lazy"
+              decoding="async"
               src={logo.src}
             />
           </div>
         ))}
-      </InfiniteSlider>
+      </div>
     </div>
   );
 }

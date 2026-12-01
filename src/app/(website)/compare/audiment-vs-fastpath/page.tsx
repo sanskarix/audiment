@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Fastpath: Frontline Store Audits vs ERP Segregation of Duties (SOD)',
-  description:
-    'Comparing Audiment vs Fastpath? Contrast physical frontline store audits & food safety with ERP user access controls, Segregation of Duties (SOD) conflicts, and SOX IT testing.',
+  title: 'Audiment vs Fastpath | 2026 Comparison',
+  description: 'Comparing Audiment vs Fastpath? Contrast physical frontline store audits & food safety with ERP user access controls, Segregation of Duties (SOD) conflicts.',
   path: '/compare/audiment-vs-fastpath',
+  noIndex: true,
 })
 
 export default function CompareFastpath() {

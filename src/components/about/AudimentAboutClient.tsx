@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Header } from '@/components/website/Header';
 import { Footer } from '@/components/website/Footer';
 import { observeDotBorderButtons } from '@/lib/dotBorder';
 import { observeAnimations } from '@/lib/animations';
-import { initCalEmbed, getCalAttributes } from '@/lib/cal';
+import { initCalEmbed } from '@/lib/cal';
 
 // ─── Inline SVG helper & Icons for visual presentation ─────────────────────────
 
@@ -49,42 +48,6 @@ const I = {
   wrench: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z',
 };
 
-// ─── Motion helpers ─────────────────────────────────────────────────────────────
-
-const fadeUp: any = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.215, 0.61, 0.355, 1] },
-  },
-};
-
-const stagger = (delay = 0.08): any => ({
-  hidden: {},
-  visible: { transition: { staggerChildren: delay } },
-});
-
-const InView: React.FC<{
-  children: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-  amount?: number;
-  immediate?: boolean;
-}> = ({ children, className, style, amount = 0.08, immediate = false }) => (
-  <motion.div
-    initial="hidden"
-    animate={immediate ? 'visible' : undefined}
-    whileInView={immediate ? undefined : 'visible'}
-    viewport={{ once: true, amount }}
-    variants={fadeUp}
-    className={className}
-    style={style}
-  >
-    {children}
-  </motion.div>
-);
-
 export function AudimentAboutClient() {
   useEffect(() => {
     observeDotBorderButtons();
@@ -100,46 +63,38 @@ export function AudimentAboutClient() {
       <main id="top">
         {/* ── § Hero Section (Verbatim Copy from Git) ── */}
         <section className="aud-hero">
-          <InView immediate>
-            <h1>About <span className="muted">Audiment</span></h1>
-            <p>
-              Audit management software for multi-location businesses.
-            </p>
-          </InView>
+          <h1>About <span className="muted">Audiment</span></h1>
+          <p>
+            Audit management software for multi-location businesses.
+          </p>
         </section>
 
         {/* ── § Problem Section (Verbatim Headings & Paragraphs from Git) ── */}
         <section className="aud-about-section patterned" style={{ paddingTop: '96px', paddingBottom: '96px' }}>
           <div className="aud-inner">
-            <motion.div
-              className="aud-about-duo-grid"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
-              variants={stagger(0.12)}
-            >
+            <div className="aud-about-duo-grid">
               {/* Card 1 */}
-              <motion.div className="aud-about-duo-col aud-about-prose" variants={fadeUp}>
+              <div className="aud-about-duo-col aud-about-prose">
                 <h2>Why multi-location operations break as they scale</h2>
                 <p>
-                  When you had one or two locations, you could see everything yourself. At 20 or 200, you can't. Standards drift, managers self-report, issues stay hidden, and problems surface too late.
+                  When you had one or two locations, you could see everything yourself. At 20 or 200, you can&apos;t. Standards drift, managers self-report, issues stay hidden, and problems surface too late.
                 </p>
                 <p>
-                  The companies that maintain quality consistency at scale don't do it through more oversight or more reports. They do it by building execution systems that verify standards are being met, not trust-based systems that assume they are.
+                  The companies that maintain quality consistency at scale don&apos;t do it through more oversight or more reports. They do it by building execution systems that verify standards are being met, not trust-based systems that assume they are.
                 </p>
-              </motion.div>
+              </div>
 
               {/* Card 2 */}
-              <motion.div className="aud-about-duo-col aud-about-prose" variants={fadeUp}>
+              <div className="aud-about-duo-col aud-about-prose">
                 <h2>Why self-reporting fails in distributed teams</h2>
                 <p>
-                  A completed checklist doesn't prove a standard was actually met. Without photo evidence and tracked follow-through, reports can look healthy while quality is slipping. This isn't a motivation problem; it is a system problem.
+                  A completed checklist doesn&apos;t prove a standard was actually met. Without photo evidence and tracked follow-through, reports can look healthy while quality is slipping. This isn&apos;t a motivation problem; it is a system problem.
                 </p>
                 <p>
                   Under shift pressure, managers make rational short-term decisions. They complete audits from memory. They mark checks done that they believe were done. Over weeks and months, these small inaccuracies compound into a significant gap between reported performance and actual performance.
                 </p>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -153,49 +108,43 @@ export function AudimentAboutClient() {
               </p>
             </div>
 
-            <motion.div
-              className="aud-solution-cards"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.08 }}
-              variants={stagger()}
-            >
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+            <div className="aud-solution-cards">
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.camera} size={20} /></div>
                 <h3>Proof-based audits:</h3>
                 <p>Critical checks require photo or video evidence before they can be marked complete.</p>
-              </motion.div>
+              </div>
 
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.alertTriangle} size={20} /></div>
                 <h3>Issue tracking:</h3>
-                <p>Failed standards become tracked issues so you can see what's broken and where.</p>
-              </motion.div>
+                <p>Failed standards become tracked issues so you can see what&apos;s broken and where.</p>
+              </div>
 
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.check} size={20} /></div>
                 <h3>Corrective actions:</h3>
                 <p>Every failure becomes an assigned task with a deadline and proof of closure.</p>
-              </motion.div>
+              </div>
 
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.trendingDown} size={20} /></div>
                 <h3>Trend detection:</h3>
                 <p>See which locations keep scoring low and where the same issues keep recurring.</p>
-              </motion.div>
+              </div>
 
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.wifi} size={20} /></div>
                 <h3>Offline audits:</h3>
                 <p>Audits run offline and sync automatically when the device reconnects.</p>
-              </motion.div>
+              </div>
 
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.mapPin} size={20} /></div>
                 <h3>Geo-verification:</h3>
                 <p>Confirm that auditors were physically on-site when audits were completed.</p>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Verbatim Links Paragraph from Git */}
             <div className="aud-about-clean-context" style={{ textAlign: 'center', marginTop: '40px' }}>
@@ -209,59 +158,43 @@ export function AudimentAboutClient() {
         {/* ── § Who It Is For Section (Verbatim Copy from Git) ── */}
         <section className="aud-about-section">
           <div className="aud-inner">
-            <InView>
-              <div className="aud-head--center" style={{ marginBottom: '48px' }}>
-                <h2>Who it is for</h2>
-              </div>
-            </InView>
+            <div className="aud-head--center" style={{ marginBottom: '48px' }}>
+              <h2>Who it is for</h2>
+            </div>
 
-            <motion.div
-              className="aud-solution-cards"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.08 }}
-              variants={stagger(0.1)}
-            >
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+            <div className="aud-solution-cards">
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.building2} size={20} /></div>
                 <p>
-                  Audiment is built for founders and operations teams who run multi-location businesses and need to know what's actually happening on the ground.
+                  Audiment is built for founders and operations teams who run multi-location businesses and need to know what&apos;s actually happening on the ground.
                 </p>
-              </motion.div>
+              </div>
 
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.users} size={20} /></div>
                 <p>
-                  The strongest fit is businesses with 10 to 500+ locations that can't rely on paper checklists and WhatsApp threads to maintain standards.
+                  The strongest fit is businesses with 10 to 500+ locations that can&apos;t rely on paper checklists and WhatsApp threads to maintain standards.
                 </p>
-              </motion.div>
+              </div>
 
-              <motion.div className="aud-solution-card" variants={fadeUp}>
+              <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.shield} size={20} /></div>
                 <p>
-                  Operations leaders, area managers, quality teams, and compliance managers use Audiment to standardize what gets audited, verify that it's actually done, and close issues before they escalate.
+                  Operations leaders, area managers, quality teams, and compliance managers use Audiment to standardize what gets audited, verify that it&apos;s actually done, and close issues before they escalate.
                 </p>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* ── § Industries Served Section (Verbatim Copy from Git) ── */}
         <section id="use-cases" className="aud-about-section patterned" style={{ paddingTop: '96px', paddingBottom: '96px' }}>
           <div className="aud-inner">
-            <InView>
-              <div className="aud-solution-header" style={{ marginBottom: '40px' }}>
-                <h2>Industries served</h2>
-              </div>
-            </InView>
+            <div className="aud-solution-header" style={{ marginBottom: '40px' }}>
+              <h2>Industries served</h2>
+            </div>
 
-            <motion.div
-              className="aud-about-industry-grid"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.06 }}
-              variants={stagger(0.06)}
-            >
+            <div className="aud-about-industry-grid">
               {[
                 { title: 'Quick service restaurants (QSR) and restaurant chains', icon: I.utensils },
                 { title: 'Retail chains and multi-store operations', icon: I.shoppingBag },
@@ -273,44 +206,38 @@ export function AudimentAboutClient() {
                 { title: 'Logistics, warehousing, and supply chain networks', icon: I.truck },
                 { title: 'Automotive dealerships and service operations', icon: I.wrench },
               ].map((item) => (
-                <motion.div key={item.title} className="aud-about-industry-card" variants={fadeUp}>
+                <div key={item.title} className="aud-about-industry-card">
                   <div className="aud-card-icon">
                     <SVG d={item.icon} size={18} />
                   </div>
                   <h3>{item.title}</h3>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
 
         {/* ── § Built by Asellus LLP & Get in Touch (Verbatim Copy from Git) ── */}
         <section id="comparison" className="aud-about-section" style={{ paddingTop: '100px', paddingBottom: '160px' }}>
           <div className="aud-inner">
-            <motion.div
-              className="aud-about-footer-info-grid"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.08 }}
-              variants={stagger()}
-            >
+            <div className="aud-about-footer-info-grid">
               {/* Built by Asellus LLP */}
-              <motion.div className="aud-about-info-col" variants={fadeUp}>
+              <div className="aud-about-info-col">
                 <h2>Built by Asellus LLP</h2>
                 <p>
                   Audiment is developed by Asellus, providing operational audit and compliance software for distributed and multi-location businesses worldwide. The platform runs in any mobile browser with no app download required, designed for field teams who need to run audits quickly and reliably across physical locations.
                 </p>
-              </motion.div>
+              </div>
 
               {/* Get in touch */}
-              <motion.div className="aud-about-info-col" variants={fadeUp}>
+              <div className="aud-about-info-col">
                 <h2>Get in touch</h2>
                 <p>
                   For inquiries, demos, or partnership discussions:<br />
                   <strong>Email:</strong> <a href="mailto:hello@audiment.in" className="aud-contact-email-link">hello@audiment.in</a>
                 </p>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </section>
       </main>

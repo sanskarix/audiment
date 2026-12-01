@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { getCalAttributes, CalServiceType } from '@/lib/cal';
 
 interface FooterProps {
@@ -149,11 +148,8 @@ export const Footer: React.FC<FooterProps> = ({ service = 'demo', hideCta = fals
         </div>
 
         {/* Screen-Wide Brand Section with Glowing Hollow Text */}
-        <motion.div
+        <div
           className="footer-brand-wrap"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.3 }}
           onClick={scrollToTop}
           title="Scroll to top"
           role="button"
@@ -166,24 +162,11 @@ export const Footer: React.FC<FooterProps> = ({ service = 'demo', hideCta = fals
           }}
         >
           <div className="footer-brand-inner">
-            <motion.span
-              className="hollow-brand-text"
-              variants={{
-                hidden: {
-                  webkitTextStrokeColor: 'rgba(255, 255, 255, 0.14)',
-                  filter: 'drop-shadow(0 0 0px rgba(255, 84, 0, 0))',
-                },
-                visible: {
-                  webkitTextStrokeColor: 'rgba(255, 84, 0, 0.65)',
-                  filter: 'drop-shadow(0 0 28px rgba(255, 84, 0, 0.35))',
-                  transition: { duration: 1.4, ease: [0.215, 0.61, 0.355, 1] as any },
-                },
-              }}
-            >
+            <span className="hollow-brand-text">
               AUDIMENT
-            </motion.span>
+            </span>
           </div>
-        </motion.div>
+        </div>
       </footer>
     </>
   );

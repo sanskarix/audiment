@@ -2,8 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'HACCP Audit Software | Digital Food Safety & CCP Monitoring | Audiment',
-  description: 'Audiment is HACCP audit software for multi-location restaurants, hotel chains, and food manufacturing plants. Monitor Critical Control Points, automate CAPA, and keep every branch inspection-ready.',
+  title: 'HACCP Audit Software | Digital CCP Monitoring',
+  description: 'Automate HACCP critical control point monitoring, cold-chain temperature verification, and corrective actions across every kitchen and food facility.',
   path: '/haccp-audit-software',
   keywords: [
     'HACCP audit software',

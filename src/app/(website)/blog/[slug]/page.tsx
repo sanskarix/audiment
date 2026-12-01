@@ -1,6 +1,6 @@
 import React from 'react';
-import Script from 'next/script';
-import { getPostBySlug, getAllPosts, getPostsByCategory } from '@/lib/blog';
+import { getPostBySlug, getAllPosts } from '@/lib/blog';
+import { getPostHubLinks, getRelevantRelatedPosts } from '@/lib/internalLinks';
 import { notFound } from 'next/navigation';
 import { BlogMetadataPublisher } from '@/components/blog/BlogMetadataPublisher';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -40,12 +40,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: post.description,
       url: `https://audiment.in/blog/${resolvedParams.slug}`,
       type: 'article',
-      images: [{ url: 'https://audiment.in/opengraph-image', width: 1200, height: 630 }],
+      images: [{ url: 'https://audiment.in/opengraph-image.png', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: displayTitle,
       description: post.description,
+      images: ['https://audiment.in/opengraph-image.png'],
     },
     keywords: post.tags,
   };
@@ -123,10 +124,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const { faqs, cleanContent } = extractFAQsAndClean(post.content);
   const toc = getTOC(cleanContent, faqs.length > 0);
+  const allPosts = getAllPosts();
+  const hubLinks = getPostHubLinks(post);
 
-  const relatedPosts: RelatedPost[] = getPostsByCategory(post.category)
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 3)
+  const relatedPosts: RelatedPost[] = getRelevantRelatedPosts(post, allPosts, 3)
     .map((p) => ({
       slug: p.slug,
       title: p.title,
@@ -226,6 +227,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         slug={post.slug}
         toc={toc}
         relatedPosts={relatedPosts}
+        hubLinks={hubLinks}
         faqs={faqs}
       >
         <MDXRemote

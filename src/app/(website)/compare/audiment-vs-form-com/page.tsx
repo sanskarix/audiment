@@ -2,9 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Form.com (Diversified Logix): Store Audits vs Enterprise Form Scripting',
-  description:
-    'Comparing Audiment vs Form.com? Contrast agile store operational audits with 2-week rollout against heavy enterprise form engines requiring multi-month IT consulting.',
+  title: 'Audiment vs Form.com (Diversified Logix) | 2026 Comparison',
+  description: 'Comparing Audiment vs Form.com? Contrast agile store operational audits with 2-week rollout against heavy enterprise form engines requiring multi-month IT.',
   path: '/compare/audiment-vs-form-com',
 })
 

@@ -1,29 +1,29 @@
 import React from 'react';
-import Script from 'next/script';
 import { Metadata } from 'next';
 import { getAllDocs, getDocsGroupedByCategory } from '@/lib/docs';
 import { AudimentDocsHubClient } from '@/components/docs/AudimentDocsHubClient';
 
 export const metadata: Metadata = {
-  title: 'Audiment docs | Official product guides and specifications',
+  title: { absolute: 'Audiment Docs | Product Guides & Specs' },
   description:
-    'Comprehensive documentation, role handbooks, and feature guides for Audiment. Learn how to author checklists, run surprise audits, and automate 48-hour CAPAs.',
+    'Documentation, role handbooks, and feature guides for Audiment. Learn how to author checklists, run surprise audits, and automate 48-hour CAPAs.',
   alternates: {
     canonical: 'https://audiment.in/docs',
   },
   openGraph: {
-    title: 'Audiment docs | Official product guides and specifications',
+    title: 'Audiment Docs | Product Guides & Specs',
     description:
-      'Comprehensive documentation, role handbooks, and feature guides for Audiment. Learn how to author checklists, run surprise audits, and automate 48-hour CAPAs.',
+      'Documentation, role handbooks, and feature guides for Audiment. Learn how to author checklists, run surprise audits, and automate 48-hour CAPAs.',
     url: 'https://audiment.in/docs',
     type: 'website',
-    images: [{ url: 'https://audiment.in/opengraph-image', width: 1200, height: 630 }],
+    images: [{ url: 'https://audiment.in/opengraph-image.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Audiment docs | Official product guides and specifications',
+    title: 'Audiment Docs | Product Guides & Specs',
     description:
-      'Comprehensive documentation, role handbooks, and feature guides for Audiment. Learn how to author checklists, run surprise audits, and automate 48-hour CAPAs.',
+      'Documentation, role handbooks, and feature guides for Audiment. Learn how to author checklists, run surprise audits, and automate 48-hour CAPAs.',
+    images: ['https://audiment.in/opengraph-image.png'],
   },
   keywords: [
     'audit documentation',

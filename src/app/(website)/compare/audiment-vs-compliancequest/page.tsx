@@ -2,9 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs ComplianceQuest | Full 2026 Comparison",
-  description: "Evaluating Audiment vs ComplianceQuest? Compare frontline physical store audits vs Salesforce-native industrial QMS, mobile live camera proof vs complex CRM workflows, and per-location pricing.",
+  title: 'Audiment vs ComplianceQuest | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs ComplianceQuest? Compare frontline physical store audits vs Salesforce-native industrial QMS, mobile live camera proof vs complex CRM.',
   path: "/compare/audiment-vs-compliancequest",
+  noIndex: true,
 })
 
 export default function CompareCompliancequest() {

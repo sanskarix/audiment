@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Footer } from '@/components/website/Footer';
 import { Header } from '@/components/website/Header';
 import { initSmoothScroll } from '@/lib/smoothScroll';

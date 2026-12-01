@@ -3,7 +3,7 @@ import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
   title: 'Audiment vs GoAudits | Full 2026 Audit Software Comparison',
-  description: 'Audiment vs GoAudits: Compare evidence verification, GPS submission gating, automated 48-hour CAPA SLAs, multi-location operational drift tracking, and per-location pricing.',
+  description: 'Audiment vs GoAudits: Compare evidence verification, GPS submission gating, automated 48-hour CAPA SLAs, multi-location operational drift tracking.',
   path: '/compare/audiment-vs-goaudits',
 })
 

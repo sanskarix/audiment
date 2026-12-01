@@ -2,9 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Geo-Verified Audits | Location & Timestamp Verification | Audiment',
-  description:
-    'Capture device GPS coordinates and server timestamps upon audit submission. Verify field visits, deter off-site checklist completion, and support operational accountability across multi-location networks.',
+  title: 'Geo-Verified Audits | On-Site GPS Proof',
+  description: 'Confirm field auditors and managers are physically on-site at audit submission with browser geolocation verification and tamper-proof timestamps.',
   path: '/platform/geo-verified-audits',
   keywords: [
     'geo-verified audits',

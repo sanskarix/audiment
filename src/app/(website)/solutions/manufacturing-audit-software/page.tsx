@@ -2,15 +2,40 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Manufacturing Audit Software',
-  description: 'Audiment is audit management software for manufacturing operations. Proof-based audits, equipment checks, and corrective actions keep safety and quality standards consistent across every facility.',
+  title: 'Manufacturing & Plant Audit Software',
+  description: 'Run 5S safety walks, equipment inspections, and shift handover audits across plants with photo proof, GPS verification, and tracked CAPAs.',
   path: '/solutions/manufacturing-audit-software',
+  keywords: [
+    'manufacturing audit software',
+    '5S plant audit app',
+    'factory safety inspection software',
+    'equipment inspection checklist software',
+    'industrial CAPA tracking',
+  ],
 })
+
+const manufacturingSoftwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Audiment – Manufacturing Audit Software',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, iOS, Android',
+  url: 'https://audiment.in/solutions/manufacturing-audit-software',
+  description:
+    'Manufacturing and plant audit software for 5S safety walks, equipment checks, and quality inspections. Enforce live photo evidence, GPS verification, and 48-hour CAPAs across production facilities.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    description: 'Free tier for 1 location; flat unlimited multi-plant pricing with zero per-seat fees.',
+  },
+  provider: { '@id': 'https://audiment.in/#organization' },
+}
 
 export default function ManufacturingAuditSoftware() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"SoftwareApplication"}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(manufacturingSoftwareSchema) }} />
       <SolutionPageTemplate
       industry="Manufacturing"
       heroH1="Manufacturing Audit Software – Quality and Safety Compliance Across Facilities"

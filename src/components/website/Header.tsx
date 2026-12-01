@@ -53,9 +53,19 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header ref={headerRef} className={mobileMenuOpen ? 'open' : ''}>
       <div className="header-inner">
-        <Link className="brand" href="/" onClick={closeMenu}>
-          <Image src="/logos/audiment.svg" alt="Audiment" className="brand-logo-img" width={120} height={28} priority />
-        </Link>
+        <div className="btn-wrapper header-brand-wrapper">
+          <span className="dot top left" />
+          <span className="dot top right" />
+          <span className="dot bottom left" />
+          <span className="dot bottom right" />
+          <span className="line horizontal top" />
+          <span className="line horizontal bottom" />
+          <span className="line vertical left" />
+          <span className="line vertical right" />
+          <Link className="brand" href="/" onClick={closeMenu}>
+            <Image src="/logos/audiment.svg" alt="Audiment" className="brand-logo-img" width={120} height={28} priority />
+          </Link>
+        </div>
 
         <nav>
           <Link

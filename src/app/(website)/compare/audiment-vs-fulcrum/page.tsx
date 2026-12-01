@@ -2,9 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Fulcrum: Retail Store Audits vs Geospatial Field GIS Mapping',
-  description:
-    'Comparing Audiment vs Fulcrum? Contrast multi-unit store operational audits against outdoor GIS mapping, environmental surveys, and utility asset tracking.',
+  title: 'Audiment vs Fulcrum | 2026 Comparison',
+  description: 'Comparing Audiment vs Fulcrum? Contrast multi-unit store operational audits against outdoor GIS mapping, environmental surveys, and utility asset tracking.',
   path: '/compare/audiment-vs-fulcrum',
 })
 

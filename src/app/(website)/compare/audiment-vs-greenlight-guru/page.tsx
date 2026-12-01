@@ -2,9 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs Greenlight Guru | Full 2026 Comparison",
-  description: "Evaluating Audiment vs Greenlight Guru? Compare frontline physical store audits vs MedTech FDA medical device eQMS, mobile live camera proof vs Design Controls, and per-location pricing.",
+  title: 'Audiment vs Greenlight Guru | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs Greenlight Guru? Compare frontline physical store audits vs MedTech FDA medical device eQMS, mobile live camera proof vs Design.',
   path: "/compare/audiment-vs-greenlight-guru",
+  noIndex: true,
 })
 
 export default function CompareGreenlightGuru() {

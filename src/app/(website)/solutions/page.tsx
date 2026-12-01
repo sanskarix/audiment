@@ -35,8 +35,8 @@ const solutions = [
 ];
 
 export const metadata = buildPageMeta({
-  title: 'Audit Management Software by Industry | Audiment Solutions',
-  description: 'Audit management software configured for restaurants, QSR, retail, hotels, franchises, and manufacturing. Proof-based audits, issue tracking, and corrective actions for every industry.',
+  title: 'Industry Audit Software Solutions',
+  description: 'Audit management software configured for restaurants, QSRs, retail, hotels, franchises, and manufacturing with photo proof and 48-hour CAPAs.',
   path: '/solutions',
   keywords: ['audit management software', 'industry audit software', 'restaurant audit', 'hotel audit', 'retail compliance software', 'QSR audit'],
 });

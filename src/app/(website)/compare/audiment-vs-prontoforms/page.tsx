@@ -2,9 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs ProntoForms (TrueContext): Store Audits vs Industrial Field Workflows',
-  description:
-    'Comparing Audiment vs ProntoForms (TrueContext)? Contrast agile retail & restaurant compliance against complex industrial utility workflows. Pricing, live photo locks, and CAPA.',
+  title: 'Audiment vs ProntoForms (TrueContext) | 2026 Comparison',
+  description: 'Comparing Audiment vs ProntoForms (TrueContext)? Contrast agile retail & restaurant compliance against complex industrial utility workflows.',
   path: '/compare/audiment-vs-prontoforms',
 })
 

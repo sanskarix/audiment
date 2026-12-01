@@ -3,7 +3,7 @@ import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
   title: 'Audiment vs Bindy (Compliantia) | Full 2026 Comparison',
-  description: 'Evaluating Audiment vs Bindy (Compliantia)? Compare audit lock time enforcement, weighted critical failure scoring, surprise & flashmob audits, automated 48-hour CAPA SLAs, and modern mobile execution for multi-store retail brands.',
+  description: 'Evaluating Audiment vs Bindy (Compliantia)? Compare audit lock time enforcement, weighted critical failure scoring, surprise & flashmob audits, automated.',
   path: '/compare/audiment-vs-bindy',
 })
 

@@ -55,12 +55,16 @@ export function initSmoothScroll(options: InitSmoothScrollOptions = {}): () => v
     observeAnimations();
     initCalEmbed();
 
-    // Respect user reduced-motion preference without spinning up a RAF loop
+    // Respect user reduced-motion preference and skip Lenis on coarse-pointer (mobile touch)
+    // devices where native browser momentum scrolling is already hardware-accelerated.
     const prefersReducedMotion =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches;
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && !isCoarsePointer) {
       try {
         const { default: Lenis } = await import('lenis');
         if (destroyed) return;

@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Footer } from '@/components/website/Footer';
 import { Header } from '@/components/website/Header';
+import { FAQSection } from '@/components/website/FAQSection';
 import { initSmoothScroll } from '@/lib/smoothScroll';
 import { getCalAttributes } from '@/lib/cal';
 
@@ -97,43 +97,7 @@ const ArrowRightIcon = () => (
   </svg>
 );
 
-// ─── Animation Variants ──────────────────────────────────────────────────────
-
-const fadeUp: any = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.215, 0.61, 0.355, 1] },
-  },
-};
-
-const stagger = (delay = 0.07): any => ({
-  hidden: {},
-  visible: { transition: { staggerChildren: delay } },
-});
-
-const InView: React.FC<{
-  children: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-  amount?: number;
-  immediate?: boolean;
-}> = ({ children, className, style, amount = 0.08, immediate = false }) => (
-  <motion.div
-    initial="hidden"
-    animate={immediate ? 'visible' : undefined}
-    whileInView={immediate ? undefined : 'visible'}
-    viewport={{ once: true, amount }}
-    variants={fadeUp}
-    className={className}
-    style={style}
-  >
-    {children}
-  </motion.div>
-);
-
-// ─── Asellus Dot-Border Button ───────────────────────────────────────────────
+// ─── Dot-Border Button ───────────────────────────────────────────────────────
 
 const DotBtn: React.FC<{
   label: React.ReactNode;
@@ -273,25 +237,23 @@ export function AudimentSolutionsClient() {
         {/* ── §1 Hero Section (Asellus Editorial Style) ── */}
         <section className="aud-solutions-hero">
           <div className="aud-inner">
-            <InView immediate>
-              <div className="aud-solutions-hero-head">
-                <h1>
-                  Audit software built<br />
-                  <span className="muted">for your industry.</span>
-                </h1>
-                <p className="aud-solutions-hero-sub">
-                  Every multi-location business needs reliable audits. But a QSR shift check is fundamentally different from a hotel room inspection or a factory safety walk. Each solution below is configured for the audit workflows, compliance requirements, and management structure of your industry.
-                </p>
+            <div className="aud-solutions-hero-head">
+              <h1>
+                Audit software built<br />
+                <span className="muted">for your industry.</span>
+              </h1>
+              <p className="aud-solutions-hero-sub">
+                Every multi-location business needs reliable audits. But a QSR shift check is fundamentally different from a hotel room inspection or a factory safety walk. Each solution below is configured for the audit workflows, compliance requirements, and management structure of your industry.
+              </p>
 
-                <div className="actions" style={{ justifyContent: 'center', marginTop: 36, marginBottom: 0 }}>
-                  <DotBtn id="aud-solutions-hero-signup" label="Try for Free" variant="orange" href="/signup" />
-                  <DotBtn id="aud-solutions-hero-cta" label="Book a call" calAttrs={cal} />
-                  <a className="button" href="#solutions-list" style={{ textDecoration: 'none' }}>
-                    Explore 7 solutions
-                  </a>
-                </div>
+              <div className="actions" style={{ justifyContent: 'center', marginTop: 36, marginBottom: 0 }}>
+                <DotBtn id="aud-solutions-hero-signup" label="Try for Free" variant="orange" href="/signup" />
+                <DotBtn id="aud-solutions-hero-cta" label="Book a call" calAttrs={cal} />
+                <a className="button" href="#solutions-list" style={{ textDecoration: 'none' }}>
+                  Explore 7 solutions
+                </a>
               </div>
-            </InView>
+            </div>
           </div>
         </section>
 
@@ -403,6 +365,69 @@ export function AudimentSolutionsClient() {
             </Link>
           ))}
         </section>
+
+        {/* ── §4.5 Shared Platform Controls & Regulatory Frameworks ── */}
+        <section className="aud-sol-detail-section aud-sol-detail-section--paper">
+          <div className="aud-inner">
+            <div className="aud-sol-detail-head">
+              <h2>Built on one proof-based operational engine</h2>
+              <p>
+                Whether you run 15 cloud kitchens, 80 retail stores, or 200 franchise outlets, every industry solution runs on the same core verification and remediation stack.
+              </p>
+            </div>
+            <div className="aud-editorial-rows">
+              <div className="aud-editorial-row">
+                <div className="aud-editorial-left">
+                  <h3>Verification &amp; Anti-Cheat Controls</h3>
+                </div>
+                <div className="aud-editorial-right">
+                  <p className="aud-editorial-body">
+                    Critical questions require live in-app camera capture via <Link href="/platform/proof-based-audits" className="aud-link-underline">Proof-Based Audits</Link>, paired with <Link href="/platform/geo-verified-audits" className="aud-link-underline">GPS location verification</Link> and audit window locks so inspections cannot be completed off-site or from saved gallery photos.
+                  </p>
+                </div>
+              </div>
+              <div className="aud-editorial-row">
+                <div className="aud-editorial-left">
+                  <h3>Automated 48-Hour CAPA Remediation</h3>
+                </div>
+                <div className="aud-editorial-right">
+                  <p className="aud-editorial-body">
+                    Failed critical items automatically create assigned tasks inside <Link href="/platform/corrective-actions" className="aud-link-underline">Corrective Actions</Link> with 48-hour SLAs and mandatory photo proof of closure, while <Link href="/platform/operational-dashboards" className="aud-link-underline">Operational Dashboards</Link> alert regional leaders after three consecutive low scores.
+                  </p>
+                </div>
+              </div>
+              <div className="aud-editorial-row">
+                <div className="aud-editorial-left">
+                  <h3>Regulatory &amp; Compliance Blueprints</h3>
+                </div>
+                <div className="aud-editorial-right">
+                  <p className="aud-editorial-body">
+                    Deploy industry-ready checklists for <Link href="/fssai-audit-software" className="aud-link-underline">FSSAI hygiene compliance</Link>, <Link href="/haccp-audit-software" className="aud-link-underline">HACCP critical control points</Link>, <Link href="/fda-audit-software" className="aud-link-underline">FDA food safety</Link>, and <Link href="/healthcare-audit-software" className="aud-link-underline">clinic quality audits</Link> across all branches in minutes.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <FAQSection
+          id="faq"
+          faqs={[
+            {
+              question: 'Can we run different checklists across multiple brands or store formats?',
+              answer: 'Yes. Headquarters can manage separate blueprints by region, store format, or brand while viewing consolidated compliance scores across the entire organization.',
+            },
+            {
+              question: 'Do branch staff or auditors need to install a native mobile app?',
+              answer: 'No. Audiment runs directly in any mobile web browser with full offline caching and automatic background sync when connectivity returns.',
+            },
+            {
+              question: 'How does Audiment pricing scale as we add outlets?',
+              answer: 'Audiment is free for 1 location (up to 3 auditors and 25 audits/month) and scales on flat per-location pricing with unlimited users, auditors, and templates—zero per-seat fees.',
+            },
+          ]}
+          subtitle={<>Common questions from multi-location operations teams.</>}
+        />
 
         {/* ── §5 Bottom CTA Section (Exact Asellus .center-head) ── */}
         <section className="center-head" style={{ borderTop: 'none', padding: '110px 32px 120px' }}>

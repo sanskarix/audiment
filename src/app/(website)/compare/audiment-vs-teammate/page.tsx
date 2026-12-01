@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs TeamMate+: Store Operational Audits vs Corporate Internal Audit Working Papers',
-  description:
-    'Comparing Audiment vs TeamMate+? Contrast frontline physical store audits & food safety with Wolters Kluwer corporate internal audit working papers and IIA compliance standards.',
+  title: 'Audiment vs TeamMate+ | 2026 Comparison',
+  description: 'Comparing Audiment vs TeamMate+? Contrast frontline physical store audits & food safety with Wolters Kluwer corporate internal audit working papers and IIA.',
   path: '/compare/audiment-vs-teammate',
+  noIndex: true,
 })
 
 export default function CompareTeammate() {

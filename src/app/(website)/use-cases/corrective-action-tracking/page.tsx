@@ -2,8 +2,8 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Corrective Action Tracking Software | Resolve Audit Failures Faster',
-  description: 'Audiment is audit management software for multi-location businesses. Stop losing track of audit failures. Auto-generate tasks, set SLA deadlines, and require photo proof of closure.',
+  title: 'Corrective Action Tracking Software (CAPA)',
+  description: 'Resolve audit failures faster with auto-assigned branch tasks, 48-hour SLA countdowns, escalation alerts, and photo-verified closure.',
   path: '/use-cases/corrective-action-tracking',
 })
 

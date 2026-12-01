@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MasterControl: Store Operational Audits vs Life Sciences FDA eQMS',
-  description:
-    'Comparing Audiment vs MasterControl? Contrast physical store operational compliance & food safety with FDA 21 CFR Part 11 eQMS, cleanroom deviation control, and batch records.',
+  title: 'Audiment vs MasterControl | 2026 Comparison',
+  description: 'Comparing Audiment vs MasterControl? Contrast physical store operational compliance & food safety with FDA 21 CFR Part 11 eQMS, cleanroom deviation control.',
   path: '/compare/audiment-vs-mastercontrol',
+  noIndex: true,
 })
 
 export default function CompareMastercontrol() {

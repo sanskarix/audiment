@@ -1,9 +1,8 @@
 import SeoContentPage from '@/components/seo/SeoContentPage'
 
 export const metadata = {
-  title: 'Maintaining Standards Across Multiple Locations: The Operational Blueprint',
-  description:
-    'How multi-unit retail, restaurant, and franchise networks eliminate operational drift. Discover proof-based audits, geofenced compliance, and automated CAPA.',
+  title: { absolute: 'Maintaining Standards Across Locations | Audiment' },
+  description: 'How multi-unit retail, restaurant, and franchise chains eliminate operational drift with proof-based audits, geofenced compliance, and automated CAPAs.',
   alternates: {
     canonical: 'https://audiment.in/maintaining-standards-across-locations',
   },

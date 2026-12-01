@@ -23,8 +23,8 @@ const useCases = [
 ];
 
 export const metadata = buildPageMeta({
-  title: 'Use Cases | Audit Management Software for Operations Teams',
-  description: 'Explore how multi-location operations teams use Audiment for digital audit checklists, inspection management, compliance tracking, and corrective action workflows.',
+  title: 'Operations Audit Use Cases & Workflows',
+  description: 'See how multi-location operations teams use Audiment for digital checklists, field inspections, compliance tracking, and corrective action workflows.',
   path: '/use-cases',
 });
 

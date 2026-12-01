@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import {
   AudimentCompareDetailClient,
   CompareDetailProps,
@@ -188,22 +187,22 @@ export default function CompareTemplate({
 
   return (
     <>
-      <Script
+      <script
         id={`webpage-schema-${path.replace(/\//g, '-')}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
-      <Script
+      <script
         id={`faq-schema-${path.replace(/\//g, '-')}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Script
+      <script
         id={`software-schema-${path.replace(/\//g, '-')}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
-      <Script
+      <script
         id={`breadcrumb-schema-${path.replace(/\//g, '-')}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

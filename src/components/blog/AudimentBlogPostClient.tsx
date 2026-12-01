@@ -8,6 +8,7 @@ import { FAQSection, FAQItem } from '@/components/website/FAQSection';
 export type { FAQItem };
 import { initSmoothScroll } from '@/lib/smoothScroll';
 import { getCalAttributes } from '@/lib/cal';
+import type { HubLink } from '@/lib/internalLinks';
 
 // ─── Inline SVG Icons ────────────────────────────────────────────────────────
 
@@ -82,6 +83,7 @@ export interface BlogPostClientProps {
   slug: string;
   toc: TOCItem[];
   relatedPosts: RelatedPost[];
+  hubLinks?: HubLink[];
   faqs?: FAQItem[];
   children: React.ReactNode;
 }
@@ -95,6 +97,7 @@ export function AudimentBlogPostClient({
   readingTime,
   toc,
   relatedPosts,
+  hubLinks,
   faqs,
   children,
 }: BlogPostClientProps) {
@@ -207,6 +210,72 @@ export function AudimentBlogPostClient({
                 <article className="aud-article-prose">
                   {children}
                 </article>
+
+                {/* Recommended Solution & Platform Workflows (Internal Pillar Links) */}
+                {hubLinks && hubLinks.length > 0 && (
+                  <div
+                    style={{
+                      marginTop: '48px',
+                      padding: '28px 32px',
+                      background: 'var(--paper)',
+                      border: '1px solid var(--line)',
+                      borderLeft: '3px solid var(--orange)',
+                      borderRadius: '4px',
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        letterSpacing: '0.1em',
+                        textTransform: 'uppercase',
+                        color: 'var(--orange)',
+                        display: 'block',
+                        marginBottom: '8px',
+                      }}
+                    >
+                      Related Audiment Workflows
+                    </span>
+                    <h4 style={{ margin: '0 0 16px', fontSize: '17px', fontWeight: 600, color: 'var(--ink)' }}>
+                      Put this workflow into practice across your locations
+                    </h4>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                        gap: '16px',
+                      }}
+                    >
+                      {hubLinks.map((hl) => (
+                        <Link
+                          key={hl.href}
+                          href={hl.href}
+                          style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '6px',
+                            padding: '16px',
+                            background: '#ffffff',
+                            border: '1px solid var(--line)',
+                            borderRadius: '4px',
+                            textDecoration: 'none',
+                            color: 'inherit',
+                          }}
+                        >
+                          <span style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--orange)' }}>
+                            {hl.label}
+                          </span>
+                          <span style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ink)' }}>
+                            {hl.title} →
+                          </span>
+                          <span style={{ fontSize: '13px', lineHeight: 1.5, color: 'var(--muted)' }}>
+                            {hl.description}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Author & Editorial Trust Box */}
                 <div className="aud-article-author-box">

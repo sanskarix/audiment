@@ -2,9 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MyFieldAudits: Multi-Unit Store Compliance vs Stadium Concession Audits',
-  description:
-    'Comparing Audiment vs MyFieldAudits? Contrast modern proof-based retail and restaurant audits against legacy venue & stadium concession assessment tools.',
+  title: 'Audiment vs MyFieldAudits | 2026 Comparison',
+  description: 'Comparing Audiment vs MyFieldAudits? Contrast modern proof-based retail and restaurant audits against legacy venue & stadium concession assessment tools.',
   path: '/compare/audiment-vs-myfieldaudits',
 })
 

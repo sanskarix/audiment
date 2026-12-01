@@ -2,8 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'FSSAI Audit Software | Stay Compliant Across Every Location | Audiment',
-  description: 'Audiment is FSSAI audit software for multi-location food businesses. Proof-based checklists, corrective actions, and compliance tracking keep every outlet inspection-ready.',
+  title: 'FSSAI Audit Software for Indian Food Chains',
+  description: 'Keep every restaurant, cloud kitchen, and food outlet FSSAI inspection-ready with digital hygiene checklists, live photo proof, and automated CAPAs.',
   path: '/fssai-audit-software',
   keywords: ['FSSAI audit software', 'FSSAI compliance software', 'food safety audit app', 'FSSAI inspection software', 'food business compliance India'],
 })

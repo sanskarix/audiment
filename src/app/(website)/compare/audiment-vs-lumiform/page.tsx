@@ -2,9 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Lumiform: Frontline Store Audits vs Plant Safety Checklists',
-  description:
-    'Comparing Audiment vs Lumiform? Contrast retail & restaurant operational audits against industrial safety inspections. Real pricing, gallery photo loopholes, and multi-unit CAPA.',
+  title: 'Audiment vs Lumiform | 2026 Comparison',
+  description: 'Comparing Audiment vs Lumiform? Contrast retail & restaurant operational audits against industrial safety inspections.',
   path: '/compare/audiment-vs-lumiform',
 })
 

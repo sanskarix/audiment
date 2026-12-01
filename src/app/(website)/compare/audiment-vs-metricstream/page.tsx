@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MetricStream: Frontline Store Audits vs Enterprise Corporate GRC',
-  description:
-    'Comparing Audiment vs MetricStream? Contrast frontline physical store audits & food safety with Fortune 500 corporate GRC, Basel III risk modeling, and multi-year implementations.',
+  title: 'Audiment vs MetricStream | 2026 Comparison',
+  description: 'Comparing Audiment vs MetricStream? Contrast frontline physical store audits & food safety with Fortune 500 corporate GRC, Basel III risk modeling.',
   path: '/compare/audiment-vs-metricstream',
+  noIndex: true,
 })
 
 export default function CompareMetricstream() {

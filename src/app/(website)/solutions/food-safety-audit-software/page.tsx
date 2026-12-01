@@ -2,9 +2,8 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Food Safety Audit Software for Multi-Location Food Operations',
-  description:
-    'Standardize temperature monitoring, kitchen sanitation, food storage, FIFO rotation, and allergen handling across multi-outlet operations. Photo-verified audits and 48-hour corrective actions.',
+  title: 'Food Safety Audit Software for Multi-Unit Chains',
+  description: 'Standardize HACCP, FDA, and FSSAI food safety audits across every kitchen with mandatory photo proof, temperature checks, and automated CAPAs.',
   path: '/solutions/food-safety-audit-software',
   keywords: [
     'food safety audit software',

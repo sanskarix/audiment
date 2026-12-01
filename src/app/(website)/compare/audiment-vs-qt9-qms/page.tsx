@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs QT9 QMS: Frontline Store Audits vs Manufacturing ISO Calibration QMS',
-  description:
-    'Comparing Audiment vs QT9 QMS? Contrast frontline physical store audits & food safety with manufacturing ISO 9001/13485 quality systems, tool calibration, and supplier audits.',
+  title: 'Audiment vs QT9 QMS | 2026 Comparison',
+  description: 'Comparing Audiment vs QT9 QMS? Contrast frontline physical store audits & food safety with manufacturing ISO 9001/13485 quality systems, tool calibration.',
   path: '/compare/audiment-vs-qt9-qms',
+  noIndex: true,
 })
 
 export default function CompareQt9Qms() {

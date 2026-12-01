@@ -2,8 +2,8 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Inspection Management Software | Standardize and Verify Inspections',
-  description: 'Audiment is audit management software for multi-location businesses. Schedule, execute, and track inspections with GPS verification and live photo evidence.',
+  title: 'Inspection Management Software for Field Teams',
+  description: 'Schedule, execute, and track multi-location inspections with offline mobile browser access, GPS presence checks, and one-click PDF reports.',
   path: '/use-cases/inspection-management-software',
 })
 

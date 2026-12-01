@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Diligent HighBond: Frontline Store Inspections vs Corporate SOX & GRC',
-  description:
-    'Comparing Audiment vs Diligent HighBond? Contrast frontline physical store audits & food safety with corporate board governance, SOX 404 workpapers, and ACL robotics analytics.',
+  title: 'Audiment vs Diligent HighBond | 2026 Comparison',
+  description: 'Comparing Audiment vs Diligent HighBond? Contrast frontline physical store audits & food safety with corporate board governance, SOX 404 workpapers, and ACL.',
   path: '/compare/audiment-vs-diligent-highbond',
+  noIndex: true,
 })
 
 export default function CompareDiligentHighbond() {

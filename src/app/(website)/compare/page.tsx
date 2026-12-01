@@ -138,8 +138,8 @@ const comparisons = [
 ];
 
 export const metadata = buildPageMeta({
-  title: 'Compare Audit Software | Audiment vs 30+ Alternatives 2026',
-  description: 'In-depth operational comparisons of Audiment against 30+ audit platforms, frontline inspection apps, corporate GRC software, and life sciences QMS suites. Unbiased breakdowns on evidence integrity, scoring math, presence verification, CAPA SLAs, and frontline pricing.',
+  title: 'Compare Audit Software | Audiment vs Competitors',
+  description: 'Compare Audiment against SafetyCulture, GoAudits, Zenput, Jolt, and 28 other audit tools on photo proof, GPS checks, CAPA SLAs, and flat pricing.',
   path: '/compare',
 });
 

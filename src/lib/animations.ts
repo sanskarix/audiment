@@ -1,10 +1,11 @@
 /**
  * Scroll Reveal & Animation Observer Utility
- * Provides lightweight, 60fps IntersectionObserver-based animations across all pages.
+ * Provides lightweight, 60fps IntersectionObserver-based animations for below-the-fold sections.
+ * Never hides heroes or elements already within the initial viewport so LCP is never delayed.
  */
 
 const REVEAL_SELECTOR =
-  '.reveal-on-scroll, section:not(.hero):not(.aud-article-body-section):not(.aud-article-header-section):not(.aud-legal-body-section):not(.aud-legal-section), .faq, .accordions details, .scenarios-grid article, .testimonials-grid article';
+  '.reveal-on-scroll, section:not(.hero):not(.aud-hero):not(.aud-hero--pricing):not(.aud-solutions-hero):not(.aud-sol-detail-hero):not(.aud-article-body-section):not(.aud-article-header-section):not(.aud-legal-body-section):not(.aud-legal-section):not(.logo-cloud-section):not([data-no-reveal]), .faq, .accordions details, .scenarios-grid article, .testimonials-grid article';
 
 let sharedObserver: IntersectionObserver | null = null;
 
@@ -19,7 +20,6 @@ function getRevealObserver(): IntersectionObserver | null {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            // Stop observing once revealed to avoid redundant intersection checks on scroll
             observer.unobserve(entry.target);
           }
         }
@@ -35,32 +35,39 @@ function getRevealObserver(): IntersectionObserver | null {
 }
 
 export function initScrollReveals() {
-  if (typeof document === 'undefined') return;
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
   const prefersReducedMotion =
-    typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const elements = document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR);
+  const elements = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR));
   const observer = prefersReducedMotion ? null : getRevealObserver();
+  const vh = window.innerHeight || 800;
 
-  elements.forEach((el) => {
+  // Batch all layout reads before any DOM writes to avoid forced reflows
+  const pending: { el: HTMLElement; belowFold: boolean }[] = [];
+  for (const el of elements) {
     if (el.dataset.revealObserved === '1' || el.classList.contains('is-visible')) {
-      return;
+      continue;
     }
+    const top = el.getBoundingClientRect().top;
+    pending.push({ el, belowFold: top > vh * 0.95 });
+  }
+
+  for (const { el, belowFold } of pending) {
     el.dataset.revealObserved = '1';
+
+    if (prefersReducedMotion || !observer || !belowFold) {
+      // Keep anything in or near the initial viewport immediately visible
+      el.classList.add('is-visible');
+      continue;
+    }
 
     if (!el.classList.contains('reveal-on-scroll')) {
       el.classList.add('reveal-on-scroll');
     }
 
-    if (prefersReducedMotion || !observer) {
-      el.classList.add('is-visible');
-      return;
-    }
-
-    // Subtle stagger calculation if in a grid
     const parent = el.parentElement;
     if (
       parent &&
@@ -73,7 +80,7 @@ export function initScrollReveals() {
     }
 
     observer.observe(el);
-  });
+  }
 }
 
 export function handleHashScroll() {
@@ -103,8 +110,4 @@ export function observeAnimations() {
     initScrollReveals();
     handleHashScroll();
   }
-
-  // Run once more after a short delay to catch late-mounted client components,
-  // skipping already-observed elements.
-  setTimeout(() => initScrollReveals(), 1500);
 }

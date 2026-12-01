@@ -2,8 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs Checkbuster | Full 2026 Software Comparison",
-  description: "Evaluating Audiment vs Checkbuster? Compare live-only camera enforcement, GPS submission gating, weighted critical-failure scoring, automated 48-hour CAPA SLAs, and per-location vs per-user pricing.",
+  title: 'Audiment vs Checkbuster | Full 2026 Software Comparison',
+  description: 'Evaluating Audiment vs Checkbuster? Compare live-only camera enforcement, GPS submission gating, weighted critical-failure scoring, automated 48-hour CAPA.',
   path: "/compare/audiment-vs-checkbuster",
 })
 

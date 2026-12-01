@@ -2,8 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Operational Dashboards | Audit Scores Across All Locations | Audiment',
-  description: 'See which branches are failing and why. Audit scores, overdue corrective actions, and recurring failures across every location \u2013 in one real-time view.',
+  title: 'Operational Dashboards | Multi-Branch Scores',
+  description: 'Monitor audit scores, 3-audit decline alerts, and overdue CAPAs across every location and region from one real-time operational dashboard.',
   path: '/platform/operational-dashboards',
   keywords: ['audit dashboard', 'operational dashboard software', 'multi-location audit reporting', 'branch performance dashboard', 'audit analytics'],
 })

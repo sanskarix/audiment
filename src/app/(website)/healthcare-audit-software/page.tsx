@@ -2,8 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Healthcare Audit Software | Quality Consistency Across Facilities | Audiment',
-  description: 'Audiment is audit and inspection software for multi-location healthcare businesses. Proof-based audits, issue tracking, and corrective actions maintain consistency and accountability across facilities.',
+  title: 'Healthcare & Clinic Audit Software',
+  description: 'Standardize infection control, NABH/JCI readiness, and hygiene audits across hospitals and clinic chains with photo proof and tracked CAPAs.',
   path: '/healthcare-audit-software',
   keywords: ['healthcare audit software', 'hospital inspection software', 'healthcare compliance software', 'clinic audit app', 'healthcare quality management'],
 })

@@ -2,9 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Proof-Based Audits | Live Camera Evidence & Verification | Audiment',
-  description:
-    'Require live photographic evidence on critical audit checks so you know what is actually happening at every location. Eliminate checklist pencil-whipping with verified operational proof.',
+  title: 'Proof-Based Audits | Live Camera Verification',
+  description: 'Require live camera evidence on critical audit checkpoints to stop pencil-whipping and verify real ground conditions at every branch.',
   path: '/platform/proof-based-audits',
   keywords: [
     'proof-based audits',

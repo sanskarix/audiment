@@ -1,13 +1,12 @@
 import React from 'react';
-import { Metadata } from 'next';
+import { buildPageMeta } from '@/lib/seo';
 import { AudimentCookieClient } from '@/components/legal/AudimentCookieClient';
 
-export const metadata: Metadata = {
-  title: 'Cookie Policy | Audiment',
-  description: 'How Audiment uses cookies and tracking technologies on audiment.in.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: 'https://audiment.in/cookie-policy' },
-};
+export const metadata = buildPageMeta({
+  title: 'Cookie Policy',
+  description: 'How Audiment uses essential, analytics, and preference cookies across audiment.in and how you can manage your consent settings.',
+  path: '/cookie-policy',
+});
 
 export default function CookiePolicyPage() {
   return <AudimentCookieClient />;

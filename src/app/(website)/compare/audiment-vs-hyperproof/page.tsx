@@ -2,9 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs Hyperproof | Full 2026 Comparison",
-  description: "Evaluating Audiment vs Hyperproof? Compare physical frontline store audits vs cloud IT security compliance (SOC 2), live camera proof vs API evidence, and per-location pricing.",
+  title: 'Audiment vs Hyperproof | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs Hyperproof? Compare physical frontline store audits vs cloud IT security compliance (SOC 2), live camera proof vs API evidence.',
   path: "/compare/audiment-vs-hyperproof",
+  noIndex: true,
 })
 
 export default function CompareHyperproof() {

@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Firstify (Intellect QMS): Store Audits vs Manufacturing ISO Compliance',
-  description:
-    'Comparing Audiment vs Firstify (formerly Intellect)? Contrast frontline commercial store compliance against heavy factory ISO 9001/14001 document control.',
+  title: 'Audiment vs Firstify (Intellect QMS) | 2026 Comparison',
+  description: 'Comparing Audiment vs Firstify (formerly Intellect)? Contrast frontline commercial store compliance against heavy factory ISO 9001/14001 document control.',
   path: '/compare/audiment-vs-firstify',
+  noIndex: true,
 })
 
 export default function CompareFirstify() {

@@ -2,8 +2,8 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'QSR Audit Software | Compliance Across Every Outlet | Audiment',
-  description: 'Audit management software for QSR chains scaling across 30–50 outlets. Standardize shift checklists, track repeated failures with central dashboards, and resolve non-compliances.',
+  title: 'QSR Audit Software for Multi-Outlet Chains',
+  description: 'Standardize shift checklists, opening routines, and food safety audits across 10 to 500+ QSR outlets with live photo proof and 48-hour CAPAs.',
   path: '/solutions/qsr-audit-software',
   keywords: [
     'QSR audit software',

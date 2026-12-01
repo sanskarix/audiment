@@ -3,8 +3,7 @@ import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
   title: 'Audiment vs Generic Checklist Apps | Full 2026 Comparison',
-  description:
-    'Compare Audiment vs generic checklist apps (Google Forms, Excel, ClickUp, Notion, Trello, Jotform). Discover why multi-unit operations need proof-based audits, GPS gating, and 48-hour CAPA.',
+  description: 'Compare Audiment vs generic checklist apps (Google Forms, Excel, ClickUp, Notion, Trello, Jotform).',
   path: '/compare/audiment-vs-checklist-apps',
 })
 

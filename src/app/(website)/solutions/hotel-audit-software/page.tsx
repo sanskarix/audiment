@@ -2,8 +2,8 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Hotel Audit Software | Maintain Guest Standards Across Properties',
-  description: 'Audiment is audit management software for hotels. Housekeeping checks, maintenance tracking, and F&B audits keep quality consistent across every property in your portfolio.',
+  title: 'Hotel & Hospitality Audit Software',
+  description: 'Standardize housekeeping, F&B safety, and guest-experience inspections across hotels and route maintenance fixes directly to engineering teams.',
   path: '/solutions/hotel-audit-software',
   keywords: ['hotel audit software', 'hotel inspection software', 'housekeeping audit', 'hotel compliance', 'property audit management'],
 })

@@ -2,8 +2,8 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Checklist Software | Maintain Consistent Standards Across Locations',
-  description: 'Audiment is audit management software for multi-location businesses. Digital audit forms with conditional logic, photo evidence, and weighted scoring replace paper checklists that hide problems.',
+  title: 'Digital Audit Checklist Software for Teams',
+  description: 'Replace paper forms with mobile audit checklists featuring conditional logic, mandatory live photo proof, offline sync, and weighted scoring.',
   path: '/use-cases/audit-checklist-software',
 })
 

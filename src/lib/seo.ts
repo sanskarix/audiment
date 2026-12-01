@@ -27,15 +27,18 @@ export function buildPageMeta({
 }): Metadata {
   const url = `${SITE_URL}${path}`
   const image = ogImage || DEFAULT_OG_IMAGE
+  const cleanTitle = title.replace(/\s*\|\s*Audiment\s*$/i, '').trim()
+  const hasBrand = /\baudiment\b/i.test(cleanTitle)
+  const finalTitle = hasBrand ? cleanTitle : `${cleanTitle} | ${SITE_NAME}`
 
   return {
     metadataBase: new URL(SITE_URL),
-    title,
+    title: { absolute: finalTitle },
     description,
     ...(keywords && { keywords }),
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: finalTitle,
       description,
       url,
       siteName: SITE_NAME,
@@ -44,8 +47,9 @@ export function buildPageMeta({
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: finalTitle,
       description,
+      images: [image],
     },
     ...(noIndex && { robots: { index: false, follow: false } }),
   }

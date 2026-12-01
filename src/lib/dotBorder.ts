@@ -2,9 +2,12 @@ export function initDotBorderButtons() {
   const selector = '.button, .footer-cta-button, .copy-btn, .back-to-top-btn, header .brand';
   const buttons = document.querySelectorAll<HTMLElement>(selector);
 
-  buttons.forEach((btn) => {
-    if (btn.parentElement?.classList.contains('btn-wrapper')) return;
+  // Batch DOM reads first to avoid forced layout recalculation
+  const toWrap = Array.from(buttons).filter(
+    (btn) => !btn.parentElement?.classList.contains('btn-wrapper')
+  );
 
+  for (const btn of toWrap) {
     const wrapper = document.createElement('div');
     wrapper.className = 'btn-wrapper';
 
@@ -32,13 +35,9 @@ export function initDotBorderButtons() {
       <div class="dot bottom left"></div>
     `
     );
-  });
+  }
 }
 
 export function observeDotBorderButtons() {
   initDotBorderButtons();
-
-  // Run once more after a short delay to catch late-mounted client components,
-  // instead of a MutationObserver which causes forced reflow on every DOM change.
-  setTimeout(() => initDotBorderButtons(), 1500);
 }

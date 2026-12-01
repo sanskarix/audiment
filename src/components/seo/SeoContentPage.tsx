@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import {
   AudimentSeoContentClient,
   SeoContentClientProps,
@@ -48,7 +47,7 @@ export default function SeoContentPage({
 
   return (
     <>
-      <Script
+      <script
         id={`faq-schema-${pathKey}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

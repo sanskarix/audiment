@@ -60,12 +60,13 @@ export async function generateMetadata({
       description: doc.description,
       url: `https://audiment.in/docs/${resolvedParams.slug}`,
       type: 'article',
-      images: [{ url: 'https://audiment.in/opengraph-image', width: 1200, height: 630 }],
+      images: [{ url: 'https://audiment.in/opengraph-image.png', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: displayTitle,
       description: doc.description,
+      images: ['https://audiment.in/opengraph-image.png'],
     },
     keywords: doc.tags,
   };

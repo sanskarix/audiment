@@ -2,9 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Issue Tracking Software | Audit Non-Conformances & Resolution | Audiment',
-  description:
-    'Track operational non-conformances across multi-location networks. Review audit findings by severity, automate 48-hour corrective actions for critical failures, and detect recurring branch trends.',
+  title: 'Audit Issue Tracking & Resolution Software',
+  description: 'Track every audit non-conformance from detection to photo-verified closure across all locations with regional dashboards and SLA alerts.',
   path: '/platform/issue-tracking',
   keywords: [
     'issue tracking software',

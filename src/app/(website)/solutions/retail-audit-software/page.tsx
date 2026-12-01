@@ -2,15 +2,40 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Retail Audit Software',
-  description: 'Audiment is audit management software for retail chains. Audit merchandising, store presentation, and brand standards across every location with proof and corrective actions.',
+  title: 'Retail Audit Software for Multi-Store Chains',
+  description: 'Audit visual merchandising, store presentation, and brand standards across every retail location with live photo proof and automated CAPAs.',
   path: '/solutions/retail-audit-software',
+  keywords: [
+    'retail audit software',
+    'retail store audit software',
+    'visual merchandising audit app',
+    'multi-store compliance software',
+    'retail operations audit',
+  ],
 })
+
+const retailSoftwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Audiment – Retail Audit Software',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, iOS, Android',
+  url: 'https://audiment.in/solutions/retail-audit-software',
+  description:
+    'Retail store audit software for multi-location chains. Standardize visual merchandising checks, verify campaign rollouts with live photo proof, and close store issues with 48-hour CAPA SLAs.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    description: 'Free tier for 1 location; custom flat-rate pricing for multi-store retail networks with unlimited users.',
+  },
+  provider: { '@id': 'https://audiment.in/#organization' },
+}
 
 export default function RetailAuditSoftware() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"SoftwareApplication"}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(retailSoftwareSchema) }} />
       <SolutionPageTemplate
       industry="Retail"
       heroH1="Retail Audit Software – Standardize Store Compliance Across Your Chain"

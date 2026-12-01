@@ -3,7 +3,7 @@ import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
   title: 'Audiment vs Zenput (Crunchtime) | Full 2026 Comparison',
-  description: 'Audiment vs Zenput: Compare deployment agility, verified live camera auditing, GPS presence gating, automated 48-hour CAPA SLAs, FSSAI & QSR compliance, and per-location pricing without ERP lock-in.',
+  description: 'Audiment vs Zenput: Compare deployment agility, verified live camera auditing, GPS presence gating, automated 48-hour CAPA SLAs, FSSAI & QSR compliance.',
   path: '/compare/audiment-vs-zenput',
 })
 

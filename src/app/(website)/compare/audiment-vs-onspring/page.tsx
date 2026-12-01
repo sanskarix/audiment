@@ -2,9 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs Onspring | Full 2026 Comparison",
-  description: "Evaluating Audiment vs Onspring? Compare frontline physical store audits vs corporate no-code GRC, mobile live camera proof vs desktop relational databases, and per-location pricing.",
+  title: 'Audiment vs Onspring | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs Onspring? Compare frontline physical store audits vs corporate no-code GRC, mobile live camera proof vs desktop relational databases.',
   path: "/compare/audiment-vs-onspring",
+  noIndex: true,
 })
 
 export default function CompareOnspring() {

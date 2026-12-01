@@ -3,7 +3,7 @@ import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
   title: 'Audiment vs SafetyCulture (iAuditor) | Full 2026 Comparison',
-  description: 'Evaluating Audiment vs SafetyCulture (iAuditor)? Compare evidence integrity, GPS submission gating, 48-hour automated CAPA SLAs, frontline adoption, and per-location vs per-seat pricing across multi-unit operations.',
+  description: 'Evaluating Audiment vs SafetyCulture (iAuditor)? Compare evidence integrity, GPS submission gating, 48-hour automated CAPA SLAs, frontline adoption.',
   path: '/compare/audiment-vs-safetyculture',
 })
 

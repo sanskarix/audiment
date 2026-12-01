@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import {
   AudimentSolutionDetailClient,
   SolutionDetailClientProps,
@@ -144,18 +143,18 @@ export default function SolutionPageTemplate({
 
   return (
     <>
-      <Script
+      <script
         id={`faq-schema-${pathKey}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Script
+      <script
         id={`breadcrumb-schema-${pathKey}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {howToSchema && (
-        <Script
+        <script
           id={`howto-schema-${pathKey}`}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}

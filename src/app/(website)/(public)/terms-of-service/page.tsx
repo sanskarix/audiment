@@ -1,13 +1,12 @@
 import React from 'react';
-import { Metadata } from 'next';
+import { buildPageMeta } from '@/lib/seo';
 import { AudimentTermsClient } from '@/components/legal/AudimentTermsClient';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | Audiment',
-  description: 'Terms and conditions governing your use of Audiment and audiment.in.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: 'https://audiment.in/terms-of-service' },
-};
+export const metadata = buildPageMeta({
+  title: 'Terms of Service',
+  description: 'Terms and conditions governing your access to and use of the Audiment multi-location audit management platform and audiment.in.',
+  path: '/terms-of-service',
+});
 
 export default function TermsOfServicePage() {
   return <AudimentTermsClient />;

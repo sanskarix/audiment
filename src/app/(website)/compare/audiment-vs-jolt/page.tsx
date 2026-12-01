@@ -3,7 +3,7 @@ import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
   title: 'Audiment vs Jolt Software | Full 2026 Comparison',
-  description: 'Audiment vs Jolt: Compare zero-hardware BYOD mobile audits against mounted tablet systems, CAPA automated 48-hour SLAs, live photo verification, and multi-location rollups.',
+  description: 'Audiment vs Jolt: Compare zero-hardware BYOD mobile audits against mounted tablet systems, CAPA automated 48-hour SLAs, live photo verification.',
   path: '/compare/audiment-vs-jolt',
 })
 

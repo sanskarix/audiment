@@ -2,8 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs DeviceMagic | Full 2026 Comparison",
-  description: "Evaluating Audiment vs DeviceMagic? Compare operational brand standard audits vs generic mobile forms, live camera verification vs gallery uploads, weighted scoring math, and flat per-location pricing.",
+  title: 'Audiment vs DeviceMagic | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs DeviceMagic? Compare operational brand standard audits vs generic mobile forms, live camera verification vs gallery uploads, weighted.',
   path: "/compare/audiment-vs-devicemagic",
 })
 

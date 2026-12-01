@@ -2,8 +2,8 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'FDA Food Safety Audit Software | FSMA & 21 CFR Compliance | Audiment',
-  description: 'Audiment is FDA food safety audit software for multi-location food operations and manufacturing facilities. Verify FSMA compliance, CCP logs, and corrective actions with tamper-proof evidence.',
+  title: 'FDA Food Safety Audit Software | FSMA Audits',
+  description: 'Run digital FSMA and FDA 21 CFR food safety audits across every kitchen and plant with live photo evidence, temperature logs, and 48-hour CAPAs.',
   path: '/fda-audit-software',
   keywords: [
     'FDA audit software',

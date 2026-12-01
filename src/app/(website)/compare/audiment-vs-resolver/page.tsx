@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Resolver: Frontline Store Audits vs Loss Prevention Incident Management',
-  description:
-    'Comparing Audiment vs Resolver? Contrast physical store operational compliance & food safety with enterprise corporate security, shrink investigation, and incident tracking.',
+  title: 'Audiment vs Resolver | 2026 Comparison',
+  description: 'Comparing Audiment vs Resolver? Contrast physical store operational compliance & food safety with enterprise corporate security, shrink investigation.',
   path: '/compare/audiment-vs-resolver',
+  noIndex: true,
 })
 
 export default function CompareResolver() {

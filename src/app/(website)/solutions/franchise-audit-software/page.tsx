@@ -2,9 +2,8 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Franchise Audit Software for Multi-Unit Networks',
-  description:
-    'Standardize brand operating standards, field inspections, and corrective actions across franchised units. Centralized visibility, location scorecards, and low-score trend alerts.',
+  title: 'Franchise Audit Software for Multi-Unit Brands',
+  description: 'Verify franchisee brand standards with dispute-free photo evidence, weighted compliance scorecards, and automated cure-period CAPA workflows.',
   path: '/solutions/franchise-audit-software',
   keywords: [
     'franchise audit software',

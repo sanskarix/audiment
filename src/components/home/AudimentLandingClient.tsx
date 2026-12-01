@@ -377,11 +377,13 @@ const STICKY_GAP = 10;
 const getStickyTop = (i: number) => STICKY_OFFSET + i * STICKY_GAP;
 
 const StickyFeaturesSection: React.FC = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [stackDepths, setStackDepths] = useState<number[]>(() => new Array(features.length).fill(0));
 
   useEffect(() => {
     let rafId: number | null = null;
+    let active = false;
 
     const measure = () => {
       rafId = null;
@@ -397,22 +399,35 @@ const StickyFeaturesSection: React.FC = () => {
     };
 
     const handleScroll = () => {
+      if (!active) return;
       if (rafId === null) {
         rafId = window.requestAnimationFrame(measure);
       }
     };
 
+    const io =
+      typeof IntersectionObserver !== 'undefined' && sectionRef.current
+        ? new IntersectionObserver(
+            ([entry]) => {
+              active = entry.isIntersecting;
+              if (active) handleScroll();
+            },
+            { rootMargin: '200px 0px 200px 0px' }
+          )
+        : null;
+
+    if (io && sectionRef.current) io.observe(sectionRef.current);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    measure();
 
     return () => {
+      io?.disconnect();
       window.removeEventListener('scroll', handleScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
   return (
-    <div id="features" className="aud-features-section">
+    <div ref={sectionRef} id="features" className="aud-features-section">
       <div className="aud-inner">
         <InView>
           <div className="aud-head--center">
@@ -523,8 +538,6 @@ export default function AudimentLandingClient() {
         setTimelineHeight((prev) => (Math.abs(prev - nextHeight) > 1 ? nextHeight : prev));
       }
     };
-
-    measureTimeline();
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined' && timelineRef.current) {

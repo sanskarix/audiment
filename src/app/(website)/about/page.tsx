@@ -3,8 +3,8 @@ import { buildPageMeta } from '@/lib/seo';
 import { AudimentAboutClient } from '@/components/about/AudimentAboutClient';
 
 export const metadata = buildPageMeta({
-  title: 'About Audiment | Audit Management Software for Multi-Location Businesses',
-  description: 'Audiment is audit management software built for multi-location businesses. Learn about our mission, who we serve, and how proof-based audits help distributed teams maintain standards.',
+  title: 'About Audiment | Multi-Location Audit Software',
+  description: 'Learn how Audiment helps multi-location brands enforce operational consistency with live photo proof, GPS verification, and 48-hour CAPA tracking.',
   path: '/about',
   keywords: ['about Audiment', 'audit management company', 'multi-location audit software', 'Asellus', 'proof-based audit software', 'operational consistency software'],
 });

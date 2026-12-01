@@ -2,10 +2,10 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs LogicGate Risk Cloud: Frontline Store Audits vs No-Code Corporate GRC',
-  description:
-    'Comparing Audiment vs LogicGate Risk Cloud? Contrast frontline physical store audits & food safety with desktop no-code corporate risk modeling and vendor compliance.',
+  title: 'Audiment vs LogicGate Risk Cloud | 2026 Comparison',
+  description: 'Comparing Audiment vs LogicGate Risk Cloud? Contrast frontline physical store audits & food safety with desktop no-code corporate risk modeling and vendor.',
   path: '/compare/audiment-vs-logicgate',
+  noIndex: true,
 })
 
 export default function CompareLogicgate() {

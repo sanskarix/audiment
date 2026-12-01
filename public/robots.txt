@@ -5,6 +5,8 @@ Disallow: /api/
 Disallow: /login
 Disallow: /test-recording
 Disallow: /test-scoring
+Disallow: /ui-lab
+Disallow: /twenty
 
 # Explicit AI and Search Crawlers
 User-agent: OAI-SearchBot

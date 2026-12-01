@@ -2,9 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MeazureUp: Multi-Unit Restaurant Audits vs Two-App Digital Checklists',
-  description:
-    'Comparing Audiment vs MeazureUp? Contrast unified proof-based auditing against dual-app setups (AuditApp & DailyCheck). Live photo gating, GPS verification, and flat pricing.',
+  title: 'Audiment vs MeazureUp | 2026 Comparison',
+  description: 'Comparing Audiment vs MeazureUp? Contrast unified proof-based auditing against dual-app setups (AuditApp & DailyCheck).',
   path: '/compare/audiment-vs-meazureup',
 })
 

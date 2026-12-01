@@ -2,8 +2,8 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: "Audiment vs Fluix | Full 2026 Comparison",
-  description: "Evaluating Audiment vs Fluix? Compare dynamic proof-based audit execution vs static PDF form routing, live camera verification vs gallery uploads, automated 48-hour CAPA SLAs, and per-location pricing.",
+  title: 'Audiment vs Fluix | Full 2026 Comparison',
+  description: 'Evaluating Audiment vs Fluix? Compare dynamic proof-based audit execution vs static PDF form routing, live camera verification vs gallery uploads, automated.',
   path: "/compare/audiment-vs-fluix",
 })
 

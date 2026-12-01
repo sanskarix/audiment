@@ -24,6 +24,33 @@ if (admin.apps.length === 0) {
 const db = admin.firestore();
 const webhookUrl = process.env.GOOGLE_SHEET_SIGNUP_WEBHOOK_URL;
 
+const KNOWN_DIAL_CODES = ['+971', '+966', '+91', '+65', '+61', '+49', '+44', '+1'];
+
+function splitPhoneNumber(rawPhone) {
+  const trimmed = String(rawPhone || '').trim();
+  if (!trimmed) return { countryCode: '', phoneNumber: '' };
+
+  const spaceMatch = trimmed.match(/^(\+\d{1,4})\s+(.+)$/);
+  if (spaceMatch) {
+    return { countryCode: spaceMatch[1], phoneNumber: spaceMatch[2].trim() };
+  }
+
+  if (trimmed.startsWith('+')) {
+    for (const code of KNOWN_DIAL_CODES) {
+      if (trimmed.startsWith(code)) {
+        return { countryCode: code, phoneNumber: trimmed.slice(code.length).trim() };
+      }
+    }
+    const digitsOnly = trimmed.slice(1).replace(/\D/g, '');
+    if (digitsOnly.length > 10) {
+      const codeLen = digitsOnly.length - 10;
+      return { countryCode: `+${digitsOnly.slice(0, codeLen)}`, phoneNumber: digitsOnly.slice(codeLen) };
+    }
+  }
+
+  return { countryCode: '', phoneNumber: trimmed };
+}
+
 function formatISTTime(date) {
   const dateStr = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kolkata',
@@ -98,6 +125,7 @@ async function runSync() {
 
     const { dateStr, timeStr, isoStr } = formatISTTime(dateObj);
     const attr = u.attribution || u.metadata || {};
+    const { countryCode, phoneNumber } = splitPhoneNumber(u.phone);
 
     const payload = {
       date: u.metadata?.signupDate || dateStr,
@@ -107,7 +135,8 @@ async function runSync() {
       time: u.metadata?.signupTimeIST || timeStr,
       device: u.device || u.metadata?.device || attr.deviceType || 'Desktop (macOS / Chrome)',
       companyName: companyName,
-      phone: u.phone || '',
+      countryCode: countryCode,
+      phone: phoneNumber,
       industry: u.industry || '',
       city: attr.city || u.city || '',
       region: attr.region || u.region || '',

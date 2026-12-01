@@ -33,6 +33,7 @@ const HEADERS = [
   "Time (my)",
   "Device",
   "Company Name",
+  "Country Code",
   "Phone",
   "Industry",
   "City",
@@ -105,6 +106,12 @@ function doPost(e) {
       }
     }
 
+    // Split phone into Country Code (Col H) and Phone (Col I) if not already separated
+    const splitPhone = splitPhoneParts(
+      data.phone || data.Phone || "",
+      data.countryCode || data.CountryCode || data["Country Code"] || ""
+    );
+
     // Map incoming JSON properties to the exact columns:
     const rowValues = [
       data.date || data.Date || "",
@@ -114,7 +121,8 @@ function doPost(e) {
       data.time || data.Time || "",
       data.device || data.Device || "",
       data.companyName || data.company || data["Company Name"] || "",
-      data.phone || data.Phone || "",
+      splitPhone.countryCode,
+      splitPhone.phoneNumber,
       data.industry || data.Industry || "",
       data.city || data.City || "",
       data.region || data.state || data["Region / State"] || "",
@@ -139,26 +147,32 @@ function doPost(e) {
       data.rawTimestamp || data.createdAt || new Date().toISOString()
     ];
 
-    // Append the row
-    sheet.appendRow(rowValues);
-    const newRowIndex = sheet.getLastRow();
+    // Insert new signup at the top (row 2, directly below the frozen header row)
+    // and format Country Code (H) & Phone (I) as plain text so "+91" keeps its "+" sign.
+    sheet.insertRowAfter(1);
+    const newRowIndex = 2;
     const rowRange = sheet.getRange(newRowIndex, 1, 1, HEADERS.length);
+    sheet.getRange(newRowIndex, 8, 1, 2).setNumberFormat("@");
+    rowRange.setValues([rowValues]);
 
-    // Apply row styling
+    // Reset inherited header styling from row 1 and apply clean data row styling
     rowRange.setFontFamily("Inter");
     rowRange.setFontSize(10);
+    rowRange.setFontWeight("normal");
+    rowRange.setFontColor("#000000");
+    rowRange.setHorizontalAlignment("left");
     rowRange.setVerticalAlignment("middle");
     sheet.setRowHeight(newRowIndex, 28);
 
-    // Subtle alternating zebra shading
-    if (newRowIndex % 2 === 0) {
+    // Subtle alternating zebra shading based on total row count so adjacent rows alternate
+    if (sheet.getLastRow() % 2 === 0) {
       rowRange.setBackground("#F8FAFC");
     } else {
       rowRange.setBackground("#FFFFFF");
     }
 
-    // Center-align key short columns: Date(1), UTM Source(4), Time(5), Country(12), Role(27), Status(28)
-    [1, 4, 5, 12, 27, 28].forEach(function (col) {
+    // Center-align key short columns: Date(1), UTM Source(4), Time(5), Country Code(8), Country(13), Role(28), Status(29)
+    [1, 4, 5, 8, 13, 28, 29].forEach(function (col) {
       sheet.getRange(newRowIndex, col).setHorizontalAlignment("center");
     });
 
@@ -218,34 +232,130 @@ function setupSheetFormatting(sheet) {
     5: 220, // Time (my)
     6: 220, // Device
     7: 180, // Company Name
-    8: 150, // Phone
-    9: 150, // Industry
-    10: 120, // City
-    11: 130, // Region / State
-    12: 90,  // Country
-    13: 140, // Operating Countries
-    14: 120, // UTM Medium
-    15: 150, // UTM Campaign
-    16: 140, // UTM Content
-    17: 140, // UTM Term
-    18: 200, // Referrer
-    19: 240, // Landing Page
-    20: 130, // IP Address
-    21: 110, // Browser
-    22: 110, // OS
-    23: 130, // Screen Resolution
-    24: 130, // Timezone
-    25: 180, // Organization ID
-    26: 240, // User UID
-    27: 100, // Role
-    28: 110, // Account Status
-    29: 250, // User Agent
-    30: 220  // Created At (ISO)
+    8: 115, // Country Code
+    9: 150, // Phone
+    10: 150, // Industry
+    11: 120, // City
+    12: 130, // Region / State
+    13: 90,  // Country
+    14: 140, // Operating Countries
+    15: 120, // UTM Medium
+    16: 150, // UTM Campaign
+    17: 140, // UTM Content
+    18: 140, // UTM Term
+    19: 200, // Referrer
+    20: 240, // Landing Page
+    21: 130, // IP Address
+    22: 110, // Browser
+    23: 110, // OS
+    24: 130, // Screen Resolution
+    25: 130, // Timezone
+    26: 180, // Organization ID
+    27: 240, // User UID
+    28: 100, // Role
+    29: 110, // Account Status
+    30: 250, // User Agent
+    31: 220  // Created At (ISO)
   };
 
   for (const colIndex in widths) {
     sheet.setColumnWidth(parseInt(colIndex), widths[colIndex]);
   }
+
+  // Ensure Country Code (H) and Phone (I) remain plain text
+  sheet.getRange("H:I").setNumberFormat("@");
+}
+
+/**
+ * Splits a combined phone string (e.g. "+91 8962630567" or "+918962630567")
+ * into { countryCode, phoneNumber }.
+ */
+function splitPhoneParts(rawPhone, explicitCountryCode) {
+  const trimmed = String(rawPhone || "").trim();
+  const cleanExplicit = String(explicitCountryCode || "").trim();
+
+  if (!trimmed) {
+    return { countryCode: cleanExplicit, phoneNumber: "" };
+  }
+
+  const spaceMatch = trimmed.match(/^(\+\d{1,4})\s+(.+)$/);
+  if (spaceMatch) {
+    return {
+      countryCode: cleanExplicit || spaceMatch[1],
+      phoneNumber: spaceMatch[2].trim()
+    };
+  }
+
+  const knownCodes = ["+971", "+966", "+91", "+65", "+61", "+49", "+44", "+1"];
+  if (trimmed.indexOf("+") === 0) {
+    for (let i = 0; i < knownCodes.length; i++) {
+      if (trimmed.indexOf(knownCodes[i]) === 0) {
+        return {
+          countryCode: cleanExplicit || knownCodes[i],
+          phoneNumber: trimmed.slice(knownCodes[i].length).trim()
+        };
+      }
+    }
+    const digitsOnly = trimmed.slice(1).replace(/\D/g, "");
+    if (digitsOnly.length > 10) {
+      const codeLen = digitsOnly.length - 10;
+      return {
+        countryCode: cleanExplicit || ("+" + digitsOnly.slice(0, codeLen)),
+        phoneNumber: digitsOnly.slice(codeLen)
+      };
+    }
+  }
+
+  return {
+    countryCode: cleanExplicit,
+    phoneNumber: trimmed
+  };
+}
+
+/**
+ * One-time helper to migrate an existing sheet that still has combined "Phone" in Col H.
+ * Run "migrateSplitPhoneColumn" from the Apps Script editor if you already have existing rows.
+ */
+function migrateSplitPhoneColumn() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet || sheet.getLastRow() === 0) {
+    Logger.log("Sheet not found or empty.");
+    return;
+  }
+
+  const colHHeader = String(sheet.getRange(1, 8).getValue()).trim();
+  if (colHHeader === "Country Code") {
+    Logger.log("Already migrated: Column H is already 'Country Code'.");
+    return;
+  }
+
+  // Insert new column after H (becomes new Col I), then rename H -> Country Code, I -> Phone
+  sheet.insertColumnAfter(8);
+  sheet.getRange(1, 8).setValue("Country Code");
+  sheet.getRange(1, 9).setValue("Phone");
+  sheet.getRange(1, 8).copyFormatToRange(sheet, 9, 9, 1, 1);
+  sheet.setColumnWidth(8, 115);
+  sheet.setColumnWidth(9, 150);
+
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    const existingValues = sheet.getRange(2, 8, lastRow - 1, 1).getDisplayValues();
+    const countryCodes = [];
+    const phoneNumbers = [];
+
+    for (let i = 0; i < existingValues.length; i++) {
+      const parsed = splitPhoneParts(existingValues[i][0], "");
+      countryCodes.push([parsed.countryCode]);
+      phoneNumbers.push([parsed.phoneNumber]);
+    }
+
+    sheet.getRange(2, 8, lastRow - 1, 2).setNumberFormat("@");
+    sheet.getRange(2, 8, lastRow - 1, 1).setValues(countryCodes).setHorizontalAlignment("center");
+    sheet.getRange(2, 9, lastRow - 1, 1).setValues(phoneNumbers).setHorizontalAlignment("left");
+  }
+
+  Logger.log("Migration complete: split Col H into Country Code (H) and Phone (I).");
 }
 
 /**
@@ -263,7 +373,8 @@ function testSignup() {
         time: Utilities.formatDate(new Date(), "Asia/Kolkata", "hh:mm:ss a") + " (IST / UTC+5:30)",
         device: "Desktop (macOS / Chrome)",
         companyName: "Audiment Test Org",
-        phone: "+91 9876543210",
+        countryCode: "+91",
+        phone: "9876543210",
         industry: "Testing",
         city: "Mumbai",
         region: "Maharashtra",

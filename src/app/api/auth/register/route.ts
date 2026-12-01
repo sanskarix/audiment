@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { adminAuth, adminDb } from '@/lib/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
-import { sendFounderSignupAlertEmail } from '@/lib/resend';
 import { getInitialTemplatesForOrg } from '@/lib/compliance-templates';
 import { logSignupToGoogleSheet, buildSignupPayload } from '@/lib/googleSheetLogger';
 
@@ -276,22 +275,7 @@ export async function POST(req: Request) {
       sameSite: 'lax',
     });
 
-    // ── 7. Deliver Founder Alert Email in Background ─────────────────────────
-    const newCount = currentFreeCount + 1;
-    sendFounderSignupAlertEmail({
-      fullName: normalizedName,
-      companyName: normalizedCompany,
-      email: normalizedEmail,
-      phone: normalizedPhone,
-      industry: selectedIndustry,
-      orgId,
-      freeAccountCount: newCount,
-      maxCap: MAX_FREE_ACCOUNTS,
-    }).catch((alertErr) => {
-      console.error('[register] Founder alert background send failed:', alertErr);
-    });
-
-    // ── 8. Log to Google Sheet ───────────────────────────────────────────────
+    // ── 7. Log to Google Sheet ───────────────────────────────────────────────
     try {
       await logSignupToGoogleSheet({
         fullName: normalizedName,

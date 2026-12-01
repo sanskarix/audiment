@@ -4,6 +4,7 @@ export interface SignupLogData {
   fullName: string;
   email: string;
   phone?: string;
+  countryCode?: string;
   companyName: string;
   industry?: string;
   country?: string;
@@ -13,6 +14,58 @@ export interface SignupLogData {
   role?: string;
   createdAt?: Date | number | string | null;
   attribution?: Record<string, any> | null;
+}
+
+const KNOWN_DIAL_CODES = ['+971', '+966', '+91', '+65', '+61', '+49', '+44', '+1'];
+
+/**
+ * Splits a combined phone string (e.g. "+91 8962630567" or "+918962630567")
+ * into separate countryCode ("+91") and phoneNumber ("8962630567") fields.
+ */
+export function splitPhoneNumber(
+  rawPhone?: string,
+  explicitCountryCode?: string
+): { countryCode: string; phoneNumber: string } {
+  const trimmed = (rawPhone || '').trim();
+  const cleanExplicitCode = (explicitCountryCode || '').trim();
+
+  if (!trimmed) {
+    return { countryCode: cleanExplicitCode, phoneNumber: '' };
+  }
+
+  // Matches "+91 8962630567" (space-separated dial code and local number)
+  const spaceSeparated = trimmed.match(/^(\+\d{1,4})\s+(.+)$/);
+  if (spaceSeparated) {
+    return {
+      countryCode: cleanExplicitCode || spaceSeparated[1],
+      phoneNumber: spaceSeparated[2].trim(),
+    };
+  }
+
+  // Matches "+918962630567" (no space) against known dial codes longest-first
+  if (trimmed.startsWith('+')) {
+    for (const code of KNOWN_DIAL_CODES) {
+      if (trimmed.startsWith(code)) {
+        return {
+          countryCode: cleanExplicitCode || code,
+          phoneNumber: trimmed.slice(code.length).trim(),
+        };
+      }
+    }
+    const digitsOnly = trimmed.slice(1).replace(/\D/g, '');
+    if (digitsOnly.length > 10) {
+      const codeLen = digitsOnly.length - 10;
+      return {
+        countryCode: cleanExplicitCode || `+${digitsOnly.slice(0, codeLen)}`,
+        phoneNumber: digitsOnly.slice(codeLen),
+      };
+    }
+  }
+
+  return {
+    countryCode: cleanExplicitCode,
+    phoneNumber: trimmed,
+  };
 }
 
 export interface EnrichedUserMetadata {
@@ -203,6 +256,7 @@ export async function buildSignupPayload(data: SignupLogData) {
   const userAgent = attr.userAgent || reqCtx.rawUa || "Unknown";
 
   const countriesStr = Array.isArray(data.countries) ? data.countries.join(", ") : data.country || "IN";
+  const { countryCode, phoneNumber } = splitPhoneNumber(data.phone, data.countryCode);
 
   // Google Sheet Row Payload - ORDER IS CRITICAL TO MATCH USER'S SPECIFICATION:
   // 1. Date, 2. Full Name, 3. Email, 4. UTM source, 5. Time (my), 6. Device, then later on other things
@@ -217,7 +271,8 @@ export async function buildSignupPayload(data: SignupLogData) {
 
     // ── Then later on other things ──
     companyName: data.companyName,
-    phone: data.phone || "",
+    countryCode: countryCode,
+    phone: phoneNumber,
     industry: data.industry || "",
     city: city,
     region: region,

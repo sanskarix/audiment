@@ -18,7 +18,7 @@ export default function CompareFulcrum() {
       heroSubtext="Fulcrum is an outdoor geospatial data-collection tool designed for environmental scientists, civil surveyors, and utility crews mapping physical assets on GIS coordinates. Audiment is an operational accountability system purpose-built for multi-unit food service, retail, and franchise networks that deploys instantly, blocks gallery cheating, and enforces automated 48-hour store CAPAs."
       quickVerdict={{
         verdictSummary:
-          "Fulcrum is an industry-leading mobile GIS data-collection platform tailored for civil engineers, environmental consultants, and utility technicians collecting spatial data points (e.g., utility poles, pipeline valves, bridge joints) tied to Esri ArcGIS and spatial maps. However, deploying Fulcrum for multi-location retail, restaurant, or franchise audits reveals critical operational gaps: Fulcrum lacks native store audit scoring engines, does not support critical-failure overrides, allows users to upload unverified photos from phone storage, and lacks native 48-hour store CAPA workflows with SLA escalations. Audiment provides purpose-built operational auditing: hardware-gated live camera verification, store polygon geofencing, weighted scoring math, and flat per-location pricing with unlimited frontline users.",
+          "Fulcrum is an industry-leading mobile GIS data-collection platform tailored for civil engineers, environmental consultants, and utility technicians collecting spatial data points (e.g., utility poles, pipeline valves, bridge joints) tied to Esri ArcGIS and spatial maps. However, deploying Fulcrum for multi-location retail, restaurant, or franchise audits reveals critical operational gaps: Fulcrum lacks native store audit scoring engines, does not support critical-failure overrides, allows users to upload unverified photos from phone storage, and lacks native 48-hour store CAPA workflows with SLA escalations. Audiment provides purpose-built operational auditing: hardware-gated live camera verification, store polygon geofencing, weighted scoring math, and custom location-based pricing with zero per-seat fees for frontline teams.",
         audimentBestFor:
           "Operations directors, franchise leaders, and QA managers managing 10 to 500+ restaurants, retail stores, or hospitality branches who need store-level brand standards, food safety compliance, automated SLA issue escalation, and transparent per-location pricing without GIS licensing fees.",
         competitorBestFor:
@@ -69,7 +69,7 @@ export default function CompareFulcrum() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited audits, and zero per-seat fees—allowing brands to invite every shift lead and store manager without budget penalties.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Charges per user per month ($35 to $60+/user/month). For a 30-store retail brand with 3 managers per store (90 users), Fulcrum costs $3,150 to $5,400 monthly for spatial survey software.",
         },
@@ -103,7 +103,7 @@ export default function CompareFulcrum() {
         },
         {
           title: "Zero per-seat licensing penalties",
-          text: "Audiment offers a Free Forever tier for 1 location and custom flat pricing for multi-unit rollouts, eliminating enterprise per-seat licensing penalties. Every shift supervisor, kitchen lead, and store manager has an individual login at no extra cost.",
+          text: "Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches, eliminating enterprise per-seat licensing penalties. Every shift supervisor, kitchen lead, and store manager gets an individual login at no seat cost.",
         },
       ]}
       whoShouldChooseCompetitor={[
@@ -118,7 +118,7 @@ export default function CompareFulcrum() {
       ]}
       operationalOutcomeDifference={{
         title: "Operational Outcome Difference: Geographic Mapping vs. Operational Store Governance",
-        text: "GIS data collection tools map geographic assets, but they fail to enforce operational accountability across distributed retail stores. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and flat per-location pricing to drive brand consistency across all locations.",
+        text: "GIS data collection tools map geographic assets, but they fail to enforce operational accountability across distributed retail stores. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and custom location-based pricing to drive brand consistency across all locations.",
       }}
       faqs={[
         {
@@ -129,7 +129,7 @@ export default function CompareFulcrum() {
         {
           question: "How do Audiment and Fulcrum compare on pricing?",
           answer:
-            "Fulcrum charges $35 to $60+ per user per month. Audiment provides a Free Forever tier for single-location operators and custom flat pricing for multi-unit brands with unlimited locations and frontline users without per-seat licensing penalties.",
+            "Fulcrum charges $35 to $60+ per user per month. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active sites with unlimited frontline users and zero per-seat licensing penalties.",
         },
         {
           question: "How does Audiment handle corrective actions differently than Fulcrum?",

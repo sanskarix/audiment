@@ -64,7 +64,7 @@ export default function CompareDevicemagic() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers a completely Free tier for 1 physical location (including up to 3 auditor logins, 25 audits/month, and full proof verification) and a Paid tier with custom flat pricing where everything is unlimited—unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits and templates.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Charges per device or per user per month. Onboarding shift supervisors and store managers across 30+ locations creates steep per-seat software costs."
         },
         {
@@ -100,7 +100,7 @@ export default function CompareDevicemagic() {
       ]}
       operationalOutcomeDifference={{
         title: "Operational Outcome Difference",
-        text: "Mobile form tools replace paper clipboards, but they fail to enforce operational accountability across distributed stores. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and flat per-location pricing to drive brand consistency across all locations.",
+        text: "Mobile form tools replace paper clipboards, but they fail to enforce operational accountability across distributed stores. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and custom location-based pricing to drive brand consistency across all locations.",
       }}
       faqs={[
         {
@@ -109,7 +109,7 @@ export default function CompareDevicemagic() {
         },
         {
           question: "How do Audiment and DeviceMagic compare on pricing?",
-          answer: "DeviceMagic charges per device/user per month. Audiment provides a 100% Free tier for single-location operators (up to 3 auditors and 25 audits/month) and a Paid tier with custom flat pricing offering unlimited locations and frontline users without per-seat licensing penalties."
+          answer: "DeviceMagic charges per device/user per month. Audiment provides 1-location starter access for evaluation (up to 3 auditors and 25 audits/month) and custom multi-unit quotes scoped to active sites with unlimited frontline users and zero per-seat penalties."
         },
         {
           question: "How does Audiment handle corrective actions differently than DeviceMagic?",

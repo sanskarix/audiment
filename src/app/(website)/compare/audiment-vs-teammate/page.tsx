@@ -84,7 +84,7 @@ export default function CompareTeammate() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Enterprise licensing based on licensed internal auditor seats, typically requiring $2,000 to $5,000 annually per named auditor seat.",
         },
@@ -100,7 +100,7 @@ export default function CompareTeammate() {
         },
         {
           title: "Fraction of the cost for physical store networks",
-          text: "Audiment offers a 100% Free tier for 1 location and custom flat paid pricing with unlimited frontline users and audits, delivering immediate operational ROI without expensive per-seat auditor licensing.",
+          text: "Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches, delivering immediate operational ROI without expensive per-seat auditor licensing.",
         },
       ]}
       whoShouldChooseCompetitor={[

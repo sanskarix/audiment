@@ -105,8 +105,8 @@ Convert inspection failures into tracked remediation tasks with hard turnaround 
 • Unannounced Surprise Audits:
 Dispatch surprise inspections that stay hidden from store schedules until execution begins, paired with live camera and browser GPS proof.
 
-• Fair, Scalable Pricing:
-Audiment provides a Free Forever tier for 1 location (up to 3 auditors, 25 audits/mo), and custom flat pricing for multi-unit operators with unlimited locations and zero per-seat fees, so every frontline manager can participate in compliance without blowing software budgets.`,
+• Fair, Location-Scoped Pricing:
+Audiment provides 1-location starter access for evaluation (up to 3 auditors, 25 audits/mo), and custom multi-unit quotes scoped to active locations with unlimited frontline users and zero per-seat fees—so every shift manager can participate without inflating software costs.`,
           },
         ]}
         faqs={[

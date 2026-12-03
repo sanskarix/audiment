@@ -129,7 +129,7 @@ export default function CompareZenput() {
         },
         {
           question: "How do Audiment and Zenput compare on pricing?",
-          answer: "Zenput typically requires enterprise annual contracts with high minimum commitment levels ($10,000+ per year). Audiment provides a 100% Free tier for 1 location and a Paid tier with custom flat pricing for multi-unit rollouts that includes unlimited locations, audits, and frontline users without per-seat fees, making it predictable, flexible, and accessible for both mid-market and large chains."
+          answer: "Zenput typically requires enterprise annual contracts with high minimum commitment levels ($10,000+ per year). Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active sites with unlimited frontline users and zero per-seat fees—making rollouts predictable and flexible for mid-market and large chains."
         },
         {
           question: "How does Audiment prevent audit cheating compared to Zenput?",

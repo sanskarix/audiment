@@ -69,7 +69,7 @@ export default function CompareFormCom() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited audits, and zero per-seat fees—allowing brands to invite every shift lead and store manager without budget penalties.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Enterprise custom quotes with high annual platform fees, implementation consulting packages, and seat or submission volume charges.",
         },
@@ -118,7 +118,7 @@ export default function CompareFormCom() {
       ]}
       operationalOutcomeDifference={{
         title: "Operational Outcome Difference: Custom Enterprise Forms vs. Frontline Store Governance",
-        text: "Heavy form automation engines can capture complex datasets, but multi-location brands require rapid execution, frontline adoption, and automated issue closure. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and flat per-location pricing to drive brand consistency without enterprise software bloat.",
+        text: "Heavy form automation engines can capture complex datasets, but multi-location brands require rapid execution, frontline adoption, and automated issue closure. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and custom location-based pricing to drive brand consistency without enterprise software bloat.",
       }}
       faqs={[
         {
@@ -134,7 +134,7 @@ export default function CompareFormCom() {
         {
           question: "How do Audiment and Form.com compare on pricing?",
           answer:
-            "Form.com requires enterprise annual contracts with custom quotes and consulting fees. Audiment offers a Free Forever tier for 1 location, and custom flat pricing for multi-unit brands with unlimited locations, audits, and users—ensuring every shift lead and assistant manager has a personal login without seat fees.",
+            "Form.com requires enterprise annual contracts with custom quotes and consulting fees. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches—ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
         },
         {
           question: "How does Audiment prevent fraudulent audits compared to Form.com?",

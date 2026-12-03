@@ -23,7 +23,7 @@ const pricingStructuredData = {
       url: 'https://audiment.in/pricing',
       name: 'Audiment Pricing — Free & Pro Tiers for Multi-Location Operations',
       description:
-        'Official pricing guide for Audiment audit software. Free tier for 1 location (3 auditors, 25 audits/month) and Pro plan with custom flat per-location pricing, unlimited frontline users, and automated 48-hour CAPA SLAs.',
+        'Official pricing guide for Audiment audit software. 1-location starter access (3 auditors, 25 audits/month) and custom multi-unit quotes scoped to active branches—with unlimited frontline users and automated 48-hour CAPA SLAs.',
       isPartOf: {
         '@type': 'WebSite',
         '@id': 'https://audiment.in/#website',

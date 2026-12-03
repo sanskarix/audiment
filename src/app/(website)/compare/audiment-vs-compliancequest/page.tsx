@@ -65,7 +65,7 @@ export default function CompareCompliancequest() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers a completely Free tier for 1 physical location (including up to 3 auditor logins, 25 audits/month, and full proof verification) and a Paid tier with custom flat pricing where everything is unlimited—unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits and templates.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Requires purchasing Salesforce platform user licenses plus ComplianceQuest application subscriptions, creating heavy per-user licensing costs."
         },
         {
@@ -90,7 +90,7 @@ export default function CompareCompliancequest() {
         },
         {
           title: "No Salesforce licensing tax",
-          text: "Audiment functions independently with zero Salesforce dependencies, offering a 100% Free tier for 1 location and custom flat paid pricing with unlimited frontline users and audits."
+          text: "Audiment functions independently with zero Salesforce dependencies, offering 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches."
         }
       ]}
       whoShouldChooseCompetitor={[
@@ -118,7 +118,7 @@ export default function CompareCompliancequest() {
         },
         {
           question: "How do Audiment and ComplianceQuest compare on pricing?",
-          answer: "ComplianceQuest requires Salesforce platform licenses plus ComplianceQuest subscription fees. Audiment offers a 100% Free tier for 1 location (including up to 3 auditor logins and 25 audits/month) and a Paid tier with custom flat pricing for multi-unit rollouts that includes unlimited locations, frontline auditors, and inspections without per-seat taxes."
+          answer: "ComplianceQuest requires Salesforce platform licenses plus ComplianceQuest subscription fees. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches—with unlimited frontline auditors and zero per-seat taxes."
         },
         {
           question: "How does Audiment prevent audit cheating in stores?",

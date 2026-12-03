@@ -73,7 +73,7 @@ export default function CompareTemplate({
     {
       question: 'How does Audiment pricing compare?',
       answer:
-        'Audiment offers a free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits/month, and full proof-verification features). For multi-location operations, our paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users with zero per-seat fees, and unlimited monthly audits and templates.',
+        'Audiment offers 1-location starter access for evaluation (supporting up to 3 auditor logins, 25 audits/month, and live proof-verification features). For multi-location operations, plans are custom-quoted to your active branch count and scope—with unlimited frontline logins, zero per-seat fees, and no integration setup costs.',
     },
     {
       question: 'How does the migration process work?',
@@ -147,7 +147,7 @@ export default function CompareTemplate({
     '@id': `https://audiment.in${path}/#software`,
     name: `Audiment – ${heroH1}`,
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, iOS, Android',
+    operatingSystem: 'Web, iOS, Android (Mobile Browser)',
     url: `https://audiment.in${path}`,
     description:
       heroSubtext ||
@@ -156,7 +156,7 @@ export default function CompareTemplate({
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Free tier for 1 location; Paid tier is custom flat pricing with unlimited everything',
+      description: '1-location starter access for evaluation; custom multi-unit quotes scoped to active locations',
     },
     isSimilarTo: {
       '@type': 'SoftwareApplication',
@@ -167,7 +167,7 @@ export default function CompareTemplate({
       'GPS Location & Timestamp Verification at Submission',
       'Automated Corrective Actions (CAPA) with 48-Hour SLA',
       'Multi-Location Operational Drift Analytics',
-      'Flat Per-Location Pricing with Unlimited Users',
+      'Custom Location-Based Pricing with Zero Per-Seat Fees',
       'Zero-Install Mobile Browser Execution (Android & iOS)',
     ],
     publisher: { '@id': 'https://audiment.in/#organization' },

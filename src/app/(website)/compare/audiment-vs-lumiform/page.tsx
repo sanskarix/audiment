@@ -55,7 +55,7 @@ export default function CompareLumiform() {
         {
           area: "Pricing Economics & Frontline Staffing Scalability",
           audiment:
-            "Offers a Free Forever tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited audits, and zero per-seat fees—allowing brands to invite every shift lead and store manager without budget penalties.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Charges per user per month. For a 30-location restaurant chain with 3 managers per store (90 users), Lumiform's professional tier costs €1,440 to €2,610 monthly (€17k–€31k/yr), forcing brands to ration licenses to traveling district managers only.",
         },
@@ -129,7 +129,7 @@ export default function CompareLumiform() {
         {
           question: "Why is Lumiform's per-user pricing a problem for 30+ location chains?",
           answer:
-            "Lumiform charges €16 to €29/user/month on standard plans and up to €100/user on enterprise tiers. For a 30-store brand with 3 managers per store (90 users), software costs exceed €1,500 to €4,500 monthly. Audiment provides custom flat pricing with zero per-seat fees, allowing you to give every shift manager and assistant lead a personal login at predictable flat rates.",
+            "Lumiform charges €16 to €29/user/month on standard plans and up to €100/user on enterprise tiers. For a 30-store brand with 3 managers per store (90 users), software costs exceed €1,500 to €4,500 monthly. Audiment provides custom location-based quotes with zero per-seat fees, allowing you to give every shift manager and assistant lead a personal login without headcount penalties.",
         },
         {
           question: "Can employees upload old photos in Lumiform?",

@@ -30,7 +30,7 @@ export default function QSRAuditSoftware() {
             url: 'https://audiment.in/solutions/qsr-audit-software',
             description:
               'Shift-by-shift digital audit software for fast-food and QSR chains managing 30–50 outlets. Standardized checklists, automated corrective actions, and real-time operational dashboards.',
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free tier available for 1 location; Paid tier is custom flat pricing with unlimited everything' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: '1-location starter access for evaluation; custom multi-unit quotes scoped to active outlets' },
             provider: { '@type': 'Organization', name: 'Audiment', url: 'https://audiment.in' },
           }),
         }}
@@ -142,7 +142,7 @@ export default function QSRAuditSoftware() {
           {
             question: "How does Audiment pricing work for multi-location operations?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location businesses, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users and auditor logins (zero per-seat fees), and unlimited monthly audits and templates."
+              "Audiment offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits per month, and live proof verification). For multi-location QSR chains, plans are custom-quoted around your active store count—with unlimited frontline users and zero per-seat or integration fees."
           },
           {
             question: "Why do paper checklists and spreadsheets fail when a QSR chain reaches 30–50 outlets?",

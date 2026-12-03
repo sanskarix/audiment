@@ -84,7 +84,7 @@ export default function CompareFastpath() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Pricing is based on ERP systems connected and active ERP user counts ($10,000 to $50,000+/year), structured as enterprise cybersecurity software.",
         },

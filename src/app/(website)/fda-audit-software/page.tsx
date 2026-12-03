@@ -23,7 +23,7 @@ const softwareSchema = {
   operatingSystem: 'Web, iOS, Android',
   url: 'https://audiment.in/fda-audit-software',
   description: 'FDA & FSMA food safety inspection management software for multi-location food service operators, central kitchens, and food manufacturing facilities worldwide.',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free tier available for 1 location; Paid tier is custom flat pricing' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: '1-location starter access for evaluation; custom multi-unit quotes scoped to active locations' },
   provider: { '@type': 'Organization', name: 'Audiment', url: 'https://audiment.in' },
 }
 

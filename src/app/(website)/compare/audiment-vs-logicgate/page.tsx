@@ -84,7 +84,7 @@ export default function CompareLogicgate() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Enterprise pricing based on Risk Cloud applications and named user tiers, typically requiring $20,000 to $60,000+ annual software contracts.",
         },
@@ -100,7 +100,7 @@ export default function CompareLogicgate() {
         },
         {
           title: "Fraction of the cost for physical store networks",
-          text: "Audiment offers a 100% Free tier for 1 location and custom flat paid pricing with unlimited frontline users and audits, delivering immediate operational ROI without expensive GRC platform licensing.",
+          text: "Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active sites, delivering immediate operational ROI without expensive GRC platform licensing.",
         },
       ]}
       whoShouldChooseCompetitor={[

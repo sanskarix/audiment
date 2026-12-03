@@ -129,7 +129,7 @@ export default function CompareGoAudits() {
         },
         {
           question: "How do Audiment and GoAudits compare on pricing for 25+ locations?",
-          answer: "GoAudits typically charges per user, meaning costs scale as you give logins to shift managers, head chefs, and regional coaches. Audiment provides a 100% Free tier for 1 location (with up to 3 auditor logins and 25 audits/month) and a Paid tier with custom flat pricing that includes unlimited locations, audits, and frontline users without per-seat fees, making it substantially more cost-effective and collaborative as your store count expands."
+          answer: "GoAudits typically charges per user, meaning costs scale as you give logins to shift managers, head chefs, and regional coaches. Audiment provides 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active stores with unlimited frontline users and zero per-seat fees—making rollouts far more cost-effective as your footprint expands."
         },
         {
           question: "What is Audiment's weighted scoring engine?",

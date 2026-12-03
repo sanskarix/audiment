@@ -74,7 +74,7 @@ export default function CompareJolt() {
         },
         {
           area: "Pricing Predictability & Licensing Structure",
-          audiment: "Offers 1-location starter access and custom multi-unit quotes built around active sites—zero mounted tablet hardware expenses, zero integration costs, and zero per-seat fees.",
+          audiment: "Offers 1-location starter access for evaluation and custom multi-unit quotes built around active sites—zero mounted tablet hardware expenses, zero integration costs, and zero per-seat fees.",
           competitor: "Often bundles subscription tiers with mandatory hardware purchases, replacement warranties, and consumable label roll contracts, increasing total cost of ownership."
         }
       ]}
@@ -121,7 +121,7 @@ export default function CompareJolt() {
         },
         {
           question: "How does the total cost of ownership compare between Audiment and Jolt?",
-          answer: "Jolt requires significant upfront hardware investment ($1,500 to $3,000+ per store in tablets, mounts, printers, and probes) plus ongoing costs for replacement equipment and specialized consumables. Audiment charges a flat per-location software subscription with unlimited users and zero hardware cost, saving organizations thousands of dollars per store."
+          answer: "Jolt requires significant upfront hardware investment ($1,500 to $3,000+ per store in tablets, mounts, printers, and probes) plus ongoing costs for replacement equipment and specialized consumables. Audiment provides custom location-based software quotes with unlimited frontline users and zero hardware cost, saving organizations thousands of dollars per store."
         },
         {
           question: "Can Audiment scale across hundreds of multi-unit locations faster than Jolt?",

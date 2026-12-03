@@ -108,8 +108,8 @@ Audits can only be submitted when device coordinates confirm the user is physica
 • Automated Closed-Loop CAPA Engine:
 Any failed standard triggers a corrective action ticket assigned to the store manager with a 24- to 48-hour SLA countdown. Closing the ticket requires uploading live photographic proof of correction, which must be signed off by regional leadership.
 
-• Fair, Scalable Pricing:
-Audiment offers a Free Forever tier for single-location setups, and a custom flat Paid Tier with zero per-seat fees—allowing brands to give every frontline employee, store manager, and auditor an account without per-user licensing taxes.`,
+• Fair, Location-Scoped Pricing:
+Audiment provides 1-location starter access for evaluation, and custom multi-unit quotes tailored to your active branch footprint—allowing brands to give every frontline employee, store manager, and auditor a login with zero per-seat fees.`,
           },
         ]}
         faqs={[
@@ -136,7 +136,7 @@ Audiment offers a Free Forever tier for single-location setups, and a custom fla
           {
             question: 'How does Audiment pricing compare to legacy checklist software?',
             answer:
-              'Legacy checklist software charges $20 to $60 per user per month, punishing businesses as they scale frontline staff. Audiment offers a Free Forever tier for 1 location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited users, and zero per-seat penalties.',
+              'Legacy checklist software charges $20 to $60 per user per month, punishing businesses as they scale frontline staff. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline logins and zero per-seat penalties.',
           },
         ]}
         relatedLinks={[

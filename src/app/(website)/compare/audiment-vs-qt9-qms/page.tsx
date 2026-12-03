@@ -84,7 +84,7 @@ export default function CompareQt9Qms() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Enterprise QMS software pricing based on user tiers, plant sites, and functional modules, typically costing $10,000 to $30,000+ per year.",
         },
@@ -100,7 +100,7 @@ export default function CompareQt9Qms() {
         },
         {
           title: "Fraction of the cost for physical store networks",
-          text: "Audiment offers a 100% Free tier for 1 location and custom flat paid pricing with unlimited frontline users and audits, delivering immediate operational ROI without expensive manufacturing QMS licensing.",
+          text: "Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active sites, delivering immediate operational ROI without expensive manufacturing QMS licensing.",
         },
       ]}
       whoShouldChooseCompetitor={[

@@ -105,8 +105,8 @@ const freeHighlights = [
 ];
 
 const paidHighlights = [
-  'Unlimited locations & branches',
-  'Unlimited auditors & users (Zero seat tax)',
+  'Scoped to your active locations & branches',
+  'Unlimited frontline logins (Zero per-seat fees)',
   'Unlimited monthly audits & checklists',
   'Automated 48-hour SLA corrective actions',
   'Multi-branch score rollups & trend alerts',
@@ -130,8 +130,8 @@ const comparisonCategories: TableCategory[] = [
   {
     category: 'Capacity & Operational Limits',
     rows: [
-      { label: 'Physical locations', free: { sym: '—', label: '1 location', dim: true }, paid: { sym: '✓', label: 'Unlimited' } },
-      { label: 'Auditors & user logins', free: { sym: '—', label: 'Up to 3 users', dim: true }, paid: { sym: '✓', label: 'Unlimited (Zero seat tax)' } },
+      { label: 'Physical locations', free: { sym: '—', label: '1 location', dim: true }, paid: { sym: '✓', label: 'Custom to active branches' } },
+      { label: 'Auditors & user logins', free: { sym: '—', label: 'Up to 3 users', dim: true }, paid: { sym: '✓', label: 'Unlimited (Zero seat fee)' } },
       { label: 'Monthly audits allowance', free: { sym: '—', label: '25 audits / month', dim: true }, paid: { sym: '✓', label: 'Unlimited' } },
       { label: 'Audit templates', free: { sym: '—', label: '3 templates', dim: true }, paid: { sym: '✓', label: 'Unlimited' } },
       { label: 'Photo & video storage', free: { sym: '✓', label: 'Standard' }, paid: { sym: '✓', label: 'Unlimited high-res media' } },

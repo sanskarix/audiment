@@ -121,7 +121,7 @@ export default function CompareSafetyCulture() {
         },
         {
           question: "How does pricing compare between Audiment and SafetyCulture for 30 locations?",
-          answer: "SafetyCulture typically charges on a per-user, per-month seat licensing model. For 30 locations with 3 users per store (90 users), SafetyCulture can cost $2,000 to $3,500+ every month. Audiment provides a 100% Free tier for single-unit operators and a Paid tier with custom flat pricing that includes unlimited locations, audits, and frontline users without per-seat fees, reducing software overhead by 60% or more while empowering entire teams."
+          answer: "SafetyCulture typically charges on a per-user, per-month seat licensing model. For 30 locations with 3 users per store (90 users), SafetyCulture can cost $2,000 to $3,500+ every month. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations with unlimited frontline users and zero per-seat fees, cutting per-user software overhead while empowering entire teams."
         },
         {
           question: "Why does Audiment restrict photo gallery uploads while SafetyCulture allows them?",

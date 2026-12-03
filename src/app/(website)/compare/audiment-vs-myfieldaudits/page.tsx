@@ -18,7 +18,7 @@ export default function CompareMyfieldaudits() {
       heroSubtext="MyFieldAudits is a niche inspection tool designed for sports stadiums, convention centers, and event food concessions. Audiment is an operational accountability system purpose-built for multi-unit retail, restaurant, and franchise networks with mandatory live-camera captures, GPS submission gating, and automated 48-hour CAPA SLAs."
       quickVerdict={{
         verdictSummary:
-          "MyFieldAudits is tailored for stadium food services, arena concessions, and event hospitality operators who need basic pre-game inspection forms to score concession vendor stands on game day. However, multi-unit retail, quick-service restaurant (QSR), and franchise operators managing dozens of permanent commercial locations encounter serious operational limitations: MyFieldAudits relies on legacy form technology, permits users to attach unverified photos from phone camera rolls, lacks geofenced submission gating, and does not provide automated 48-hour store CAPA loops with cron alerts. Audiment provides a modern frontline operating system: live camera locks, GPS presence verification, weighted scoring math, and transparent flat-rate pricing with zero per-seat fees.",
+          "MyFieldAudits is tailored for stadium food services, arena concessions, and event hospitality operators who need basic pre-game inspection forms to score concession vendor stands on game day. However, multi-unit retail, quick-service restaurant (QSR), and franchise operators managing dozens of permanent commercial locations encounter serious operational limitations: MyFieldAudits relies on legacy form technology, permits users to attach unverified photos from phone camera rolls, lacks geofenced submission gating, and does not provide automated 48-hour store CAPA loops with cron alerts. Audiment provides a modern frontline operating system: live camera locks, GPS presence verification, weighted scoring math, and custom location-based pricing with zero per-seat fees.",
         audimentBestFor:
           "Operations directors, franchise leaders, and QA managers managing 10 to 500+ permanent restaurants, retail stores, or franchise branches who need strict anti-pencil-whipping controls, automated SLA issue escalation, and transparent per-location pricing without portal licensing penalties.",
         competitorBestFor:
@@ -69,7 +69,7 @@ export default function CompareMyfieldaudits() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location (including up to 3 auditor logins, 25 audits/month, and full proof verification) and a Paid tier with custom flat pricing where everything is unlimited—unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits and templates.",
+            "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor:
             "Uses quote-based licensing often tied to user seats or venue tiers, making frontline deployment across multiple shifts costly.",
         },
@@ -98,8 +98,8 @@ export default function CompareMyfieldaudits() {
           text: "In Audiment, a critical food safety or brand risk cannot be masked by high cleanliness scores. It instantly triggers a Critical Failure grade and auto-spawns a 48-hour CAPA task with 6-hour cron reminders.",
         },
         {
-          title: "Free tier & custom flat paid pricing with unlimited users",
-          text: "Audiment offers a Free Forever tier for 1 location and custom flat pricing for multi-unit rollouts. Every shift supervisor, kitchen lead, and store manager has an individual login at no extra cost, removing frontline licensing barriers.",
+          title: "Location-scoped pricing with zero per-seat fees",
+          text: "Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches. Every shift supervisor, kitchen lead, and store manager gets an individual login without per-seat barriers.",
         },
         {
           title: "Multi-location drift analytics across permanent branches",
@@ -118,7 +118,7 @@ export default function CompareMyfieldaudits() {
       ]}
       operationalOutcomeDifference={{
         title: "Operational Outcome Difference: Event-Day Forms vs. Continuous Store Governance",
-        text: "Niche venue checklist tools document event-day inspections, but multi-location brands require active oversight of frontline execution and automated issue closure. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and flat per-location pricing to drive brand consistency across all locations.",
+        text: "Niche venue checklist tools document event-day inspections, but multi-location brands require active oversight of frontline execution and automated issue closure. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and custom location-based pricing to drive brand consistency across all locations.",
       }}
       faqs={[
         {
@@ -129,7 +129,7 @@ export default function CompareMyfieldaudits() {
         {
           question: "How do Audiment and MyFieldAudits compare on pricing?",
           answer:
-            "MyFieldAudits uses quote-based licensing tied to user seats or venue tiers. Audiment provides a Free Forever tier for single-location operators and custom flat pricing offering unlimited locations and frontline users without per-seat licensing penalties.",
+            "MyFieldAudits uses quote-based licensing tied to user seats or venue tiers. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active sites with unlimited frontline users and zero per-seat licensing penalties.",
         },
         {
           question: "How does Audiment prevent audit cheating compared to MyFieldAudits?",

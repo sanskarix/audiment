@@ -84,7 +84,7 @@ export default function CompareResolver() {
         {
           area: "Pricing Structure & Frontline Scalability",
           audiment:
-            "Provides a 100% Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited audits, and zero per-seat fees.",
+            "Provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline logins and zero per-seat fees.",
           competitor:
             "Charges enterprise annual licensing ($15,000 to $40,000+/year) based on named investigator seats, incident volumes, and corporate modules.",
         },

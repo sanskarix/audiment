@@ -97,7 +97,7 @@ export default function CompareChecklistApps() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location (including up to 3 auditor logins, 25 audits/month, and full proof verification) and a Paid tier with custom flat pricing where everything is unlimited—unlimited locations, unlimited auditors and users with zero per-seat fees, and unlimited monthly audits and templates.",
+            "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor:
             "Generic checklist apps and task management tools (ClickUp, Asana) charge $10 to $30 per user per month. In a 50-store chain with 4 staff per store, seat fees cost $24,000 to $72,000/yr, forcing companies to ration access and return to paper.",
         },
@@ -127,7 +127,7 @@ export default function CompareChecklistApps() {
           text: "GPS submission gating and mandatory live in-app camera captures eliminate couch-auditing and pencil-whipping, ensuring leadership sees real store conditions.",
         },
         {
-          title: "Predictable flat pricing with zero per-seat taxes",
+          title: "Custom location-scoped pricing with zero per-seat fees",
           text: "Unlike generic task software that taxes your headcount, Audiment's flat-fee model allows you to invite every shift manager, assistant manager, and frontline auditor without budget bloat.",
         },
       ]}

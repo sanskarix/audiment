@@ -69,7 +69,7 @@ export default function CompareProntoforms() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers a completely Free tier for 1 physical location, and custom flat pricing for multi-unit brands with unlimited locations, unlimited audits, and zero per-seat fees—allowing brands to invite every shift lead and store manager without budget penalties.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Charges enterprise per-user monthly licensing fees ($50 to $100+/user/month). For a 40-store retail chain with 3 managers per store (120 users), TrueContext costs $72,000 to $144,000 annually.",
         },
@@ -95,7 +95,7 @@ export default function CompareProntoforms() {
         },
         {
           title: "Zero per-seat licensing penalties",
-          text: "Audiment offers a Free Forever tier for 1 location and custom flat pricing for multi-unit rollouts, eliminating enterprise per-seat licensing penalties. Every shift supervisor, kitchen lead, and store manager has an individual login at no extra cost.",
+          text: "Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches, eliminating enterprise per-seat licensing penalties. Every shift supervisor, kitchen lead, and store manager gets an individual login at no seat cost.",
         },
         {
           title: "Built-in anti-pencil-whipping controls",
@@ -118,7 +118,7 @@ export default function CompareProntoforms() {
       ]}
       operationalOutcomeDifference={{
         title: "Operational Outcome Difference: Industrial Field Routing vs. Store Operational Control",
-        text: "Industrial field service engines excel at complex asset maintenance workflows, but multi-location brands require rapid execution, frontline adoption, and automated issue closure. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and flat per-location pricing to drive brand consistency without enterprise software bloat.",
+        text: "Industrial field service engines excel at complex asset maintenance workflows, but multi-location brands require rapid execution, frontline adoption, and automated issue closure. Audiment combines live-camera verification, GPS gating, automated 48-hour CAPA SLAs, and custom location-based pricing to drive brand consistency without enterprise software bloat.",
       }}
       faqs={[
         {
@@ -129,7 +129,7 @@ export default function CompareProntoforms() {
         {
           question: "How do Audiment and ProntoForms compare on pricing for 30 locations?",
           answer:
-            "ProntoForms typically charges $50 to $100+ per user per month. For 30 locations with 3 users per store (90 users), costs can exceed $5,000/month. Audiment provides a Free Forever tier for 1 location, and custom flat pricing for multi-unit brands with unlimited locations, audits, and users—ensuring every shift lead and assistant manager has a personal login without seat fees.",
+            "ProntoForms typically charges $50 to $100+ per user per month. For 30 locations with 3 users per store (90 users), costs can exceed $5,000/month. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches—ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
         },
         {
           question: "Can Audiment integrate with our existing retail tech stack?",

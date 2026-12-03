@@ -125,7 +125,7 @@ export default function CompareBindy() {
         },
         {
           question: "How does pricing compare between Audiment and Bindy?",
-          answer: "Both Audiment and Bindy avoid per-user fees, which is ideal for multi-location teams. Audiment offers a 100% Free tier for 1 location and a Paid tier with custom flat pricing including unlimited locations, audits, and users per branch, covering all modules (surprise audits, CAPA workflows, live camera verification, and trend analytics) without tiered add-on fees."
+          answer: "Both Audiment and Bindy avoid per-user fees, which is ideal for multi-location teams. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active stores with unlimited frontline users per branch, covering all modules (surprise audits, CAPA workflows, live camera verification, and trend analytics) without tiered add-on fees."
         },
         {
           question: "Can we transfer our retail checklists from Bindy to Audiment?",

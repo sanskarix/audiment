@@ -69,7 +69,7 @@ export default function CompareMeazureUp() {
         {
           area: "Pricing Predictability & Add-On Modules",
           audiment:
-            "Provides a Free Forever tier for single-location operators and custom flat pricing for multi-unit brands with unlimited locations, unlimited users, and zero per-seat fees.",
+            "Provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches—with unlimited frontline logins and zero per-seat fees.",
           competitor:
             "Quote-based enterprise pricing typically billed per location with additional fees for separate modules (DailyCheck vs AuditApp) and user-tier restrictions that disincentivize giving logins to every shift supervisor.",
         },
@@ -139,7 +139,7 @@ export default function CompareMeazureUp() {
         {
           question: "How do Audiment and MeazureUp compare on pricing?",
           answer:
-            "MeazureUp uses quote-based enterprise pricing often scaled by modules (DailyCheck vs AuditApp), location bands, or user seats. Audiment provides a Free Forever tier for 1 location, and custom flat pricing for multi-unit brands with unlimited locations, audits, and users—ensuring every shift lead and assistant manager has a personal login without seat fees.",
+            "MeazureUp uses quote-based enterprise pricing often scaled by modules (DailyCheck vs AuditApp), location bands, or user seats. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches—ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
         },
         {
           question: "Can we migrate our existing MeazureUp checklists to Audiment?",

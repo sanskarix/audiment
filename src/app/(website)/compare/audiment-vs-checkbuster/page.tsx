@@ -49,12 +49,12 @@ export default function CompareCheckbuster() {
         },
         {
           area: "Audit Scheduling, Lock Guard & Surprise Audits",
-          audiment: "Features an Audit Lock Guard: auditors cannot open or fill audits before the scheduled window. Supports surprise audits (which suppress store pre-notifications) and 'Flashmob' mass-dispatches with custom hourly deadlines.",
+          audiment: "Features an Audit Lock Guard: auditors cannot open or fill audits before the scheduled window, alongside Surprise Audits (which suppress store pre-notifications) and recurring inspection cadences.",
           competitor: "Checklists can generally be opened, drafted, or completed at any time, allowing staff advance notice to temporarily stage the store before an inspection."
         },
         {
-          area: "Flashmob Mass-Dispatch Audits",
-          audiment: "Features 'Flashmob' mass-dispatch audits with 12-hour or hourly clock deadlines, allowing operations directors to verify promotional menu rollouts, emergency allergen labeling, or sudden hygiene sweeps across all outlets simultaneously.",
+          area: "Surprise Audits & Audit Lock Guard",
+          audiment: "Features scheduled checklists, Audit Lock time-windows, and Surprise Audits (which hide inspection schedules from store managers beforehand), helping operations directors verify daily standards and urgent checks across all outlets.",
           competitor: "Oriented around routine recurring inspection schedules. Initiating coordinated same-day compliance sweeps requires individual manual audit creation for every store."
         },
         {
@@ -73,9 +73,9 @@ export default function CompareCheckbuster() {
           competitor: "Native mobile application that requires App Store / Google Play downloads and regular app updates across all frontline employee devices."
         },
         {
-          area: "Offline Execution in Walk-In Coolers & Basements",
-          audiment: "Audits continue fully offline without interruption. You can capture live camera photos, complete logic-based checks, and the system syncs automatically in the background once the device reconnects to Wi-Fi or cellular.",
-          competitor: "Basic offline text functionality exists, but media capture and complex workflows in offline mode can occasionally suffer sync conflicts."
+          area: "Connectivity & Mobile Browser Execution",
+          audiment: "Runs directly in any mobile browser without native app installs. Submitting completed audits and streaming live in-app photos requires an active Wi-Fi or cellular connection.",
+          competitor: "Basic offline text functionality exists for zero-connectivity basements or coolers, though media capture and complex syncs can require manual management."
         }
       ]}
       whereAudimentWins={[
@@ -125,7 +125,7 @@ export default function CompareCheckbuster() {
         },
         {
           question: "Does Audiment work offline inside walk-in freezers?",
-          answer: "Yes. Audiment features an offline-first architecture. Auditors can capture live photos, enter readings, and complete checks in walk-in freezers or basements without Wi-Fi. Data syncs automatically once the device reconnects to a signal."
+          answer: "No. Submitting audits, verifying GPS location, and streaming live camera photos in Audiment require an active internet connection (Wi-Fi or cellular). Offline operation is not supported."
         }
       ]}
     />

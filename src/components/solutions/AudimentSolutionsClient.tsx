@@ -212,10 +212,10 @@ const solutionsData = [
 ];
 
 const highlights = [
-  { label: 'Scale Ready', val: '10–500+ Locations' },
-  { label: 'Offline Execution', val: 'Works 100% Offline' },
-  { label: 'Compliance Blueprints', val: 'HACCP, FDA, FSSAI' },
-  { label: 'Verification', val: 'GPS & Photo Evidence' },
+  { label: 'Scale Ready', val: '5–500+ Locations' },
+  { label: 'Zero Install', val: '100% Mobile Browser-Run' },
+  { label: 'Compliance Blueprints', val: 'HACCP, FDA, EHO, FSSAI' },
+  { label: 'Verification', val: 'GPS & Live Camera Proof' },
 ];
 
 export function AudimentSolutionsClient() {
@@ -419,11 +419,11 @@ export function AudimentSolutionsClient() {
             },
             {
               question: 'Do branch staff or auditors need to install a native mobile app?',
-              answer: 'No. Audiment runs directly in any mobile web browser with full offline caching and automatic background sync when connectivity returns.',
+              answer: 'No. Audiment is a lightweight browser-run tool—auditors open a link in any mobile browser over Wi-Fi or mobile data with zero App Store installs.',
             },
             {
               question: 'How does Audiment pricing scale as we add outlets?',
-              answer: 'Audiment is free for 1 location (up to 3 auditors and 25 audits/month) and scales on flat per-location pricing with unlimited users, auditors, and templates—zero per-seat fees.',
+              answer: 'Multi-location plans use custom pricing tailored to your active locations and audit workflow, so your frontline managers can participate without per-seat surprises.',
             },
           ]}
           subtitle={<>Common questions from multi-location operations teams.</>}

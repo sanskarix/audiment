@@ -2,10 +2,10 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Healthcare & Clinic Audit Software',
-  description: 'Standardize infection control, NABH/JCI readiness, and hygiene audits across hospitals and clinic chains with photo proof and tracked CAPAs.',
+  title: 'Healthcare Audit Software — Clinics & Hospitals',
+  description: 'Standardize infection control, facility safety, and clinical readiness across hospitals and clinics in any browser with live photo proof and 48h CAPAs.',
   path: '/healthcare-audit-software',
-  keywords: ['healthcare audit software', 'hospital inspection software', 'healthcare compliance software', 'clinic audit app', 'healthcare quality management'],
+  keywords: ['healthcare audit software', 'hospital audit software', 'hospital inspection software', 'clinic inspection checklist app', 'clinical quality control'],
 })
 
 const softwareSchema = {
@@ -13,10 +13,10 @@ const softwareSchema = {
   '@type': 'SoftwareApplication',
   name: 'Audiment \u2013 Healthcare Audit Software',
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, iOS, Android',
+  operatingSystem: 'Web, iOS, Android (Mobile Browser)',
   url: 'https://audiment.in/healthcare-audit-software',
-  description: 'Audit and inspection software for multi-location healthcare businesses. Standardize quality checks across facilities with proof-based audits, corrective action tracking, and compliance dashboards.',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Contact for pricing' },
+  description: 'Lightweight browser-based audit software for multi-site healthcare networks. Standardize clinical safety, sanitation, and accreditation checks with live camera proof, GPS checks, and 48-hour corrective actions.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: '1-facility starter access available; custom quotes for multi-clinic networks.' },
   provider: { '@type': 'Organization', name: 'Audiment', url: 'https://audiment.in' },
 }
 
@@ -33,12 +33,14 @@ export default function Page() {
   return (
     <>
       <SeoContentPage
-        heroH1="Healthcare Audit Software for Multi-Location Quality Control"
-        heroSubheadline="Maintain quality consistency and accountability across healthcare facilities with proof-based audit workflows."
+        path="/healthcare-audit-software"
+        categoryTag="Healthcare & Hospital Quality"
+        heroH1="Healthcare Audit Software – Clinic & Hospital Quality Proof"
+        heroSubheadline="Healthcare audit software from Audiment helps multi-site clinics, diagnostic labs, and hospitals standardize infection control, biomedical checks, and accreditation readiness (JCI, HIPAA facility hygiene, CQC, NABH) in any browser with live photo proof."
         sections={[
           {
-            title: 'What healthcare audit software does',
-            content: 'Healthcare audit software standardizes quality and compliance checks across facilities so that operations leaders can see execution evidence directly \u2013 without relying on self-reported data from individual sites. It converts compliance requirements into digital audit workflows with photo evidence requirements on critical checks, automatic corrective action creation for failures, and central dashboards that give operations leadership visibility across all facilities simultaneously.',
+            title: 'What Clinical Quality Auditing Standardizes Across Sites',
+            content: 'Central quality directors see live execution photos across every inpatient ward, lab, and outpatient clinic rather than self-reported forms. Critical checkpoints enforce live camera evidence (blocking saved gallery photos), auto-spawn 48-hour corrective action tasks on failure, and surface three-audit drift warnings.',
           },
           {
             title: 'Why this matters in healthcare operations',
@@ -71,8 +73,16 @@ export default function Page() {
             answer: 'No. It supports frontline managers who run audits, area operations teams who review performance across facilities, and central leadership who need visibility into quality trends. The same platform serves all three levels with role-appropriate access.',
           },
           {
+            question: 'Does Audiment work inside hospital basements or dead-signal suites without Wi-Fi?',
+            answer: 'No. Auditing runs in real time inside mobile web browsers and requires an active hospital Wi-Fi or mobile data connection to capture live photos and record GPS coordinates at submission. Offline syncing is not supported.',
+          },
+          {
+            question: 'Can outpatient networks deploy checklists across specialized clinics?',
+            answer: 'Yes. Dental, eye-care, dialysis, and diagnostic chains run standardized mobile checklists directly in any phone browser with live photo capture on sterilizer logs, crash carts, and biomedical waste segregation.',
+          },
+          {
             question: 'Can audit templates be customized per facility type?',
-            answer: 'Yes. Audit templates can be configured to match the specific requirements of different facility types \u2013 for example, different checklists for outpatient clinics, diagnostic centers, and inpatient facilities \u2013 while keeping all results visible in the same central dashboard.',
+            answer: 'Yes. Audit templates can be configured to match the specific requirements of different facility types \u2013 for example, different checklists for outpatient clinics, diagnostic centers, and inpatient hospitals \u2013 while keeping all results visible in the same central dashboard.',
           },
         ]}
         relatedLinks={[

@@ -54,8 +54,8 @@ export default function CompareHyperproof() {
           competitor: "Security control gaps generate Jira tickets or compliance tasks assigned to software engineers to update cloud configurations or access controls."
         },
         {
-          area: "Surprise Audits & Flashmob Mass Dispatch",
-          audiment: "Supports surprise audits (suppressing manager pre-notifications) and 'Flashmob' mass-dispatches with custom hourly deadlines to verify promotional rollouts or sudden operational issues across all stores.",
+          area: "Surprise Audits & Time-Lock Controls",
+          audiment: "Supports Surprise Audits (suppressing advance manager notifications) and Audit Lock time-windows so audits are captured live inside the scheduled window.",
           competitor: "Security audits are scheduled formal assessments conducted annually with third-party CPA/security auditing firms."
         },
         {
@@ -74,8 +74,8 @@ export default function CompareHyperproof() {
           competitor: "Desktop web application optimized for security engineers and external auditors reviewing cloud architecture diagrams and policy documents."
         },
         {
-          area: "Offline Execution in Walk-In Coolers & Basements",
-          audiment: "Audits continue fully offline without interruption. You can capture live camera photos, complete logic-based checks, and the system syncs automatically in the background once the device reconnects to Wi-Fi or cellular.",
+          area: "Connectivity & Mobile Browser Execution",
+          audiment: "Runs in any mobile browser without native app installs. Submitting audits, recording GPS coordinates, and streaming live camera photos requires an active Wi-Fi or cellular connection.",
           competitor: "Cloud-native platform requiring continuous internet access to sync API data from cloud infrastructure."
         }
       ]}

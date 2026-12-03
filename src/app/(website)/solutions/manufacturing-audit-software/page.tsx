@@ -2,14 +2,15 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Manufacturing & Plant Audit Software',
-  description: 'Run 5S safety walks, equipment inspections, and shift handover audits across plants with photo proof, GPS verification, and tracked CAPAs.',
+  title: 'Manufacturing Audit Software — 5S, LPA & Safety',
+  description: 'Run 5S walks, layered process audits (LPA), and LOTO equipment checks in any mobile browser with live photo proof, GPS checks, and 48-hour CAPAs.',
   path: '/solutions/manufacturing-audit-software',
   keywords: [
     'manufacturing audit software',
-    '5S plant audit app',
+    'layered process audit software',
+    'lpa audit software',
+    '5S plant audit software',
     'factory safety inspection software',
-    'equipment inspection checklist software',
     'industrial CAPA tracking',
   ],
 })
@@ -19,15 +20,15 @@ const manufacturingSoftwareSchema = {
   '@type': 'SoftwareApplication',
   name: 'Audiment – Manufacturing Audit Software',
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, iOS, Android',
+  operatingSystem: 'Web, iOS, Android (Mobile Browser)',
   url: 'https://audiment.in/solutions/manufacturing-audit-software',
   description:
-    'Manufacturing and plant audit software for 5S safety walks, equipment checks, and quality inspections. Enforce live photo evidence, GPS verification, and 48-hour CAPAs across production facilities.',
+    'Lightweight browser-based quality and safety audit platform for manufacturing plants. Enforce 5S discipline, layered process audits, LOTO verification, live photo proof, and 48-hour CAPA workflows.',
   offers: {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-    description: 'Free tier for 1 location; flat unlimited multi-plant pricing with zero per-seat fees.',
+    description: '1-plant starter access available; multi-plant networks use custom quotes.',
   },
   provider: { '@id': 'https://audiment.in/#organization' },
 }
@@ -38,8 +39,8 @@ export default function ManufacturingAuditSoftware() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(manufacturingSoftwareSchema) }} />
       <SolutionPageTemplate
       industry="Manufacturing"
-      heroH1="Manufacturing Audit Software – Quality and Safety Compliance Across Facilities"
-      heroSubheadline="Safety walks and quality checks only protect your workforce if they're done properly. Audiment ensures they are – with photo evidence, GPS verification, and automated escalation for hazards."
+      heroH1="Manufacturing Audit Software – 5S, LPA & Safety Across Plants"
+      heroSubheadline="Manufacturing audit software from Audiment runs directly in any mobile browser so plant teams execute 5S walks, layered process audits (LPA), and safety checks with live camera proof, GPS verification, and 48-hour escalation."
       painPoints={[
         {
           title: "Safety Checks Being Rushed",
@@ -89,21 +90,21 @@ export default function ManufacturingAuditSoftware() {
       ]}
       faqs={[
           {
-            question: "How does Audiment pricing work for multi-location operations?",
+            question: "How does Audiment pricing work for multi-plant rollouts?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location businesses, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users and auditor logins (zero per-seat fees), and unlimited monthly audits and templates."
+              "Audiment provides 1-facility starter access for evaluation and custom multi-plant quotes tailored to your active sites—without per-seat license fees for shift supervisors."
           },
         {
-          question: "Can Audiment handle complex ISO 9001 audit structures?",
-          answer: "Yes. Audiment's conditional logic lets you build multi-tiered audit trees that align with ISO quality standards and regulatory requirements."
+          question: "Can Audiment structure ISO 9001 quality checklists?",
+          answer: "Yes. Audiment lets you standardize repeatable 5S, safety, and ISO 9001 floor inspection checklists with Yes/No and 1–10 ratings, severity weights (Low, Medium, Critical), and mandatory photo checkpoints."
         },
         {
           question: "How does it work in loud, difficult manufacturing environments?",
-          answer: "The mobile interface uses large tap targets and clear visual indicators, making it usable even when wearing heavy PPE and working in noisy conditions."
+          answer: "The mobile browser interface uses clear tap targets and visual status badges with zero app-store installation required across employee devices."
         },
         {
-          question: "Does it work in areas without Wi-Fi?",
-          answer: "Yes. Audits continue offline and sync automatically once the device reconnects."
+          question: "Does it work offline in areas without Wi-Fi or cellular signal?",
+          answer: "No. Submitting completed audits and streaming live photos requires an active Wi-Fi or mobile data connection on the plant floor. Offline operation is not currently supported."
         },
         {
           question: "How quickly can we respond to a safety hazard?",
@@ -127,6 +128,7 @@ export default function ManufacturingAuditSoftware() {
         { tag: "Platform", title: "Corrective Actions", href: "/platform/corrective-actions", description: "Track hazard resolution with deadlines and proof." },
         { tag: "Topic", title: "Hidden Operational Issues", href: "/hidden-operational-issues", description: "How floor-level failures stay invisible without systems." },
         { tag: "Topic", title: "Maintaining Standards Across Locations", href: "/maintaining-standards-across-locations", description: "Consistency model for multi-site manufacturing operations." },
+        { tag: "Case Study", title: "CraftOre: 4 Locations Off WhatsApp & Excel", href: "/blog/craftore-case-study-multi-location-quality-control", description: "How copper goods maker CraftOre tightened QC across 3 plants and 1 store with 27 staff." },
       ]}
     />
     </>

@@ -68,9 +68,9 @@ export default function CompareFirstify() {
             "Quality non-conformances trigger formal 8D or 5-Why root cause investigations tracked over multi-week engineering revision cycles.",
         },
         {
-          area: "Surprise Audits & Flashmob Mass Dispatch",
+          area: "Surprise Audits & Time-Lock Controls",
           audiment:
-            "Supports surprise audits (suppressing manager pre-notifications) and 'Flashmob' mass-dispatches with custom hourly deadlines to verify promotional rollouts or sudden operational issues across all stores.",
+            "Supports Surprise Audits (suppressing advance manager notifications) and Audit Lock time-windows so audits are captured live inside the scheduled window.",
           competitor:
             "Factory audits are structured internal audits or customer supplier audits scheduled weeks in advance.",
         },

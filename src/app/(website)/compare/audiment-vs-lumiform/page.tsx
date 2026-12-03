@@ -74,7 +74,7 @@ export default function CompareLumiform() {
             "Allows users to manually assign tasks to team members, but lacks native store-level 48-hour SLA timers, proactive pre-expiry cron escalations, or mandatory administrative photo verification upon closure.",
         },
         {
-          area: "Mass-Dispatch 'Flashmob' Audits",
+          area: "Surprise Audits & Time-Window Enforcement",
           audiment:
             "Allows executive leadership to push sudden, unannounced 4-hour or 12-hour audit sweeps to all branches simultaneously (e.g., emergency allergen recalls, national promo window vinyl rollouts).",
           competitor:
@@ -149,7 +149,7 @@ export default function CompareLumiform() {
         {
           question: "Does Audiment work offline inside walk-in coolers and mall basements?",
           answer:
-            "Yes. Audiment features an offline-first architecture. Auditors can complete checks, capture live photos, and record temperatures without Wi-Fi or cellular reception. All data caches locally on the device and syncs automatically once an internet connection is re-established.",
+            "No. Submitting audits, verifying GPS location, and streaming live camera photos in Audiment require an active internet connection (Wi-Fi or cellular). Offline syncing is not currently supported.",
         },
       ]}
     />

@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import { buildPageMeta } from '@/lib/seo';
 import { AudimentUseCasesClient } from '@/components/use-cases/AudimentUseCasesClient';
 
@@ -17,8 +16,12 @@ const useCases = [
     href: '/use-cases/multi-location-compliance',
   },
   {
-    title: 'Corrective Action Tracking',
-    href: '/use-cases/corrective-action-tracking',
+    title: 'Corrective Action Software',
+    href: '/corrective-action-software',
+  },
+  {
+    title: 'Audit Compliance Software',
+    href: '/audit-compliance-software',
   },
 ];
 

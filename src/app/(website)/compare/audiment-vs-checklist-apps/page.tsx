@@ -74,18 +74,18 @@ export default function CompareChecklistApps() {
             "Forms are typically open links that can be accessed, drafted, or pre-filled from anywhere at any time, allowing staff advance notice to temporarily stage the facility.",
         },
         {
-          area: "Flashmob Mass-Dispatch Audits",
+          area: "Surprise Audits & Audit Lock Guard",
           audiment:
-            "Features 'Flashmob' mass-dispatch audits with 12-hour or hourly clock deadlines, allowing operations directors to verify promotional menu rollouts, emergency allergen labeling, or sudden hygiene sweeps across all outlets simultaneously.",
+            "Features scheduled checklists, Audit Lock time-windows, and Surprise Audits (which hide inspection schedules from store managers beforehand), helping operations directors verify daily standards and urgent checks across all outlets.",
           competitor:
             "Requires emailing or messaging form links to store managers and manually chasing responses across scattered chat groups.",
         },
         {
-          area: "Offline Fieldwork & Network Resilience",
+          area: "Browser-First Access & Live Validation",
           audiment:
-            "Built with an offline-first architecture and unsaved changes protection. Auditors can complete checks, capture camera evidence, and record notes inside basements or walk-in freezers, with automatic background synchronization upon reconnection.",
+            "Browser-based execution with zero app-store install needed. Submitting audits and uploading live photos requires an active Wi-Fi or cellular connection so timestamps and GPS coordinates validate in real time.",
           competitor:
-            "Web forms (like Google Forms or Jotform) often crash, freeze, or lose entered responses when an internet connection drops in low-connectivity retail or kitchen areas.",
+            "Basic spreadsheets or standalone mobile apps may cache text locally, yet lack live camera locks, GPS submission checks, and structured CAPA escalation.",
         },
         {
           area: "Standardized Operational Frameworks",
@@ -183,7 +183,7 @@ export default function CompareChecklistApps() {
         {
           question: "Does Audiment work offline inside walk-in freezers?",
           answer:
-            "Yes. Audiment features an offline-first architecture. Auditors can capture live photos, enter readings, and complete checks in walk-in freezers or basements without Wi-Fi. Data syncs automatically once the device reconnects to a signal.",
+            "No. Auditing in Audiment requires an active Wi-Fi or mobile data connection to verify live camera photos and record GPS coordinates at submission. Offline syncing is not supported.",
         },
       ]}
     />

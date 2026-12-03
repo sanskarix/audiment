@@ -64,14 +64,13 @@ A defensible digital proof record combines spatial, temporal, and physical check
 Digital Proof-of-Visit Workflow:
 
 [Inspector Arrives at Client Facility]
-Opens app outside building gate
-System validates GPS location within 50-metre client geofence perimeter
-Checklist unlocks automatically
+Opens checklist link in mobile browser over active Wi-Fi or 4G
+Works through assigned inspection schedule within active time window
                          |
                          v
 [Inspector Visits Primary Equipment Rooms]
-Scans heavy-duty QR tag mounted on Diesel Generator #01
-Takes live photo of battery voltage gauge and coolant level
+Checks Diesel Generator #01 battery voltage and coolant gauge
+Takes live in-browser photo of meter face (gallery upload blocked)
                          |
                          v
 [Inspector Walks Tenant Soft Services]
@@ -79,8 +78,8 @@ Completes 12-point washroom and lobby hygiene checklist
 Photographs clean janitorial trolley and replenishment stock
                          |
                          v
-[Instant Digital Dossier Generated]
-App compiles time-stamped, geolocated PDF report sent to Client Property Manager
+[Instant Digital Report Ready]
+Captures browser GPS & server timestamp on submit; exports PDF report anytime
 ```
 
 By embedding technical verification into the mobile workflow, field staff spend less time filling administrative paper forms while generating airtight proof for client stakeholders.
@@ -128,75 +127,49 @@ Top-tier facility management firms share live performance indicators with client
 
 In facility management and third-party engineering contracts, field technicians often take photos of paper QR sheets pinned on a noticeboard rather than walking down to subterranean utility bays. Eliminating this requires specialized physical asset tags:
 
-| Asset Classification | Tag Type | Material & Mounting | Operational Inspection Protocol | Tamper Protection |
-| :--- | :--- | :--- | :--- | :--- |
-| **HVAC Chillers & AHUs** | Encrypted NFC Tag (NTAG213) | Riveted aluminium casing, heat-resistant adhesive | Tap phone within 2cm of compressor head while checking oil pressure | Cryptographic challenge-response token changes every tap |
-| **Diesel Generators (DG Sets)** | IP67 Destructible Vinyl QR | 3M acrylic adhesive, chemical-resistant matte laminate | Scan QR code directly on fuel level gauge before recording run hours | Material tears into micro-fragments if peeled or transferred |
-| **Main Electrical Panels (LT/HT)** | Laser-etched QR Metal Plaque | Mechanical rivet mount on panel interior access door | Scan plate inside panel to confirm door was physically opened | Requires opening enclosure, verifying breaker status visually |
-| **Water Treatment (RO/STP)** | Polypropylene Barcode Tag | Water-resistant thermal transfer laminate | Scan tag on final permeate flow meter before logging TDS | Pre-registered unique hardware UUID locked to asset ID |
-| **Roof Fire Suppression Pumps** | Heavy-duty Ceramic NFC Tag | High-temperature epoxy bonding | Tap phone on pump suction gauge to initiate pressure test log | Impervious to weather, UV radiation, and water spray |
+| Asset or Zone | Inspection Proof Focus | Browser Audit Verification |
+| :--- | :--- | :--- |
+| **HVAC Chillers & AHUs** | Compressor oil level, filter condition, Delta-T gauge | Mandatory live camera photo of gauge & filter housing |
+| **Diesel Generators (DG Sets)** | Fuel level gauge, battery voltage, hour meter | Live photo shot straight at meter face (gallery blocked) |
+| **Main Electrical Panels** | Clear 36-inch panel clearance, switchboard labeling | Live photo with panel door open + timestamp logged |
+| **Water Treatment (RO/STP)** | Flow meter readout and TDS log sheet | Photo-required numeric checkpoint per daily round |
+| **Fire Suppression Pumps** | Jockey pump pressure gauge and valve lock tag | Live gauge photo + automated CAPA if pressure drops |
 
 ---
 
-## How to structure contractual SLA penalty clauses around unverified inspections
+## Turning verified rounds into dispute-free client reviews
 
-> **Contractual SLA penalty clauses for multi-site facility agreements typically mandate a 3% to 5% monthly billing deduction for any scheduled inspection lacking cryptographic GPS or photo verification, escalating to formal breach of contract if unverified rounds exceed 2% in a single billing cycle.**
+> **Pairing monthly client SLA meetings with photo-verified PDF inspection reports keeps vendor reviews focused on resolved fixes rather than arguing whether rounds occurred.**
 
-Commercial property owners and tenant asset managers increasingly tie vendor disbursements directly to verifiable audit logs. Without unalterable proof, billing disputes drag on for months. Establishing clear contractual tiers prevents friction:
-
-```
-Contractual Inspection SLA Tiering:
-
-Tier 1: 98% to 100% Verified Completion
-- Zero billing deductions applied.
-- Vendor qualifies for quarterly contract renewal bonus.
-- All scheduled rounds backed by GPS geofence match and live camera photos.
-
-Tier 2: 95% to 97.9% Verified Completion
-- 3% flat deduction on monthly management fee.
-- Vendor receives automated formal defect notice.
-- Corrective action plan required within 5 working days detailing missing rounds.
-
-Tier 3: 90% to 94.9% Verified Completion
-- 7.5% billing deduction applied to invoice.
-- Client reserves right to deploy third-party auditor at vendor expense.
-- Mandatory site review with operations head.
-
-Tier 4: Under 90% Verified Completion
-- Immediate withholding of monthly invoice.
-- Formal notice of default issued under master service agreement.
-- Grounds for immediate termination without severance penalty.
-```
-
-By linking mobile inspection metadata directly to billing validation, service providers demonstrate institutional transparency, eliminating client scepticism before invoices are submitted.
+When commercial property owners and facility contractors share clear evidence—live photos of inspected plant rooms, browser GPS submission coordinates, server timestamps, and closed "After" repair photos on any flagged issues—disputes disappear before billing cycles stall.
 
 ---
 
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Can field staff bypass the GPS check-in using mock location apps?</strong></summary>
-<p>No. Enterprise audit platforms detect mock location software, rooted devices, and GPS spoofing tools at the operating system level, automatically aborting the inspection and flagging suspicious submissions for administrative review.</p>
+<summary><strong>How does browser GPS verification confirm site presence?</strong></summary>
+<p>At final audit submission, Audiment requests high-accuracy browser GPS coordinates alongside server timestamps, giving operations leaders a clear location record tied to the live photos captured during the round.</p>
 </details>
 
 <details>
-<summary><strong>What happens if an inspector visits a basement plant room where GPS signal is unavailable?</strong></summary>
-<p>The mobile app captures the initial GPS verification at the building entrance where satellite signals are strong, and uses physical equipment QR code or NFC chip scans inside basement plant rooms to verify physical presence.</p>
+<summary><strong>Do inspectors need QR tags, NFC stickers, or native mobile apps?</strong></summary>
+<p>No. Audiment works 100% inside mobile web browsers using mandatory live camera photos on specific equipment checkpoints without requiring NFC tags, QR stickers, or App Store downloads.</p>
 </details>
 
 <details>
-<summary><strong>Can clients access the inspection proof portal directly?</strong></summary>
-<p>Yes. Clients can be provisioned with read-only client portal access to review real-time site inspection logs, photo galleries, and equipment condition reports without waiting for monthly summary decks.</p>
+<summary><strong>Can leadership share inspection reports cleanly with clients?</strong></summary>
+<p>Yes. Authorized managers can review live compliance dashboards across sites or export formatted PDF audit reports showing completed checks, live photos, and CAPA closure proof.</p>
 </details>
 
 <details>
-<summary><strong>How does offline synchronization prevent data loss in subterranean facilities?</strong></summary>
-<p>Audiment caches audit responses, high-resolution live photos, and hardware scan tokens locally in encrypted SQLite storage on the mobile device. When the inspector returns to network coverage, the client synchronizes data over HTTPS using exponential backoff retry logic, ensuring zero lost audits.</p>
+<summary><strong>Does Audiment work offline in underground basements?</strong></summary>
+<p>No. Audiment enforces live in-app camera capture (disabling old gallery uploads), stamps server time, and captures high-accuracy GPS coordinates over an active Wi-Fi or cellular connection at final submission. Offline SQLite caching is not used.</p>
 </details>
 
 <details>
-<summary><strong>Can client property managers receive automated exception digests showing only missed rounds?</strong></summary>
-<p>Yes. Automated email and SMS alerts trigger whenever an inspection window closes with incomplete checklists or missed rounds, sending property directors an exception summary without cluttering their inbox with routine passing records.</p>
+<summary><strong>How does Audiment flag repeat failures across client sites?</strong></summary>
+<p>Every failed critical checkpoint creates a 48-hour CAPA task requiring a closure photo, and dashboards alert leads whenever a site scores poorly across three consecutive audits.</p>
 </details>
 
 

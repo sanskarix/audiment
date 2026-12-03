@@ -87,30 +87,30 @@ Digital workflows eliminate transcription delays: the instant an EHS lead comple
 
 ---
 
-## How does QR-code verification prevent skipped safety checks?
+## How live camera photos stop skipped equipment checks
 
-> **QR-code verification prevents skipped safety checks by requiring inspectors to scan a durable QR tag attached directly to the machine chassis before the inspection checklist will unlock on their mobile device, proving physical presence at every equipment station.**
+> **Requiring a live camera photo straight on critical floor items forces supervisors to stand in front of the machine instead of ticking checkboxes from their office chair.**
 
-Placing equipment check sheets on clipboards hung near the plant entrance invites inspectors to mark all machines compliant without leaving their desks. QR-code verification solves this through technical constraints:
+Putting paper clipboards near a plant entrance invites teams to check "Safe" without walking the floor. Locking required photo items inside a mobile browser checklist closes that gap:
 
-- **Point-of-inspection unlock:** The safety checklist for CNC Milling Machine #08 will not open until the operator's mobile device scans the high-contrast 2D matrix tag mounted directly beside the operator control panel.
-- **Timestamped dwell tracking:** The software records the precise time elapsed between scanning the QR tag and submitting the checklist, flagging inspections completed suspiciously fast (e.g., a 20-point check completed in 45 seconds).
-- **Offline cryptographic validation:** In facilities with thick concrete walls or zero cellular reception, encrypted offline QR parsing confirms the match locally on the device without requiring active network connectivity.
+- **Point-of-inspection proof:** The supervisor shoots a live picture of the CNC machine guard, fire extinguisher pressure gauge, or electrical clearance zone right inside the browser camera (with saved gallery uploads disabled).
+- **Timestamp & GPS log:** Submitting the inspection records the server submission timestamp and high-accuracy browser GPS coordinates together.
+- **No stickers or offline hardware needed:** Teams open checklists in Chrome or Safari over facility Wi-Fi or cellular data rather than maintaining fragile QR stickers or specialized offline scanners.
 
 ---
 
-## How are safety walk findings escalated and resolved?
+## How are safety walk findings tracked and resolved?
 
-> **Safety walk findings are escalated by automatically generating a corrective action ticket the moment a hazard is logged, assigning a priority SLA (2h for critical hazards, 24h for high, 72h for medium), and requiring maintenance to upload timestamped repair photos before sign-off.**
+> **Failed critical checks automatically turn into owned 48-hour corrective action tasks requiring an "After" repair photo before they can be marked closed.**
 
 ```
-Digital Hazard Escalation and Remediation Protocol:
+Safety Walk Hazard Escalation Flow:
 
-Inspector Logs Broken Crane Limit Switch (Critical Risk)
+Supervisor Flags Blocked Fire Exit or Missing Machine Guard
                           |
                           v
-Automated SMS & Push Alert to Plant Maintenance Manager
-Machine Status Set to "TAGGED OUT" on Control Dashboard
+Live "Before" Photo Attached + Critical Failure Logged
+System Auto-Opens 48-Hour CAPA Task for Facility Owner
                           |
                           v
 Technician Replaces Limit Switch & Re-wires Circuit

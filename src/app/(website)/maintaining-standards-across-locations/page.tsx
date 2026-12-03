@@ -129,9 +129,9 @@ Audiment offers a Free Forever tier for single-location setups, and a custom fla
               'CAPA (Corrective and Preventive Action) ensures that defects found during an audit are actually repaired. It automatically creates an assigned remediation ticket with an SLA deadline and requires photographic proof of the completed fix before the issue can be closed.',
           },
           {
-            question: 'Can brand standards be audited offline in mall basements or rural units?',
+            question: 'Does Audiment work offline in mall basements or dead-signal zones?',
             answer:
-              'Yes. Modern audit platforms use an offline-first architecture. Auditors can complete checks, take high-resolution photos, and log measurements without cellular reception. All data is cached locally on the device and syncs automatically once an internet connection is restored.',
+              'No. Auditing in Audiment runs in real time inside a mobile browser and requires an active Wi-Fi or cellular data connection to capture live camera photos and verify GPS coordinates at submission. Offline syncing is not supported.',
           },
           {
             question: 'How does Audiment pricing compare to legacy checklist software?',

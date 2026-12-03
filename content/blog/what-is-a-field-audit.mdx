@@ -1,7 +1,7 @@
 ---
 title: "What Is a Field Audit? How It Works and Why It Matters for Distributed Operations"
-metaTitle: "What Is a Field Audit? Complete Guide"
-description: "A field audit is an on-site inspection conducted at a business location by someone visiting from outside that location, a field auditor, operations manager."
+metaTitle: "What Is a Field Audit? Role, Meaning & Procedures"
+description: "Learn what a field audit is, what a field auditor does, standard field audit procedures, and how GPS and photo proof prevent fake branch audits."
 date: "2026-06-21"
 author: "Audiment Team"
 category: "Field Audit"
@@ -77,7 +77,7 @@ A field audit follows a structured process: the auditor is assigned to a locatio
 In a well-run field audit programme, the steps look like this:
 
 1. **Assignment**: the audit is assigned to a field auditor with a location, checklist, and deadline. For surprise audits, the assignment is not visible to the location manager.  
-2. **Presence verification**: the auditor confirms physical presence at the site before the checklist begins. In Audiment, this is Flash Verification: a geo-tagged surroundings video, a verified selfie, and a locked GPS timestamp.  
+2. **Presence verification**: the auditor confirms on-site presence using device GPS coordinates captured at submission (submission is blocked if location services are turned off).
 3. **Checklist execution**: the auditor works through each question, selecting pass or fail, attaching photo evidence where required, and adding notes for context.  
 4. **Submission**: the completed audit is submitted. The score is calculated automatically based on the severity weights assigned to each question.  
 5. **Report generation**: the scored report is immediately visible to the auditor's manager and relevant admins. Critical failures trigger [corrective action](/platform/corrective-actions) tasks automatically.  
@@ -97,6 +97,25 @@ Field auditors work across industries, retail, QSR, FMCG, hospitality, healthcar
 The quality of a field audit depends heavily on the auditor's discipline and the system they work within. An auditor using a weak platform, one with no presence verification, no mandatory evidence, and no consequence for incomplete submissions, has both the ability and the incentive to take shortcuts under time pressure. An auditor using a platform that enforces presence, requires evidence, and makes shortcuts technically difficult produces reliable data regardless of individual motivation.
 
 That is why the platform matters as much as the person.
+
+## Audit Field Meaning & Field Work Audit Scope
+
+In multi-unit operations, **"audit field"** (or **"field work audit"**) refers to the physical inspection work done inside stores, QSR outlets, warehouses, or clinics instead of reviewing paperwork from an office desk.
+
+When an operations team separates office compliance from **field work audits**, the on-site scope covers what paper records cannot verify on their own:
+- **Physical equipment condition:** Actual cooler probe temperatures, exhaust hood cleanliness, and calibrated prep tools.
+- **Live staff execution:** Opening routines completed on schedule, handwashing and uniform compliance, and real-time FIFO shelf labeling.
+- **Customer-facing & safety environments:** Clear emergency exits, accurate promotional signage, and hygienic washrooms or dining areas.
+
+## Standard Field Audit Procedures (Step-by-Step)
+
+Running a repeatable **audit of field procedures** stops area managers from applying different grading rules at every store. Standard field audit procedures follow five concrete steps:
+
+1. **Schedule or trigger the visit:** Assign a recurring blueprint or an unannounced surprise audit locked to the visit window so store teams cannot pre-fill answers ahead of arrival.
+2. **Verify physical presence:** Keep device location enabled so GPS coordinates and server timestamps lock at final submission.
+3. **Inspect stations & capture live proof:** Walk the outlet zone by zone, requiring live in-app camera photos on critical checkpoints rather than gallery uploads.
+4. **Score by severity & trigger CAPAs:** Weight critical safety or hygiene failures so cosmetic passes cannot mask them, and auto-assign 48-hour corrective action tickets to the branch manager.
+5. **Verify closure remotely:** Require fresh photo proof of the fix before closing any corrective action ticket, then review recurring branch trends from [operational dashboards](/platform/operational-dashboards).
 
 ---
 
@@ -122,7 +141,7 @@ Preventing fake field audits requires system-level controls: presence verificati
 
 Trust-based programmes are vulnerable by design. If an auditor can submit a complete checklist without being at the location, some will, especially under time pressure, high workloads, or long travel distances.
 
-Audiment is built to close these loopholes. Flash Verification requires the auditor to record a 20-second surroundings video, capture a verified selfie, and submit both with GPS coordinates and a locked timestamp before the checklist can begin. That creates a recorded proof event tied to the location and the moment. Mandatory photo evidence per question means visual items cannot be answered without documentation. Surprise audits are published with same-day deadlines so locations have no preparation window and auditors have no opportunity to complete the checklist in advance.
+Audiment closes those loopholes directly inside the mobile workflow. Live in-app photo capture restricts gallery uploads so auditors must snap real conditions on the spot. High-accuracy GPS coordinates (`enableHighAccuracy: true`) and server timestamps are captured at final submission, and unannounced Surprise Audits stay hidden from local managers until scheduled so outlets cannot stage the room ahead of time.
 
 The result is a field audit programme where the audit record reflects what the auditor actually found at the location, not what they reported without going.
 
@@ -254,7 +273,21 @@ What these industries share is the same operational challenge: standards that ne
 
 <details>
 <summary><strong>What is a field auditor?</strong></summary>
-<p>A field auditor is the person who conducts on-site inspections on behalf of a brand, operations team, or compliance function. They visit assigned locations, complete structured checklists, capture evidence, and submit scored reports.</p>
+<p>A field auditor is the person who conducts on-site inspections on behalf of a brand, operations team, or compliance function. They visit assigned locations, complete structured checklists, capture live photo evidence, and submit scored reports with follow-up tasks.</p>
+</details>
+
+
+
+<details>
+<summary><strong>What does &ldquo;audit field&rdquo; or &ldquo;field work audit&rdquo; mean?</strong></summary>
+<p>In operations management, &ldquo;audit field&rdquo; or a &ldquo;field work audit&rdquo; refers to inspecting physical operating sites—such as retail stores, kitchens, warehouses, or clinics—rather than reviewing documents remotely at head office. Field work audits verify live equipment conditions, hygiene, merchandising, and safety routines on the floor.</p>
+</details>
+
+
+
+<details>
+<summary><strong>What are standard field audit procedures?</strong></summary>
+<p>Standard field audit procedures include five steps: scheduling or launching an unannounced visit, confirming on-site GPS presence, walking the outlet with a weighted checklist and live photo proof on critical items, auto-assigning corrective actions with deadlines for failures, and requiring photo proof before closing each fix.</p>
 </details>
 
 
@@ -282,7 +315,7 @@ What these industries share is the same operational challenge: standards that ne
 
 ---
 
-Audiment is a field audit management platform for multi-location businesses, built around verified on-site inspections, mandatory evidence capture, and closed-loop [corrective action tracking](/use-cases/corrective-action-tracking).
+Audiment is a field audit management platform for multi-location businesses, built around verified on-site inspections, mandatory evidence capture, and closed-loop [corrective action tracking](/corrective-action-software).
 
 **Explore more in the Field Audit cluster:**
 - [Best field audit software in 2026](/blog/best-field-audit-software)

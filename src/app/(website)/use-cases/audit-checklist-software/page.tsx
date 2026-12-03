@@ -2,8 +2,8 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Digital Audit Checklist Software for Teams',
-  description: 'Replace paper forms with mobile audit checklists featuring conditional logic, mandatory live photo proof, offline sync, and weighted scoring.',
+  title: 'Audit Checklist Software — Mobile Browser Proof & CAPA',
+  description: 'Replace paper checklists with audit checklist software built for mobile browsers: live photo proof blocking gallery uploads, GPS checks, and 48h SLAs.',
   path: '/use-cases/audit-checklist-software',
 })
 
@@ -11,10 +11,10 @@ export default function AuditChecklistSoftware() {
   return (
     <UseCaseTemplate
       path="/use-cases/audit-checklist-software"
-      title="Digital Audit Checklist Software"
-      heroH1="Digital Audit Checklist Software – Build, Assign and Track Checklists at Scale"
-      heroSubheadline="Paper checklists tell you everything passed. Digital checklists with mandatory photo evidence show you what actually happened. There's a massive operational difference."
-      primaryKeyword="digital audit checklists"
+      title="Audit Checklist Software"
+      heroH1="Audit Checklist Software – Verified Execution at Every Location"
+      heroSubheadline="Audit checklist software from Audiment runs lightweight in any smartphone browser so multi-site teams capture live camera proof, confirm GPS presence, and auto-assign 48-hour corrective actions without app downloads."
+      primaryKeyword="audit checklist software"
       operationalScenario={{
         title: "The gap between a checked box and a verified standard",
         before: "Your opening checklist has 25 items. The kitchen manager checks all 25 in 3 minutes – without leaving the back office. The paper says 'pass'. The walk-in freezer has been at -12°C instead of -18°C for a week. You only find out when thousands of dollars of inventory spoils.",
@@ -22,8 +22,8 @@ export default function AuditChecklistSoftware() {
       }}
       features={[
         {
-          title: "Conditional Logic Builders",
-          description: "Build dynamic workflows where questions adapt based on previous answers. If a fridge fails a temp check, the checklist expands automatically to trigger the spoilage reporting protocol. This prevents staff from having to memorize complex procedures; the app simply guides them."
+          title: "Severity-Weighted Question Scoring",
+          description: "Configure Low (1x), Medium (2x), and Critical (5x) weights directly in your Master Blueprint. If a freezer fails a Critical temperature check or scores below threshold, Audiment overrides the score as a Critical Failure and spawns a 48-hour CAPA task automatically."
         },
         {
           title: "Evidence-Mandatory Questions",
@@ -52,7 +52,7 @@ export default function AuditChecklistSoftware() {
           {
             question: "What is Audiment's pricing structure?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location teams, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users with zero per-seat fees, and unlimited monthly audits and templates."
+              "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to your active branch count—with zero per-user licensing fees."
           },
         {
           question: "How do we import our existing Excel sheets or PDFs?",
@@ -63,8 +63,8 @@ export default function AuditChecklistSoftware() {
           answer: "Yes. Gallery uploads are blocked by default. Auditors must use the live in-app camera, ensuring the evidence represents the current state."
         },
         {
-          question: "Does it support offline audit runs?",
-          answer: "Yes. Audits continue offline and sync automatically once the device reconnects."
+          question: "Does Audiment work offline without an internet connection?",
+          answer: "No. Submitting audits, recording GPS coordinates, and streaming live in-app photos requires an active mobile data or Wi-Fi connection. Offline sync is not currently supported."
         },
         {
           question: "How does scoring work?",

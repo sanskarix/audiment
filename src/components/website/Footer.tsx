@@ -98,6 +98,9 @@ export const Footer: React.FC<FooterProps> = ({ service = 'demo', hideCta = fals
                 <li><Link href="/solutions/qsr-audit-software">QSR &amp; Food Chains</Link></li>
                 <li><Link href="/solutions/food-safety-audit-software">Food Safety &amp; Compliance</Link></li>
                 <li><Link href="/solutions/manufacturing-audit-software">Manufacturing Audit</Link></li>
+                <li><Link href="/facility-audit-software">Facility Audits</Link></li>
+                <li><Link href="/housekeeping-software">Housekeeping QA</Link></li>
+                <li><Link href="/convenience-store-audit-software">Convenience Stores</Link></li>
                 <li><Link href="/solutions">View All Solutions</Link></li>
               </ul>
             </div>
@@ -111,12 +114,19 @@ export const Footer: React.FC<FooterProps> = ({ service = 'demo', hideCta = fals
               <ul className="footer-links-list">
                 <li><Link href="/platform/proof-based-audits">Proof-Based Audits</Link></li>
                 <li><Link href="/platform/corrective-actions">Corrective Actions</Link></li>
-                <li><Link href="/use-cases/corrective-action-tracking">Action Tracking</Link></li>
+                <li><Link href="/corrective-action-software">Corrective Action Software</Link></li>
+                <li><Link href="/audit-compliance-software">Audit Compliance Software</Link></li>
                 <li><Link href="/platform/geo-verified-audits">Geo-Verified Field Audits</Link></li>
                 <li><Link href="/platform/operational-dashboards">Operational Dashboards</Link></li>
                 <li><Link href="/use-cases/multi-location-compliance">Multi-Location Compliance</Link></li>
                 <li><Link href="/use-cases/inspection-management-software">Inspection Management</Link></li>
                 <li><Link href="/use-cases/audit-checklist-software">Audit Checklist Software</Link></li>
+                <li><Link href="/sop-software">SOP Software</Link></li>
+                <li><Link href="/inspection-app">Inspection App</Link></li>
+                <li><Link href="/audit-scheduling-software">Audit Scheduling</Link></li>
+                <li><Link href="/mystery-audit-software">Mystery Audits</Link></li>
+                <li><Link href="/checklists">Checklist Templates</Link></li>
+                <li><Link href="/use-cases">View All Use Cases</Link></li>
                 <li><Link href="/maintaining-standards-across-locations">Maintaining Standards</Link></li>
                 <li><Link href="/staying-ahead-of-compliance">Staying Ahead of Compliance</Link></li>
               </ul>

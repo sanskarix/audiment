@@ -1,6 +1,6 @@
 ---
 title: "Audit Software That Verifies the Auditor Was Physically at the Location"
-metaTitle: "Audit Software That Verifies the Auditor Was Physically"
+metaTitle: "Geo-Verified Audit App: Prove Auditors Were On-Site"
 description: "How retail chains, banks, and franchise networks eliminate ghost audits using hardware-level GPS geofencing, anti-spoofing algorithms, and physical asset scans."
 date: "2026-10-26"
 author: "Audiment Team"
@@ -52,74 +52,37 @@ Basic web applications that rely on simple browser location prompts are easily b
 | :--- | :--- | :--- |
 | **Mock Location Detection** | Queries `isFromMockProvider()` on Android and CoreLocation integrity on iOS | Detects and blocks consumer "Fake GPS" and joystick spoofing applications |
 | **Device Integrity Attestation**| Google Play Integrity API / Apple App Attest integration | Blocks rooted devices, unlocked bootloaders, and custom ROM emulator environments |
-| **Cellular Tower Triangulation**| Cross-checks satellite GPS fixes against cellular base station CellID | Detects satellite spoofing when device GPS claims Location A but cell tower is at Location B |
-| **Dwell Time Velocity Tracking**| Algorithms track time elapsed between consecutive store check-ins | Flags mathematically impossible travel speeds (e.g., auditing two stores 30km apart in 8 minutes) |
+| Verification Signal | What It Captures | Why It Stops Shortcuts |
+| :--- | :--- | :--- |
+| **Live Browser Camera** | Real-time viewfinder photo per required question | Gallery uploads stay disabled so staff cannot pick old photos from WhatsApp |
+| **Browser GPS Coordinates** | High-accuracy coordinates logged at submission | Flags remote desktop submissions completed away from the site |
+| **Server-Side Timestamps** | Automatic UTC submission timestamp (`submittedAt`) | Prevents auditors from backdating missed morning checks at night |
 
 ---
 
-## How do you verify auditor presence in basement vaults with zero GPS signal?
+## How do you handle areas inside buildings with weak GPS signal?
 
-> **Verify presence in basement vaults or metal warehouses with zero GPS reception by using a hybrid verification model: capturing an initial satellite GPS fix at the building entrance, and scanning physical high-security QR codes or NFC chips inside shielded basement rooms.**
+> **Combine entrance or ground-floor GPS capture over active Wi-Fi or mobile data with mandatory live camera photos inside every room being inspected.**
 
-Concrete basements, underground bank vaults, and metal cold-storage vaults block satellite GPS signals. The platform maintains verification through a two-stage physical check-in:
-
-```
-Hybrid Indoor Verification Architecture:
-
-Step 1: Outer Perimeter GPS Check-In (Entrance Gate)
-Auditor arrives at facility entrance where satellite line-of-sight is clear.
-Mobile app captures verified satellite GPS fix (<15m accuracy); logs entry timestamp.
-Checklist unlocks and caches locally in offline mode.
-                             |
-                             v
-Step 2: Point-of-Work Physical Asset Scans (Basement Level -2)
-Auditor walks into shielded underground pump room or cash vault (zero GPS signal).
-App requires auditor to scan heavy-duty aluminum QR code plate or encrypted NFC tag
-mounted directly on the asset chassis (e.g., Diesel Generator #01 or Cash Vault Door).
-                             |
-                             v
-Step 3: Cryptographic Verification Stored Locally
-Device records exact timestamp, NFC serial number, and physical scan confirmation.
-Bundle encrypted locally; synchronizes automatically upon returning to ground level.
-```
+Because Audiment runs directly in the mobile web browser, inspections require an active Wi-Fi or mobile data connection (offline caching is not used). Inside deep interior rooms where satellite GPS accuracy drops, auditors capture live on-site photos of numbered equipment gauges or storage racks along the walk and complete final submission where browser location services and Wi-Fi stabilize.
 
 ---
 
-## How does physical verification protect enterprises during legal and regulatory scrutiny?
+## How does physical verification protect companies during compliance reviews?
 
-> **Physical verification protects enterprises by providing regulatory authorities, insurance underwriters, and courts with an undeniable digital chain of custody proving safety inspections were conducted on-site on the dates claimed.**
+> **Timestamped live photos, recorded browser GPS coordinates, and closed-loop CAPA photo trails give operations and compliance teams clear records showing every check happened on-site.**
 
-When a multi-location enterprise faces regulatory investigations following a fire incident, workplace accident, or food safety outbreak, regulatory authorities scrutinize inspection records:
-
-```
-Regulatory Compliance Evidentiary Proof Scenario:
-
-Statutory Inquiry: Labor commission alleges safety audits at Plant #04 were fabricated.
-                             |
-                             v
-Enterprise Legal Counsel presents Cryptographic Verification Dossier:
-- 52 Weekly inspection logs spanning past 12 months
-- Every inspection anchored by satellite GPS fixes matching plant coordinates
-- Zero mock-location or rooted device flags across any submission
-- Average on-site auditor dwell time verified: 1 hour 45 minutes per audit
-- 312 Live macro-photos of machinery interlocks and fire suppression pumps
-                             |
-                             v
-Regulatory Inquiry Concludes: Enterprise exercised full operational due diligence.
-Show-cause notice dismissed; multi-lakh statutory penalty averted.
-```
+When operations teams move off paper binders onto a browser audit log, every inspection creates a structured record with live evidence, submission coordinates, server timestamps, and side-by-side "Before and After" fix photos downloadable as a clean PDF report.
 
 ---
 
-## What metrics measure field inspection authenticity across a network?
+## Metrics to watch for field inspection integrity
 
-> **Field inspection authenticity is measured using four core metrics: Geofence Compliance Ratio, Average On-Site Dwell Time, Mock-Location Incident Alerts, and Audit Velocity Index.**
-
-Operations and internal audit directors monitor field integrity through four standardized indicators:
-- **Geofence Compliance Ratio (%):** Percentage of field inspections initiated and completed within registered facility boundaries. Top organizations maintain 100% adherence.
-- **Average On-Site Dwell Time (Minutes):** Duration between the initial GPS check-in scan and final digital submission. Flags inspections completed suspiciously fast.
-- **Spoofing Alert Frequency:** Real-time dashboard counter tracking blocked attempts to use mock-location apps, rooted devices, or developer settings.
-- **Geographic Routing Variance:** Compares scheduled travel itineraries against actual GPS check-in sequences, optimizing field auditor travel efficiency.
+Operations leaders monitor these straightforward indicators:
+- **On-Time Schedule Completion Rate:** How many scheduled opening or weekly visits happened inside their active window.
+- **Live Photo Proof Completeness:** Confirming high-risk checkpoints have crisp, clear photos rather than blurred walls.
+- **Unannounced Surprise Score Variance:** Comparing scores on announced visits against unannounced Surprise Audits to catch inspection-day staging.
+- **CAPA Resolution Rate:** Tracking how quickly branch managers upload verified fix photos within their 48-hour SLA.
 
 ---
 ## Frequently Asked Questions

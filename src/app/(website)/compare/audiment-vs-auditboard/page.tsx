@@ -54,8 +54,8 @@ export default function CompareAuditboard() {
           competitor: "Audit findings generate multi-month corporate management response plans tracked across quarterly audit committee reporting cycles."
         },
         {
-          area: "Surprise Audits & Flashmob Mass Dispatch",
-          audiment: "Supports surprise audits (suppressing manager pre-notifications) and 'Flashmob' mass-dispatches with custom hourly deadlines to verify promotional rollouts or sudden operational issues across all stores.",
+          area: "Surprise Audits & Time-Lock Controls",
+          audiment: "Supports Surprise Audits (suppressing advance manager notifications) and Audit Lock time-windows so audits are captured live inside the scheduled window.",
           competitor: "Audits are planned months in advance as part of an annual corporate internal audit charter approved by the Board Audit Committee."
         },
         {
@@ -74,8 +74,8 @@ export default function CompareAuditboard() {
           competitor: "Desktop web portal optimized for deep spreadsheet navigation, audit working paper documentation, and corporate SSO environments."
         },
         {
-          area: "Offline Execution in Walk-In Coolers & Basements",
-          audiment: "Audits continue fully offline without interruption. You can capture live camera photos, complete logic-based checks, and the system syncs automatically in the background once the device reconnects to Wi-Fi or cellular.",
+          area: "Connectivity & Mobile Browser Execution",
+          audiment: "Runs in any mobile browser without native app installs. Submitting audits, recording GPS coordinates, and streaming live camera photos requires an active Wi-Fi or cellular connection.",
           competitor: "Requires active desktop internet connectivity for corporate cloud collaboration."
         }
       ]}

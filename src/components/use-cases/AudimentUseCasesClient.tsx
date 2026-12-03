@@ -118,9 +118,9 @@ const useCasesData = [
   },
   {
     num: '04',
-    title: 'Corrective Action Tracking',
-    description: 'Auto-generated tasks with SLA deadlines and photo-proof closure keep every issue on track from detection to resolution.',
-    href: '/use-cases/corrective-action-tracking',
+    title: 'Corrective Action Software',
+    description: 'Auto-generated tasks with 48-hour SLA deadlines and live photo-proof closure keep every issue on track from detection to resolution.',
+    href: '/corrective-action-software',
     iconKey: 'shieldCheck',
   },
 ];

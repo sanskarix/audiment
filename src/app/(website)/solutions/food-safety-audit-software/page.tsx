@@ -2,18 +2,16 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Food Safety Audit Software for Multi-Unit Chains',
-  description: 'Standardize HACCP, FDA, and FSSAI food safety audits across every kitchen with mandatory photo proof, temperature checks, and automated CAPAs.',
+  title: 'Food Safety Audit Software — HACCP, FDA & Hygiene',
+  description: 'Standardize HACCP, FDA, EHO, and FSSAI checks across every kitchen with browser-based food safety audit software, live photos, and 48h CAPAs.',
   path: '/solutions/food-safety-audit-software',
   keywords: [
     'food safety audit software',
     'kitchen hygiene audit software',
+    'HACCP audit software',
     'commercial food safety checklist',
     'temperature log software',
-    'HACCP audit software',
     'food safety corrective action',
-    'restaurant sanitation audit',
-    'cold chain monitoring software'
   ]
 })
 
@@ -28,19 +26,19 @@ export default function FoodSafetyAuditSoftware() {
             '@type': 'SoftwareApplication',
             name: 'Audiment – Food Safety Audit Software',
             applicationCategory: 'BusinessApplication',
-            operatingSystem: 'Web, iOS, Android',
+            operatingSystem: 'Web, iOS, Android (Mobile Browser)',
             url: 'https://audiment.in/solutions/food-safety-audit-software',
             description:
-              'Audit and operational compliance software for commercial kitchens and multi-outlet food businesses. Standardize food safety inspections, capture live photo evidence, and automate corrective actions.',
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free tier available for 1 location; Paid tier is custom flat pricing with unlimited everything' },
+              'Browser-run operational compliance software for commercial kitchens and multi-outlet food businesses worldwide. Standardize food safety inspections across HACCP, FDA FSMA, EHO, Ecosure/Steritech prep, and FSSAI with live camera proof and 48-hour CAPAs.',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: '1-location starter access available; multi-kitchen networks use custom quotes.' },
             provider: { '@type': 'Organization', name: 'Audiment', url: 'https://audiment.in' }
           })
         }}
       />
       <SolutionPageTemplate
         industry="Food Safety"
-        heroH1="Food Safety Audit Software – Standardize Kitchen Hygiene & Compliance Across Every Location"
-        heroSubheadline="Eliminate clipboard guesswork and end-of-shift pencil-whipping. Audiment standardizes cold-chain temperature logs, sanitation checklists, FIFO food storage, and allergen controls across all your kitchens—with photo-verified execution and automated 48-hour corrective actions when critical standards fail."
+        heroH1="Food Safety Audit Software – Verified Kitchen Compliance"
+        heroSubheadline="Food safety audit software from Audiment eliminates end-of-shift pencil-whipping across commercial kitchens—standardizing cold-chain temperature logs, sanitizer checks, FIFO storage, and allergen controls in any mobile browser with live photo proof and 48-hour CAPAs."
         painPoints={[
           {
             title: "Retrospective 'Pencil-Whipping' of Temperature Logs",
@@ -143,14 +141,14 @@ export default function FoodSafetyAuditSoftware() {
         ]}
         faqs={[
           {
-            question: "How does Audiment pricing work for multi-location operations?",
+            question: "How does Audiment pricing work for multi-unit kitchens?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location businesses, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users and auditor logins (zero per-seat fees), and unlimited monthly audits and templates."
+              "Audiment provides 1-location starter access for evaluation and custom quotes scoped to your active kitchens—with zero per-seat fees or integration charges."
           },
           {
             question: "Does Audiment certify a facility or guarantee regulatory compliance?",
             answer:
-              "No. Audiment provides the digital audit infrastructure, standardized checklists, timestamped records, and corrective action workflows to operationalize your internal quality standards and regulatory guidelines (such as HACCP, FDA FSMA, FSSAI, or municipal health codes). Audiment does not act as a regulatory certifying body, issue legal certifications, or guarantee that an outlet will pass official government inspections."
+              "No. Audiment provides the digital audit infrastructure, standardized checklists, timestamped records, and corrective action workflows to operationalize internal quality standards and external benchmarks (such as Codex HACCP, FDA FSMA, UK FSA/EHO, Ecosure/Steritech internal pre-audits, or FSSAI). Passing inspections always depends on physical kitchen execution."
           },
           {
             question: "Are the temperature values in checklists legal requirements or configurable guidelines?",
@@ -223,6 +221,12 @@ export default function FoodSafetyAuditSoftware() {
             title: "Restaurant Audit Software",
             href: "/solutions/restaurant-audit-software",
             description: "Operational audit workflows designed for multi-outlet restaurant chains and cloud kitchens."
+          },
+          {
+            tag: "Checklist",
+            title: "Restaurant Food Safety Audit Checklist",
+            href: "/blog/restaurant-food-safety-audit-checklist",
+            description: "Complete 5-zone cold chain, allergen segregation, sanitizer PPM, and pest compliance checklist."
           }
         ]}
       />

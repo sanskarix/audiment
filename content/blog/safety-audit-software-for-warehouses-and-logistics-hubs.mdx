@@ -65,29 +65,29 @@ To learn how to enforce rapid turnaround on flagged safety defects, explore our 
 
 ## How Does Proof-Based Auditing Ensure Genuine Rack Inspections?
 
-**Proof-Based auditing ensures genuine rack inspections by forcing safety auditors to capture live, in-app photographs of specific rack aisle markers and structural uprights, using GPS geofencing to verify the auditor walked the physical warehouse floor.**
+**Proof-based auditing ensures genuine rack inspections by requiring safety auditors to capture live in-app camera photos of aisle markers and structural uprights, logged with browser GPS coordinates and server timestamps.**
 
-In large logistics godowns, safety inspectors under pressure often perform "hallway audits", standing at the entrance of an aisle and ticking off 40 bays without walking the entire 100-metre length.
+In large logistics godowns, safety inspectors under pressure sometimes fill forms from the front desk without walking the aisles.
 
-Audiment eliminates superficial audits through technical constraints:
-1. **Camera-Only Input:** Media gallery uploads are completely disabled. Auditors cannot upload stock images or old photos; every photo must be taken live through the app's viewfinder.
-2. **Barcode / QR Tagged Bay Audits:** Physical QR tags are affixed to the end-frame of each racking aisle. The inspector must physically scan the QR code to unlock the inspection checklist for that specific aisle.
-3. **Angle-Specific Defect Capture:** When a damaged rack column is flagged, the app prompts two specific images: a wide shot showing the bay location tag and a close-up showing the measurement ruler against the bent metal profile.
+Audiment closes off those shortcuts directly in the browser:
+1. **Camera-Only Input:** Media gallery uploads are disabled. Auditors cannot pick old photos from their phone; every required photo must be shot live through the browser camera.
+2. **Aisle-Level Visual Proof:** Critical safety checkpoints require clear wide shots of the aisle number beside upright frames, fire lanes, and docking plates.
+3. **Browser GPS & Timestamp Logs:** Submitting the check captures high-accuracy browser GPS coordinates and a server timestamp alongside instant 48-hour CAPA tasks for damaged racks.
 
 To understand evidentiary rigor in high-liability environments, review [audit evidence collection and verification](/blog/audit-evidence-collection-verification).
 
 ---
 
-## How Do Remote Distribution Hubs and Godowns Operate with Spotty Connectivity?
+## How Do Remote Distribution Hubs Handle Mobile Browser Connectivity?
 
-**Remote distribution hubs and godowns operate with spotty connectivity by utilizing a hardened offline architecture that stores inspection checklists and encrypted photos locally, synchronizing data automatically once mobile or Wi-Fi connectivity is restored.**
+**Audiment runs completely in mobile web browsers and requires an active Wi-Fi or 4G connection during inspections so live photos, server timestamps, and GPS coordinates save cleanly at submission (offline caching is not supported).**
 
-Many regional cross-dock godowns and rural fulfillment centres are located on industrial peripheries where cellular reception is weak. Furthermore, dense high-bay steel racking acts as a physical barrier that attenuates Wi-Fi signals inside deep aisles.
+For warehouses with dense steel racking, teams verify Wi-Fi repeater or cellular coverage along main aisles first so inspectors can shoot live photos and close submissions directly without native app installs or sync errors.
 
-Audiment provides uninterrupted logistics fieldwork:
-* **Pre-Cached Blueprints:** Auditors open daily safety checklists instantly from local device storage without waiting for server responses.
-* **Local Data Encryption:** In-progress safety rounds, MHE checklist logs, and captured images are stored securely on the mobile device with internal timestamps.
-* **Automatic Background Sync:** The moment the inspector walks back toward the shipping office or dock desk where Wi-Fi is active, the application syncs all data and generates maintenance tickets in the background.
+Audiment supports practical logistics fieldwork over active Wi-Fi or 4G:
+* **Fast Browser Access:** Auditors open safety checklists directly in Chrome or Safari without waiting on App Store downloads or IT tickets.
+* **Live Photo Verification:** Gallery uploads stay disabled so damaged racks or blocked fire lanes are photographed live on-site.
+* **Instant 48-Hour CAPAs:** Critical hazards create owned remediation tasks right away with required "After" fix photos.
 
 To explore remote facility oversight, see [how to audit branch offices and godowns remotely](/platform/geo-verified-audits).
 
@@ -95,20 +95,17 @@ To explore remote facility oversight, see [how to audit branch offices and godow
 
 ## How Do Automated Corrective Action Workflows Resolve Safety Non-Conformances?
 
-**Automated corrective action workflows resolve safety non-conformances by instantly converting failed audit parameters into digital Corrective Action (CAPA) tickets, assigning structural repairs to facilities teams, and locking damaged racking bays from inventory placement.**
+**Automated corrective action workflows convert failed structural rack items into tracked 48-hour CAPA tasks with live repair photo proof required before closure.**
 
-When a structural rack failure is detected, immediate operational quarantine is required to prevent accidental loading:
+When a structural rack defect is spotted, the floor team documents it immediately without waiting for email follow-ups:
 
 ```
-Safety Auditor Flags Severely Buckled Upright in Aisle 14, Bay C
-Automated Critical CAPA Ticket Issued Instantly
-  - Critical SLA Assigned: 4 Hours (Structural Collapse Hazard)
-  - System Generates Digital "Bay Quarantine" Alert to WMS
-  - Maintenance Lead Receives Push Notification with Photo & GPS Bay Coordinates
-Warehouse Team Unloads Pallets from Damaged Bay to Remove Load Stress
-Certified Rack Contractor Installs Replacement Column & Bolted Baseplate
-Contractor Submits Live In-App Photo of Repaired Rack Leg & Anchor Bolts
-Safety Director Approves Resolution; Bay Released for Active Pallet Storage
+Safety Auditor Flags Buckled Upright in Aisle 14, Bay C
+  - Critical failure logged with live "Before" photo
+  - System auto-creates 48-hour CAPA task assigned to Facility Owner
+  - Warehouse team clears pallets from the damaged bay
+  - Maintenance or rack contractor installs replacement column
+  - Facility lead captures live "After" repair photo to close the task
 ```
 
 Using integrated [corrective action tracking](/blog/corrective-action-tracking) prevents structural hazards from languishing on forgotten PDF reports.

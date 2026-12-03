@@ -137,7 +137,7 @@ export default function CompareMetricstream() {
         {
           question: "Does Audiment work offline inside walk-in freezers or basements?",
           answer:
-            "Yes. Audiment functions entirely offline. Shift supervisors can capture live photos and complete logic checks in zero-connectivity areas like walk-in freezers, with data automatically syncing once internet connectivity is restored.",
+            "No. Submitting audits, capturing live in-app photos, and verifying GPS location in Audiment require an active internet connection. Offline operation is not supported.",
         },
       ]}
     />

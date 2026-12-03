@@ -1,6 +1,6 @@
 ---
 title: "Audit App with Mandatory Photo Evidence on Critical Questions"
-metaTitle: "Audit App with Mandatory Photo Evidence on Critical"
+metaTitle: "Audit App with Mandatory Photo Evidence (No Fake Checks)"
 description: "How multi-location brands eliminate pencil-whipping and fake compliance by configuring mobile checklists with live, tamper-proof camera photo evidence."
 date: "2026-10-26"
 updatedAt: "2026-11-21"
@@ -84,63 +84,44 @@ Modern audit platforms like [Audiment](/) implement a hardware-level client-side
 
 ```mermaid
 flowchart TD
-    Trigger["Inspector Taps 'Capture Photo' on Critical Item"] --> SensorBind["Direct Hardware Camera API Invocation
-(Native OS Gallery Picker Completely Disabled)"]
-    SensorBind --> CaptureFrame["Live Frame Captured via Camera Sensor"]
-    CaptureFrame --> ClientCompress["Client-Side Image Pipeline
-(Downsample 12MB RAW to 250KB WebP/JPEG in under 150ms)"]
-    ClientCompress --> MetaStamp["Stamp Immutable Metadata
-(NTP Atomic UTC Time + Hardware GPS Coordinates)"]
-    MetaStamp --> EncryptSandbox["Store in AES-256 Encrypted App Sandbox
-(Zero Exposure to Public Device Photo Gallery)"]
-    EncryptSandbox --> QueueManager{"Network Connected?"}
-    
-    QueueManager -- Yes --> DirectUpload["Direct Secure Upload to Cloud S3 Bucket
-(SHA-256 Payload Hash Logged)"]
-    QueueManager -- No (Basement/Walk-In) --> OfflineQueue["Cache in Encrypted Local SQLite Queue
-(Auto-Sync Upon Reconnecting)"]
+    Trigger["Inspector Taps 'Capture Photo' on Critical Item"] --> CameraLock["Browser Opens Live Camera Viewfinder
+(Gallery Picker Disabled by Default)"]
+    CameraLock --> CaptureFrame["Live Frame Captured Directly in Browser"]
+    CaptureFrame --> LiveUpload["Uploaded Over Active Wi-Fi or 4G
+(Server Timestamp + Browser GPS Recorded at Submit)"]
 ```
 
 ### Key Technical Safeguards:
 
-1. **Native OS Camera Sensor Lockdown:** The mobile SDK interacts directly with the device camera driver (CameraX on Android, AVFoundation on iOS). The operating system's image picker is never invoked, making it technically impossible for users to upload pre-existing photos.
-2. **Client-Side Image Compression Pipeline:** High-end smartphones capture 12MB to 48MB raw images. Uploading ten 48MB photos in a remote store with weak 3G coverage crashes the application. Audiment processes the raw frame on the device within 150ms—resizing the image to a sharp 1600x1200 resolution and compressing it to ~250KB WebP format with zero visual loss on meter dials or asset barcodes.
-3. **Encrypted Sandbox Storage:** To prevent sensitive retail cash counters, bank vaults, or healthcare facilities from leaking onto personal devices, images are saved strictly within the app's encrypted sandbox container. They never appear in Apple Photos or Google Photos.
-4. **Offline Resilience with Local Queueing:** Audits frequently occur in RF-shielded environments (underground parking, metal walk-in freezers, concrete basements). The mobile app caches the compressed photo, timestamp, and GPS fix in an encrypted local database, automatically synchronizing with central servers once network connectivity returns.
+1. **Live Browser Camera Enforcement:** Instead of invoking a generic file picker where users grab saved pictures off WhatsApp or their camera roll, Audiment opens the live camera viewfinder inside the mobile browser for questions marked `requiresPhoto`.
+2. **Real-Time Upload Over Mobile Data or Wi-Fi:** Images stream directly to your central audit record when captured, keeping evidence tied to the exact audit question and server timestamp (`submittedAt`).
+3. **Zero Local Camera Roll Clutter:** Because photos capture inside the web session rather than encouraging staff to snap and store 30 pictures in their personal Apple Photos or Google Photos gallery first, personal phones stay cleaner.
 
 ---
 
 ## Streamlining Contractor and Maintenance Workflows
 
-Requiring photo evidence does more than verify compliance—it dramatically accelerates facility maintenance and eliminates disputed vendor invoices through **Side-by-Side Visual CAPA**:
+Requiring photo evidence does more than verify compliance: it speeds up repairs and cuts down back-and-forth calls through **Side-by-Side Before and After CAPA**:
 
 ```
 Visual Corrective Action Protocol:
 
-[Auditor Flags Cracked Ceramic Floor Tile in Prep Area]
+[Auditor Flags Damaged Fixture or Equipment Failure]
                           │
                           ▼
 [Mandatory "Before" Photo Captured]
-App automatically generates High-Priority CAPA Ticket #1042.
-Photo instantly routed via email/SMS to Masonry Contractor.
+Platform opens an owned 48-hour CAPA task with the inspector's photo.
                           │
                           ▼
-[Contractor Dispatched with Visual Context]
-Contractor sees exact tile color, dimensions, and mortar condition before arriving.
-Brings correct replacement materials on the first trip (First-Time Fix Rate climbs 40%).
+[Branch Manager Coordinates Repair]
+Manager or maintenance sees the exact failure photo right inside the task.
                           │
                           ▼
 [Mandatory "After" Photo Submission]
-Contractor completes repair, opens ticket in Audiment mobile web portal,
-and captures live photo of newly set, grouted tile.
-                          │
-                          ▼
-[Facility Manager Approves Invoice]
-Facility Manager reviews side-by-side Before/After photos on dashboard.
-Invoice approved in 60 seconds with zero disputed hours or false claims.
+Before closing the task, the branch captures a live photo showing the fix complete.
 ```
 
-Without visual proof, facilities management relies on vague descriptions like *"floor damaged in back"*, resulting in wasted vendor diagnostic visits and billing arguments. Photo-backed CAPA creates complete transparency.
+Without visual proof, facilities management relies on vague notes like *"floor damaged in back"*, leading to wasted back-and-forth questions. Photo-backed CAPA keeps everyone looking at the same evidence.
 
 ---
 
@@ -160,44 +141,29 @@ Without visual proof, facilities management relies on vague descriptions like *"
 
 ---
 
-## Four Operational Metrics to Measure Evidence Integrity
+## Metrics to Track When Rolling Out Mandatory Photos
 
-Operations executives should monitor four evidence quality indicators on [operational dashboards](/platform/operational-dashboards):
+Operations leaders monitor these evidence quality signals on [operational dashboards](/platform/operational-dashboards):
 
-```
-┌───────────────────────────────────────┬───────────────────────────────────────┐
-│ 1. Mandatory Photo Compliance (%)     │ 2. First-Time Fix Ratio (FTFR)        │
-│ Percentage of CCP checkpoints         │ Percentage of maintenance defects     │
-│ submitted with valid live camera      │ resolved on the initial technician    │
-│ verification (Target: 100%).          │ visit due to clear visual triage.     │
-├───────────────────────────────────────┼───────────────────────────────────────┤
-│ 3. Supervisory Image Rejection Rate   │ 4. Mean Sync Latency (Minutes)        │
-│ Percentage of photos flagged by Area  │ Average time elapsed between offline  │
-│ Managers for poor framing, occlusion, │ photo capture in walk-ins and final   │
-│ or unreadable gauge dials.            │ cloud database synchronization.       │
-└───────────────────────────────────────┴───────────────────────────────────────┘
-```
-
-1. **Mandatory Photo Compliance (%):** Measures systematic adherence across all operating units. Any unit dropping below 98% indicates supervisory neglect.
-2. **First-Time Fix Ratio (FTFR):** Demonstrates the operational efficiency gained by supplying visual defect photos to field contractors.
-3. **Supervisory Image Rejection Rate (%):** Keeps frontline inspectors honest. If store staff know supervisors actively reject blurry photos, photo quality remains high.
-4. **Mean Sync Latency (Minutes):** Verifies that the mobile offline caching engine is operating smoothly without clogging local device memory.
+1. **Photo Completion Coverage:** Confirm every high-severity checkpoint across submitted audits includes a crisp, unobstructed live photo.
+2. **Repeat-Failure Trends:** Watch if the same branch fails identical hygiene or equipment items across consecutive audits even after fixes are closed.
+3. **CAPA Closure Evidence Quality:** Check that store managers are attaching clear "After" photos rather than blurry wide-angle shots.
 
 ---
 
-## How Audiment Enforces Tamper-Proof Photo Audits
+## How Audiment Enforces Photo-Verified Audits
 
-[Audiment](/) is the leading proof-based audit management platform for multi-location businesses that demand genuine operational accountability:
+[Audiment](/) is built for multi-location businesses that need real visual accountability without complex app installs:
 
-- **Hardware Camera Lockdown:** Blocks the operating system photo gallery, requiring live sensor capture on every mandatory photo checkpoint.
-- **GPS Polygon Geofencing:** Verifies that photos are captured within the physical perimeter of the store or branch facility.
-- **Granular CCP Blueprint Configuration:** Easily mark individual checkpoints as "Mandatory Photo Always", "Photo on Failure Only", or "Checkbox Only".
-- **Closed-Loop Visual CAPA:** Automatically converts failed photo checkpoints into actionable maintenance work orders requiring verified "After" photos for resolution.
+- **In-Browser Live Camera Lock:** Blocks saved phone gallery pickers and requires live camera photos on questions flagged `requiresPhoto`.
+- **Browser GPS & Timestamp Capture:** Logs high-accuracy GPS coordinates and server timestamps at audit submission.
+- **Per-Question Photo Controls:** Mark specific high-risk checklist items (like chiller gauges or safety locks) as requiring photo evidence.
+- **Closed-Loop Photo CAPA:** Automatically turns critical failures into 48-hour corrective action tasks that require a closure photo before resolution.
 
 ### Transparent Pricing: Free Tier & Unlimited Paid Tier
 
-* **Free Tier (Free Forever):** Ideal for single-location operators. Includes 1 physical location, up to 3 auditor logins, 25 monthly audits, and full proof-verification tools (native camera lockdown and GPS check-in).
-* **Paid Tier (Custom Flat Pricing):** Designed for growing multi-location brands. Everything is unlimited—unlimited locations, unlimited users, supervisors, and auditor accounts (zero per-seat licensing), and unlimited monthly audits and custom templates.
+* **Free Tier (Free Forever):** Ideal for single-location operators. Includes 1 physical location, up to 3 auditor logins, 25 monthly audits, and 3 custom templates.
+* **Paid Tier (Custom Flat Pricing):** Designed for growing multi-location brands. Includes unlimited locations, unlimited users and auditor logins (zero per-seat fees), and unlimited monthly audits and custom templates.
 
 ---
 
@@ -205,22 +171,22 @@ Operations executives should monitor four evidence quality indicators on [operat
 
 <details>
 <summary><strong>Can staff take photos inside metal walk-in freezers or basements with zero cellular reception?</strong></summary>
-<p>Yes. Audiment operates 100% offline. The camera captures the photo, compresses it locally, stamps the hardware timestamp and cached GPS fix, and encrypts the file within local device storage. The moment the device reconnects to Wi-Fi or cellular coverage, all photos synchronize automatically in the background.</p>
+<p>No. Audiment runs in mobile web browsers and requires an active Wi-Fi or cellular connection so the in-app camera captures and uploads live photos and GPS verification directly at submission. Offline local photo caching is not supported.</p>
 </details>
 
 <details>
-<summary><strong>Does uploading high-resolution photos consume excessive mobile data?</strong></summary>
-<p>No. Audiment's client-side compression engine reduces raw 12MB camera photos down to lightweight, crystal-clear 250KB WebP images in milliseconds before transmission. An entire 20-photo audit consumes less than 5MB of mobile data, uploading smoothly even over slow 3G networks.</p>
+<summary><strong>Does live photo capture require downloading an app from the App Store or Google Play?</strong></summary>
+<p>No. Auditors open Audiment in Chrome or Safari on any smartphone over mobile data or store Wi-Fi, with zero app downloads or MDM provisioning.</p>
 </details>
 
 <details>
-<summary><strong>Can administrators configure photos to be required only when an item fails?</strong></summary>
-<p>Yes. Audiment features powerful conditional logic. You can configure any checkpoint to be a rapid Yes/No tap when compliant, while automatically triggering a mandatory camera photo and corrective action ticket if the inspector selects "Fail".</p>
+<summary><strong>How do administrators require photos on critical questions?</strong></summary>
+<p>When building or editing an audit template in Audiment, admins can mark individual critical questions as requiring a photo (`requiresPhoto`) so the auditor must capture a live picture before moving on or submitting.</p>
 </details>
 
 <details>
-<summary><strong>Are captured audit photos stored on the employee's personal device?</strong></summary>
-<p>No. Images captured within the Audiment application are written directly to an encrypted application sandbox container and never saved to the smartphone's public photo gallery or cloud backups, protecting corporate operational privacy.</p>
+<summary><strong>How are corrective actions verified after an audit fails?</strong></summary>
+<p>Any critical failed item generates a corrective action task (48-hour SLA by default) assigned to the branch manager, who must capture and upload live "After" photo proof of the fix before closing the task.</p>
 </details>
 
 ---

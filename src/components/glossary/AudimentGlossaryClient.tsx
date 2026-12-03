@@ -65,7 +65,7 @@ const terms: GlossaryTerm[] = [
     ],
     relatedLinks: [
       { title: 'Corrective Actions Feature', href: '/platform/corrective-actions' },
-      { title: 'Corrective Action Tracking Use Case', href: '/use-cases/corrective-action-tracking' }
+      { title: 'Corrective Action Software', href: '/corrective-action-software' }
     ]
   },
   {

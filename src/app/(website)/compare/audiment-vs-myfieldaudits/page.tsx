@@ -147,9 +147,9 @@ export default function CompareMyfieldaudits() {
             "No. Audiment is a responsive web app/PWA that runs on any smartphone browser instantly via web link without App Store downloads.",
         },
         {
-          question: "What is Audiment's Flashmob audit feature?",
+          question: "How do Surprise Audits and Audit Lock Guard work in Audiment?",
           answer:
-            "Flashmob audits allow leadership to dispatch rapid inspection requests across all branches with a custom countdown deadline (e.g. 4 or 12 hours) to verify promotional launches or emergency checks.",
+            "Surprise Audits stay hidden from branch manager calendars and notifications beforehand, while Audit Lock Guard restricts checklists to their scheduled execution window so inspections reflect everyday standards.",
         },
       ]}
     />

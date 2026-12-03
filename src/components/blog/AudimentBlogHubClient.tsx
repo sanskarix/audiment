@@ -372,18 +372,18 @@ export function AudimentBlogHubClient({
             <div className="aud-inner">
               <div className="aud-blog-spotlight-grid">
                 <Link
-                  href="/blog/outlet-audit-software"
+                  href="/solutions/retail-audit-software"
                   className="aud-blog-spotlight-card"
                 >
                   <div className="spotlight-icon">
                     <ClipboardIcon />
                   </div>
-                  <h4>Outlet &amp; Retail Audit Execution</h4>
+                  <h4>Retail &amp; Outlet Audit Software</h4>
                   <p>
-                    Frameworks for scheduling, mobile field audits, scoring systems, and modern SaaS evaluations for distributed chains.
+                    Standardize visual merchandising, store presentation, photo verification, and 48-hour corrective actions across every chain location.
                   </p>
                   <span className="aud-blog-spotlight-link">
-                    Explore Guide <ArrowRightIcon />
+                    Explore Solution <ArrowRightIcon />
                   </span>
                 </Link>
 

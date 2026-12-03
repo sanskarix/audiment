@@ -77,7 +77,7 @@ These patterns are hard to spot if the system only stores answers. They become m
 This is what makes a green report meaningful. Without those controls, a high score can simply mean the form was filled well, not that the branch was actually compliant. Each layer addresses a specific fake-audit vector:
 
 - **In-app photo enforcement** prevents recycled photos and remote completion
-- **GPS geo-locking** prevents submission from outside the branch
+- **Browser GPS logging** records physical location coordinates when the check is submitted
 - **Server-side timestamps** prevent backdating
 - **Corrective action proof trails** ensure that critical failures cannot be quietly ignored
 
@@ -85,34 +85,34 @@ For more on how [proof-based audits differ from standard checklist audits](/blog
 
 ## How Audiment Prevents Fake Audits
 
-**Audiment uses several mechanisms together so that the anti-fake-audit controls are not dependent on any single feature. Per-question photo enforcement, geo-lock, timestamp lock, Flash Verification, and surprise audits each target a different fake-audit pattern, making it much harder to fabricate a credible inspection.**
+**Audiment uses several mechanisms together so that anti-fake-audit controls never depend on a single feature. Per-question live photo enforcement, browser GPS logging, server-side timestamping, Audit Lock Guard time-windows, and surprise audits each target a different shortcut.**
 
-**Per-question photo enforcement**: If a question is configured with `requiresPhoto`, the auditor cannot advance or submit without providing a fresh in-app photo.
+**Per-question photo enforcement**: If a question requires a photo, the auditor captures a live image inside the browser camera rather than uploading from a saved camera roll.
 
-**Geo-lock and timestamp lock**: Auditors' GPS coordinates are captured at submission time and stored immutably. Submissions record `submittedAt` server-side and cannot be backdated.
+**GPS coordinates and server timestamps**: Auditors' browser GPS coordinates are recorded at submission time alongside an uneditable server timestamp (`submittedAt`), making off-site or backdated entries easy to spot.
 
-**Flash Verification**: Eligible auditors record a 20-second environmental video and a verified selfie inside the location, both geo-tagged and timestamped for admin review.
+**Audit Lock Guard time-windows**: Scheduled checklists stay locked until their active window opens, stopping managers from completing a Friday inspection days ahead.
 
-**Surprise audits**: Audits marked as surprise are hidden from the manager until published live, with same-day deadlines to reduce staging and pre-audit cleanup. See [what is a surprise audit](/blog/what-is-a-surprise-audit) for more on how this works in practice.
+**Surprise audits**: Audits marked as surprise stay hidden from branch manager schedules beforehand, cutting down on inspection-day staging. See [what is a surprise audit](/blog/what-is-a-surprise-audit) for more on how this works in practice.
 
 ## Common Mistakes When Trying to Stop Fake Audits
 
-**The most common mistake is relying on policy rather than system design. Telling teams not to fake audits does very little if photo uploads are optional, location is not captured, and the manager knows the audit schedule in advance.**
+**The most common mistake is relying on policy rather than system design. Telling teams not to fake audits does very little if photo uploads are optional, location is not recorded, and managers always know the inspection calendar ahead of time.**
 
-A policy that says "you must be on-site to complete the audit" is unenforceable without a geo-lock. A rule that says "photos must be current" is unenforceable without in-app capture that prevents uploads from the camera roll. The controls need to be built into the system, not added as guidelines.
+A rule on paper that says "you must be on-site to complete the audit" means very little without GPS verification at submission. A rule that says "photos must be current" fails if the form still accepts saved gallery uploads. The guardrails belong inside the workflow itself, not in an SOP PDF nobody checks.
 
 ## How to Stop Outlet Managers from Filling Daily Checklists Without Doing Them
 
-**Stop outlet managers from filling daily checklists without doing them by enforcing live camera captures that disable phone gallery uploads, applying automated date-and-time stamps, geofencing submissions within outlet coordinates, and flagging submissions completed faster than humanly possible.**
+**Stop outlet managers from pencil-whipping daily checklists by requiring live browser camera photos, capturing server timestamps and GPS coordinates at submission, locking inspections to their scheduled time windows, and pairing routine self-checks with surprise audits.**
 
-In busy restaurant and retail outlets, store managers face constant pressure to complete daily opening, shift-change, and closing checklists. When checklists consist of passive checkboxes on paper forms or basic digital apps, managers frequently "pencil-whip" the entire inspection in 60 seconds while standing behind the counter.
+In busy restaurant and retail outlets, store managers face constant pressure to complete daily opening, shift-change, and closing checklists. When checklists consist of passive checkboxes on paper forms or basic digital apps, managers frequently tick the whole form in 60 seconds behind the counter.
 
-To permanently eliminate this shortcut, operations leaders implement four automated technical guardrails:
+Four practical guardrails close off those shortcuts:
 
-1. **Disable Device Photo Gallery Uploads:** If an audit software allows staff to pick images from their smartphone camera roll, managers will save photos of clean grease traps and compliant prep lines and re-upload them every shift. Locking the workflow to the live camera forces the user to physically aim their lens at the current operational state.
-2. **Enforce Minimum Audit Velocity Thresholds:** A comprehensive 35-item kitchen hygiene check takes at least 10 to 15 minutes to inspect properly. Software should track elapsed submission time; any checklist submitted in under two minutes should automatically be flagged on central dashboards as a "Rushed Submission."
-3. **Impose Strict Submission Windows:** An opening checklist must occur during the designated 60-minute window before doors unlock. System-enforced time-windows prevent managers from backdating morning records at 3:00 PM.
-4. **Conduct Unannounced Spot Reconciliations:** Area coaches should cross-reference live store conditions against the morning submission filed by the manager. If the manager checked "Soap Stocked" at 9:00 AM, but the dispenser is empty and dry at 11:00 AM, the discrepancy is documented as an audit integrity violation.
+1. **Disable Device Photo Gallery Uploads:** When software lets staff pick images from their camera roll, managers save photos of clean grease traps and compliant prep lines and upload them week after week. Blocking gallery uploads pushes the user to capture the station right now.
+2. **Enforce Scheduled Submission Windows:** An opening checklist belongs before doors open, not at 3:00 PM. Using Audiment's Audit Lock Guard prevents staff from opening or submitting scheduled audits before their window begins.
+3. **Compare Submission Times and GPS Coordinates:** Operations leads can check the submission timestamp and logged browser GPS location on any audit report to spot unusually fast or off-site entries during weekly reviews.
+4. **Run Unannounced Spot Checks:** Area coaches cross-reference morning self-check submissions against live outlet conditions on surprise visits. If the morning report claimed full soap dispensers at 9:00 AM and every sink is dry at 11:00 AM, the gap shows up immediately.
 
 ## Frequently Asked Questions
 
@@ -133,12 +133,12 @@ To permanently eliminate this shortcut, operations leaders implement four automa
 
 <details>
 <summary><strong>Does Audiment support proof-based audits?</strong></summary>
-<p>Yes. Audiment supports mandatory photo enforcement, geo-locked submissions, server-side timestamps, Flash Verification, and surprise audits. Together, these controls make fake audits much harder to execute credibly.</p>
+<p>Yes. Audiment supports mandatory live camera enforcement, browser GPS logging, server-side timestamps, Audit Lock time-windows, and surprise audits so operations teams get verifiable branch proof.</p>
 </details>
 
 <details>
-<summary><strong>What is Flash Verification in auditing?</strong></summary>
-<p>Flash Verification is an Audiment feature where an eligible auditor records a 20-second environmental video and a verified selfie inside the location. Both are geo-tagged and timestamped, giving admins strong visual proof that the auditor was physically present at the branch during the inspection.</p>
+<summary><strong>How does Audit Lock Guard prevent early or backdated submissions?</strong></summary>
+<p>Audit Lock Guard prevents checklists from being opened before their scheduled window starts, while the server records the exact submission timestamp automatically so forms cannot be pre-filled days ahead or backdated.</p>
 </details>
 
 ## Related Audit Governance & Anti-Cheating Guides
@@ -183,15 +183,15 @@ To permanently eliminate this shortcut, operations leaders implement four automa
           "name": "Does Audiment support proof-based audits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Audiment supports mandatory photo enforcement, geo-locked submissions, server-side timestamps, Flash Verification, and surprise audits. Together, these controls make fake audits much harder to execute credibly."
+            "text": "Yes. Audiment supports mandatory live camera enforcement, browser GPS logging, server-side timestamps, Audit Lock time-windows, and surprise audits so operations teams get verifiable branch proof."
           }
         },
         {
           "@type": "Question",
-          "name": "What is Flash Verification in auditing?",
+          "name": "How does Audit Lock Guard prevent early or backdated submissions?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Flash Verification is an Audiment feature where an eligible auditor records a 20-second environmental video and a verified selfie inside the location. Both are geo-tagged and timestamped, giving admins strong visual proof of physical presence."
+            "text": "Audit Lock Guard prevents checklists from being opened before their scheduled window starts, while the server records the exact submission timestamp automatically so forms cannot be pre-filled days ahead or backdated."
           }
         }
       ]

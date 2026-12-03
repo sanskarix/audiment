@@ -118,15 +118,14 @@ By providing self-service bulk export capabilities, vendors ensure that clients 
 
 ---
 
-## What happens to mobile device caches after contract termination?
+## What happens to browser sessions after contract termination?
 
-> **Upon contract termination or account deactivation, the platform pushes an administrative wipe command that clears all local SQLite databases, cached checklist blueprints, and encrypted inspection photos from mobile devices.**
+> **Because Audiment operates as a cloud-first browser platform with zero local SQLite inspection databases, revoking account access immediately locks out workspace logins without leaving residual cached audit files on staff phones.**
 
-To protect corporate data security following a contract termination, the platform initiates a clean mobile teardown:
+To protect corporate data security following a contract termination:
 
-- **Local Database Purge:** The mobile application automatically executes a cryptographic wipe of local SQLCipher databases and image sandbox directories.
-- **Credential Invalidation:** Device authentication tokens are permanently revoked, preventing users from opening cached offline inspections.
-- **Zero Public Residuals:** Because photos captured within the audit app never touch public smartphone galleries, zero residual company photos remain on frontline staff personal devices.
+- **Account & Session Revocation:** Authentication tokens and organizational memberships are revoked so former users cannot open templates or historical reports.
+- **No Device Gallery Pollution:** Photos captured through Audiment's live in-app camera stream directly to cloud storage rather than cluttering personal staff smartphone camera rolls.
 
 ---
 ## Frequently Asked Questions

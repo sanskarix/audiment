@@ -147,9 +147,9 @@ export default function CompareMaintainX() {
             "Yes. Audiment features a built-in weighted scoring engine where questions carry low (1x), medium (2x), or critical (5x) severity. It calculates percentage scores, generates formal grades (Critical Fail, Excellent, Good, Needs Improvement, Fail), and logs complete scoring traces with PDF export support.",
         },
         {
-          question: "What is Audiment's Flashmob audit feature?",
+          question: "How do Surprise Audits and Audit Lock Guard work in Audiment?",
           answer:
-            "Flashmob audits allow operations leadership to dispatch rapid, unannounced inspection requests to auditors across multiple branches with a custom countdown deadline (e.g. 4 or 12 hours). This is invaluable for verifying marketing campaign rollouts, emergency product recalls, or sudden operational checks.",
+            "Surprise Audits allow operations leadership to run unannounced inspections without advance store notifications, while Audit Lock Guard blocks checklists from being opened outside their scheduled time window.",
         },
       ]}
     />

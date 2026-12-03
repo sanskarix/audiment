@@ -105,13 +105,13 @@ export function getPostHubLinks(post: Pick<BlogPost, 'slug' | 'title' | 'categor
       label: 'Core Workflow',
       title: 'Inspection Management Software',
       href: '/use-cases/inspection-management-software',
-      description: 'Schedule, run offline, and track inspections across every location.',
+      description: 'Schedule browser-based checks, verify with live photos, and track inspections across every location.',
     };
   } else if (/corrective-action|capa|follow-up|issue/.test(hay)) {
     primarySolution = {
       label: 'Core Workflow',
-      title: 'Corrective Action Tracking',
-      href: '/use-cases/corrective-action-tracking',
+      title: 'Corrective Action Software',
+      href: '/corrective-action-software',
       description: 'Turn failed checks into owned branch tasks with 48-hour SLAs.',
     };
   } else {

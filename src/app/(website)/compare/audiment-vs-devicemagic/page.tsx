@@ -54,7 +54,7 @@ export default function CompareDevicemagic() {
         },
         {
           area: "Audit Scheduling, Lock Guard & Surprise Audits",
-          audiment: "Features an Audit Lock Guard: auditors cannot open or fill audits before the scheduled window. Supports surprise audits (which suppress store pre-notifications) and 'Flashmob' mass-dispatches with custom hourly deadlines.",
+          audiment: "Features an Audit Lock Guard: auditors cannot open or fill audits before the scheduled window, alongside Surprise Audits (which suppress store pre-notifications) and recurring inspection cadences.",
           competitor: "Forms are open-ended or dispatched as discrete jobs. Does not support scheduled audit lock windows or specialized surprise inspection dispatch modes."
         },
         {
@@ -73,9 +73,9 @@ export default function CompareDevicemagic() {
           competitor: "Native mobile app requiring device app-store downloads and account provisioning on each mobile device."
         },
         {
-          area: "Offline Execution in Walk-In Coolers & Basements",
-          audiment: "Audits continue fully offline without interruption. You can capture live camera photos, complete logic-based checks, and the system syncs automatically in the background once the device reconnects to Wi-Fi or cellular.",
-          competitor: "Supports offline form filling, syncing submissions when the mobile device reconnects to network coverage."
+          area: "Connectivity & Mobile Browser Execution",
+          audiment: "Runs in any mobile browser without native app installs. Requires an active internet connection so live photos and GPS coordinates validate in real time at submission.",
+          competitor: "Supports native offline form filling on installed mobile apps, syncing submissions once the mobile device regains network coverage."
         }
       ]}
       whereAudimentWins={[
@@ -124,8 +124,8 @@ export default function CompareDevicemagic() {
           answer: "No. Audiment is a responsive web app/PWA that runs on any smartphone browser instantly via web link without App Store downloads."
         },
         {
-          question: "What is Audiment's Flashmob audit feature?",
-          answer: "Flashmob audits allow leadership to dispatch rapid inspection requests across all branches with a custom countdown deadline (e.g. 4 or 12 hours) to verify promotional launches or emergency checks."
+          question: "How do Surprise Audits and Audit Lock Guard work in Audiment?",
+          answer: "Surprise Audits stay hidden from branch manager calendars and notifications beforehand, while Audit Lock Guard restricts checklists to their scheduled execution window so inspections reflect everyday standards."
         }
       ]}
     />

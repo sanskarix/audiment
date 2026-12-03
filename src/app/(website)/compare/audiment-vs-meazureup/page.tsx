@@ -46,11 +46,11 @@ export default function CompareMeazureUp() {
             "Users can attach photos directly from their phone's camera roll or photo library. Store staff under time pressure can upload screenshots, old prep photos, or images texted from other branches ('couch auditing').",
         },
         {
-          area: "Submission Gating & GPS Geofence Verification",
+          area: "Submission Gating & GPS Verification",
           audiment:
-            "Audit submissions are strictly locked until device GPS coordinates match the physical geofence perimeter of the designated store location, ensuring the auditor is on-site.",
+            "Requires high-accuracy browser GPS capture (`enableHighAccuracy: true`) and server timestamps at final submission. If location permissions are disabled or coordinates fail, audit submission is halted until location is verified.",
           competitor:
-            "Can log device location coordinates if device permissions are active, but does not enforce a hard submission lockout if an audit is completed from a vehicle or off-site office.",
+            "Can log device location coordinates if device permissions are active, but does not enforce the same submission halt flow tied to high-accuracy GPS capture across mobile browsers.",
         },
         {
           area: "Scoring Architecture & Critical Food Safety Overrides",

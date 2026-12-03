@@ -78,9 +78,9 @@ Having staff physically press buttons, take photos, and submit records during th
 
 | Operational Workflow | Frontline Action Required | System Verification Standard |
 | :--- | :--- | :--- |
-| **1. Morning Opening Check** | Complete 15 binary questions within 20 minutes before doors open | Device GPS matches store perimeter; unalterable UTC time logged |
-| **2. Flagging a Store Hazard** | Tap "Fail" on a broken fixture; take a wide-angle live photograph | Phone gallery disabled; camera captures defect directly in-app |
-| **3. Closing a Maintenance Ticket** | Open assigned task; take live photo of repaired item; add part notes | Side-by-side Before/After review card submitted to Area Manager |
+| **1. Morning Opening Check** | Complete 15 questions during the scheduled pre-opening window | Browser GPS coordinates & server timestamp logged on submit |
+| **2. Flagging a Store Hazard** | Tap "Fail" on a broken fixture; shoot a wide-angle live photo | Gallery upload stays disabled; camera captures defect right in the browser |
+| **3. Closing a Maintenance Ticket** | Open assigned 48-hour task; take live photo of fixed item | Before-and-after photo trail closes the ticket for Area Manager review |
 
 Frontline managers do not need training on executive dashboards, weighting algorithms, or user role configuration. Restricting their training to these three core tasks keeps cognitive load low.
 
@@ -88,24 +88,24 @@ Frontline managers do not need training on executive dashboards, weighting algor
 
 ## How do you address common frontline technical hurdles during the call?
 
-> **Address technical hurdles by resolving device camera permission prompts, demonstrating offline mode by switching phones to Airplane Mode during the drill, and establishing a single dedicated WhatsApp support link for login resets.**
+> **Solve Day-1 hiccups during the call by having managers test browser camera & location permissions live over store Wi-Fi or mobile data and bookmark the login link.**
 
-Frontline teams encounter three predictable technical issues on Day 1:
+Frontline teams run into three quick setup questions on Day 1:
 
 ```
-Resolving Technical Friction Points During Training:
+Resolving Setup Friction Points During Training:
 
-Hurdle: "The app won't take a photo."
-Fix: Demonstrate how to open Android Settings -> Apps -> Audiment -> Permissions ->
-Allow Camera Access. Have 3 managers do this live on the call.
+Hurdle: "My browser won't open the camera or share location."
+Fix: Walk managers through tapping "Allow" for Camera & Location permissions in Chrome
+or Safari on one test item right on the call.
 
-Hurdle: "Our basement stockroom has zero mobile internet."
-Fix: Have managers turn on Airplane Mode, answer 3 questions, take a photo,
-turn Airplane Mode back off, and watch the app sync automatically.
+Hurdle: "Do staff need to download an app from the App Store?"
+Fix: Show them how to open the web link straight in Chrome or Safari and pin it to
+their phone home screen in two taps (no app download needed).
 
-Hurdle: "Staff forgot their passwords on day two."
-Fix: Eliminate passwords entirely by enabling mobile phone OTP (SMS/WhatsApp)
-or corporate Single Sign-On (Google / Azure AD).
+Hurdle: "Walk-in chiller Wi-Fi drops near the back."
+Fix: Confirm store router coverage reaches prep areas since Audiment uploads live
+photos and GPS verification directly over active Wi-Fi or 4G.
 ```
 
 ---

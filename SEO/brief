@@ -1,0 +1,94 @@
+# Audiment SEO Content Brief — Keywords You Rank For But Don't Have Content For
+
+*Based on 12 months of Search Console data (Queries + Pages export). Goal: close the gaps that will move the needle on rankings fastest.*
+
+## How this is prioritized
+
+Every keyword below is scored on three things, not impressions alone:
+
+1. **Fixability** — how close is the current position to page 1? A query at position 8 with zero clicks is a different problem (and a faster fix) than a query at position 60.
+2. **Demand** — impressions, as a proxy for real search volume.
+3. **Buyer intent** — "software/app/checklist/alternative" queries are bottom-of-funnel and convert; "what is/meaning" queries are top-of-funnel and build authority/internal links but won't drive signups directly.
+
+That gives four tiers. Do them in order — Tier 1 is days of work, Tier 4 is quarters.
+
+---
+
+## Tier 1 — Not a content gap, a CTR/relevance gap (fix this week)
+
+These queries already rank in the top 20 but get zero clicks. You have a page, Google is showing it, but the snippet or on-page targeting isn't winning the click or the exact-match relevance. This is the cheapest ranking win available right now — no new content required.
+
+| Query | Position | Impr. | Existing page | Fix |
+| --- | --- | --- | --- | --- |
+| field audit software | 8.2 | 330 | /blog/best-field-audit-software | Rewrite title tag + meta description to say "Field Audit Software" near the front; add a matching H2 |
+| field auditor / what is a field auditor / field auditor meaning | 7-8 | \~300 combined | /blog/what-is-a-field-audit | Add a dedicated "Field Auditor" H2 + FAQ block — one page is being asked to cover a whole cluster |
+| audit field / audit field meaning / field work audit | 5-23 | \~330 combined | /blog/what-is-a-field-audit | Same page — add FAQ schema answering each phrasing explicitly |
+| location audit | 7.5 | 94 | /multi-location-audit-software | Title tag doesn't contain "location audit" — add it |
+| best facility / mobile / digital inspection checklist apps 2026 | 8-10 | \~600 combined | /blog/best-inspection-checklist-apps | Refresh with current year, add facility- and mobile-specific H2s |
+| quality audit software | 11.3 | 122 | /blog/best-quality-audit-software | Title/meta likely doesn't exact-match the phrase — tighten it |
+| audit of field procedures | 18.1 | 116 | /blog/what-is-a-field-audit | Add a "field audit procedures" section |
+
+**Action:** Audit titles/meta descriptions on these 4-5 pages this week. This alone could unlock clicks on roughly 1,900 impressions you're already earning.
+
+---
+
+## Tier 2 — Real gaps, high intent, worth a dedicated page (next 30-60 days)
+
+No page on the site targets these, they carry strong commercial intent, and India is your strongest market (avg. position 17 vs. 23.6 in the US) — write several of these with that buyer in mind.
+
+| Query | Position | Impr. | Why it's a real gap | Priority |
+| --- | --- | --- | --- | --- |
+| quality control checklist app | 20.1 | 806 | Your QC content is methods-focused, not "app/checklist" buyer-framed | Highest |
+| top jobsite compliance software for multi-jobsite operations | 5.1 | 148 | Already ranking at position 5 with no page at all — easiest net-new win here | Highest |
+| audit engagement software for multi-location clients | 5.0 | 184 | Same situation — position 5, zero dedicated content | Highest |
+| retail sales audit software | 47.5 | 131 | Distinct buyer framing from your existing "retail audit software" page | High |
+| facility audit software | 20.7 | 129 | Your facility content covers inspection, not audit software specifically | Medium |
+| iauditor vs pervidi | 43.2 | 111 | You already run 6 /compare/ pages (SafetyCulture, GoAudits, Zenput, Jolt, Fluix, Onspring) — same template, new competitor, low effort | High |
+| store inspection app / store inspection checklist app | 22-29 | \~260 combined | "App" framing distinct from your "audit software" framing | Medium |
+
+**Action:** These are the highest-ROI net-new pages. Three are already ranking at position 5-8 with nothing behind them — Google is telling you the domain has authority for the topic; you just haven't given it a page to show.
+
+---
+
+## Tier 3 — Programmatic cluster: "\[vertical\] inspection checklist app" (60-90 days)
+
+You've already proven this format works — /blog/best-inspection-checklist-apps pulls almost 11,000 impressions. The same pattern repeats across verticals you haven't covered. Build it as a template and spin it rather than one-off posts.
+
+| Vertical | Query | Impr. | Position |
+| --- | --- | --- | --- |
+| Warehouse | warehouse inspection checklist app | 254 | 22.0 |
+| Clinic/healthcare | clinic inspection checklist app | 187 | 27.8 |
+| Campus/education | campus inspection checklist app | 133 | 27.9 |
+| Healthcare | healthcare inspection checklist app | 94 | 28.9 |
+| Utility/pipeline | pipeline right of way inspection app with audit trail | 83 | 19.7 |
+| Utility/substation | substation inspection checklist mobile app with audit trail | 83 | 19.8 |
+| Kitchen/restaurant | kitchen inspection checklist app | 78 | 31.4 |
+| Safety (generic) | safety inspection checklist app | 82 | 29.6 |
+
+**Why this is efficient:** one template ("Best \[Vertical\] Inspection Checklist App: What to Look For + How Audiment Fits"), same comparison structure, swapped vertical specifics and screenshots.
+
+**Sequencing:** Start with warehouse and clinic — highest combined impressions — then build the rest on the same template over 2-3 months.
+
+---
+
+## Tier 4 — High-value but hard; needs a pillar strategy, not a blog post (this quarter+)
+
+Broad, competitive head terms sitting at position 40-80+. A single new article won't move these — they need a proper pillar page, internal linking, and backlinks. Realistic timeline: 3-6 months.
+
+| Query | Position | Impr. | Note |
+| --- | --- | --- | --- |
+| inspection management system | 57.1 | 423 | You have a "software" page; this phrasing and position suggest it needs its own stronger page, not a rename |
+| audit management software | 51.3 | 399 | Core category term — your current URL is a pricing post, not a category page. Build the pillar first, link pricing off it |
+| operational audit management software | 48.9 | 150 | Same issue — the conceptual page exists, the buyer-intent software page doesn't |
+| audit management software india | 58.5 | 133 | Geo-intent term currently buried in a hospital-specific post — deserves its own India-focused category page given India is your strongest market |
+| corrective action tracking software | 46.8 | 101 | You cover the process; add or retarget for the software buyer-intent variant |
+| hospital audit software | 48.4 | 88 | Currently answered by a niche "basements and OTs" post — needs a straightforward hospital audit software page |
+| retail audit app | 87.2 | 81 | Worst position on this list for its volume — "app" framing vs. your "software" framing; low priority but flagged |
+
+**Action:** Don't start here. These depend on your core "audit management software" category page existing properly first — that URL slot is currently a pricing post, which is likely why it's stuck at position 51 for a head term.
+
+---
+
+## The one-sentence summary
+
+You have three different problems wearing the same symptom (zero clicks): pages that rank but don't convert clicks (fix titles/meta — Tier 1), real content gaps where Google already trusts your domain enough to show you at position 5-10 with nothing to show (write these first — Tier 2 and the Tier 3 template cluster), and category-defining head terms where a niche page is standing in for a pillar page that doesn't exist yet (Tier 4, plan for next quarter).

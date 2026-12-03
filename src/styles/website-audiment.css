@@ -4018,7 +4018,7 @@ h2 em {
 
 /* Article Header Section */
 .aud-article-header-section {
-  padding: 56px 32px 48px;
+  padding: 36px 32px 28px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   position: static !important;
@@ -4031,28 +4031,28 @@ h2 em {
 }
 
 .aud-article-tag-wrap {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .aud-article-main-title {
-  margin: 0 0 16px;
-  font-size: clamp(32px, 4vw, 46px);
+  margin: 0 0 12px;
+  font-size: clamp(30px, 3.8vw, 44px);
   font-weight: 500;
   letter-spacing: -0.035em;
-  line-height: 1.18;
+  line-height: 1.16;
   color: var(--ink);
   font-family: 'Geist', Arial, sans-serif;
 }
 
 .aud-article-lead {
-  margin: 0 0 28px;
-  font-size: 17.5px;
-  line-height: 1.65;
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  line-height: 1.55;
   color: #4a4a4a;
 }
 
 .aud-article-meta-bar {
-  padding: 16px 0 0;
+  padding: 12px 0 0;
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -4074,7 +4074,7 @@ h2 em {
 
 /* Main Dual Grid Layout */
 .aud-article-body-section {
-  padding: 64px 32px 100px;
+  padding: 36px 32px 96px;
   background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
@@ -4092,6 +4092,48 @@ h2 em {
   min-width: 0;
   max-width: 100%;
   width: 100%;
+}
+
+.aud-article-tldr {
+  max-width: 760px;
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+}
+
+.aud-article-tldr-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+
+.aud-article-tldr p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.aud-article-hero-figure {
+  max-width: 760px;
+  margin: 0 0 28px;
+}
+
+.aud-article-hero-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
 
 /* Sticky TOC Sidebar */
@@ -4822,11 +4864,11 @@ h2 em {
   }
 
   .aud-article-header-section {
-    padding: 40px 20px 32px;
+    padding: 24px 20px 20px;
   }
 
   .aud-article-body-section {
-    padding: 40px 20px 64px;
+    padding: 24px 20px 64px;
   }
 
   .aud-article-author-box {

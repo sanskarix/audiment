@@ -54,8 +54,8 @@ export default function CompareVeevaVault() {
           competitor: "Batch deviations trigger formal pharmaceutical CAPA investigations requiring multi-month laboratory investigations, stability testing, and regulatory filings."
         },
         {
-          area: "Surprise Audits & Flashmob Mass Dispatch",
-          audiment: "Supports surprise audits (suppressing manager pre-notifications) and 'Flashmob' mass-dispatches with custom hourly deadlines to verify promotional rollouts or sudden operational issues across all stores.",
+          area: "Surprise Audits & Time-Lock Controls",
+          audiment: "Supports Surprise Audits (suppressing advance manager notifications) and Audit Lock time-windows so audits are captured live inside the scheduled window.",
           competitor: "Audits are formal GxP regulatory audits or FDA inspections planned months in advance."
         },
         {
@@ -74,8 +74,8 @@ export default function CompareVeevaVault() {
           competitor: "Validated desktop enterprise web portal requiring strict electronic signature verification, audit trail logging, and enterprise SSO."
         },
         {
-          area: "Offline Execution in Walk-In Coolers & Basements",
-          audiment: "Audits continue fully offline without interruption. You can capture live camera photos, complete logic-based checks, and the system syncs automatically in the background once the device reconnects to Wi-Fi or cellular.",
+          area: "Connectivity & Mobile Browser Execution",
+          audiment: "Runs in any mobile browser without native app installs. Submitting audits, recording GPS coordinates, and streaming live camera photos requires an active Wi-Fi or cellular connection.",
           competitor: "Requires validated corporate cloud connectivity for real-time audit trail and GxP compliance tracking."
         }
       ]}
@@ -125,8 +125,8 @@ export default function CompareVeevaVault() {
           answer: "No. Audiment is a responsive web app/PWA that runs on any smartphone browser instantly via web link without App Store downloads."
         },
         {
-          question: "What is Audiment's Flashmob audit feature?",
-          answer: "Flashmob audits allow leadership to dispatch rapid inspection requests across all branches with a custom countdown deadline (e.g. 4 or 12 hours) to verify promotional launches or emergency checks."
+          question: "How do Surprise Audits and Audit Lock Guard work in Audiment?",
+          answer: "Surprise Audits stay hidden from branch manager calendars and notifications beforehand, while Audit Lock Guard restricts checklists to their scheduled execution window so inspections reflect everyday standards."
         }
       ]}
     />

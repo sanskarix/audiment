@@ -100,13 +100,13 @@ Modern compliance platforms provide indisputable legal and regulatory defense th
 Push updated HACCP, OSHA, or brand blueprints to hundreds of store tablets and smartphones in seconds, ensuring every location runs the current standard.
 
 • Automated Closed-Loop CAPA Engine:
-Convert inspection failures into tracked remediation tasks with hard turnaround SLAs (e.g., 2 hours for critical health hazards, 24 hours for facility repairs).
+Convert inspection failures into tracked remediation tasks with hard turnaround SLAs (with a 48-hour default, configurable as needed).
 
-• Flashmob Emergency Audit Sweeps:
-When an emergency product recall, allergen alert, or regulatory advisory occurs, operations directors can dispatch a "Flashmob" audit across 100+ stores simultaneously, tracking completion in real time.
+• Unannounced Surprise Audits:
+Dispatch surprise inspections that stay hidden from store schedules until execution begins, paired with live camera and browser GPS proof.
 
 • Fair, Scalable Pricing:
-Audiment provides a Free Forever tier for 1 location, and custom flat pricing for multi-unit operators with unlimited locations and zero per-seat fees—ensuring every frontline manager can participate in compliance without blowing software budgets.`,
+Audiment provides a Free Forever tier for 1 location (up to 3 auditors, 25 audits/mo), and custom flat pricing for multi-unit operators with unlimited locations and zero per-seat fees, so every frontline manager can participate in compliance without blowing software budgets.`,
           },
         ]}
         faqs={[

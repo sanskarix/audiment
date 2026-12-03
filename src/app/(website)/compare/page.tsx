@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import { buildPageMeta } from '@/lib/seo';
 import { AudimentCompareClient } from '@/components/compare/AudimentCompareClient';
 
@@ -203,7 +202,7 @@ const hubFaqSchema = {
       "name": "How does Audiment pricing compare to competitor platforms?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most competitors charge per user or seat, which penalizes companies as they roll out access to shift managers and frontline staff. Audiment provides a 100% Free Forever Tier for 1 location (with up to 3 auditor logins and 25 monthly audits) and a Paid Tier with custom flat pricing where everything is unlimited—locations, frontline users, and monthly audits—with zero per-seat taxes."
+        "text": "Most competitors charge steep per-user seat fees as teams scale across shift leads and store managers. Audiment offers free starter access for 1 location and custom multi-location pricing scaled to your active branches rather than punishing headcount."
       }
     },
     {

@@ -70,7 +70,7 @@ export default function CompareDiligentHighbond() {
         {
           area: "Mass Dispatch & Unannounced Audits",
           audiment:
-            "Supports surprise audits (suppressing manager pre-notifications) and 'Flashmob' mass-dispatches with custom hourly deadlines to verify promotional rollouts or sudden operational issues across all stores.",
+            "Supports Surprise Audits (suppressing advance manager notifications) and Audit Lock time-windows so audits are captured live inside the scheduled window.",
           competitor:
             "Audits and risk assessments are structured corporate processes planned months in advance.",
         },
@@ -137,7 +137,7 @@ export default function CompareDiligentHighbond() {
         {
           question: "Does Audiment work offline inside walk-in freezers or basements?",
           answer:
-            "Yes. Audiment functions entirely offline. Shift supervisors can capture live photos and complete logic checks in zero-connectivity areas like walk-in freezers, with data automatically syncing once internet connectivity is restored.",
+            "No. Submitting audits, capturing live in-app photos, and verifying GPS location in Audiment require an active internet connection. Offline operation is not supported.",
         },
       ]}
     />

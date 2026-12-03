@@ -1,10 +1,17 @@
 import { getAllPosts } from '@/lib/blog'
 import { getAllDocs } from '@/lib/docs'
+import { CHECKLIST_TEMPLATES } from '@/lib/checklists'
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts()
   const docs = getAllDocs()
+
+  const checklistUrls = CHECKLIST_TEMPLATES.map(c => ({
+    url: `https://audiment.in/checklists/${c.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
   
   const blogUrls = posts.map(post => ({
     url: `https://audiment.in/blog/${post.slug}`,
@@ -38,7 +45,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://audiment.in/solutions/manufacturing-audit-software', changeFrequency: 'monthly', priority: 0.7 },
     // Use Cases
     { url: 'https://audiment.in/use-cases', changeFrequency: 'monthly', priority: 0.7 },
-    { url: 'https://audiment.in/use-cases/corrective-action-tracking', changeFrequency: 'monthly', priority: 0.7 },
+    { url: 'https://audiment.in/corrective-action-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/audit-compliance-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/use-cases/audit-checklist-software', changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://audiment.in/use-cases/inspection-management-software', changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://audiment.in/use-cases/multi-location-compliance', changeFrequency: 'monthly', priority: 0.7 },
@@ -74,11 +82,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://audiment.in/improving-accountability', changeFrequency: 'monthly', priority: 0.8 },
     // Commercial / landing pages
     { url: 'https://audiment.in/multi-location-audit-software', changeFrequency: 'monthly', priority: 0.9 },
+    { url: 'https://audiment.in/audit-management-software', changeFrequency: 'monthly', priority: 0.9 },
+    { url: 'https://audiment.in/sop-software', changeFrequency: 'monthly', priority: 0.9 },
+    { url: 'https://audiment.in/inspection-app', changeFrequency: 'monthly', priority: 0.9 },
+    { url: 'https://audiment.in/audit-scheduling-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/audit-trail-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/mystery-audit-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/facility-audit-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/quality-audit-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/housekeeping-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/retail-task-management-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/convenience-store-audit-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/layered-process-audit-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/checklists', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/haccp-audit-software', changeFrequency: 'monthly', priority: 0.9 },
     { url: 'https://audiment.in/fda-audit-software', changeFrequency: 'monthly', priority: 0.9 },
     { url: 'https://audiment.in/fssai-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/healthcare-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/pricing', changeFrequency: 'monthly', priority: 0.8 },
+    ...checklistUrls,
     ...docUrls,
     ...blogUrls,
   ]

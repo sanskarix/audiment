@@ -2,16 +2,14 @@ import { buildPageMeta } from '@/lib/seo';
 import PricingClient from '@/components/website/PricingClient';
 
 export const metadata = buildPageMeta({
-  title: 'Pricing | Audiment Audit Management Software',
-  description: 'Free forever for 1 location (3 auditors, 25 audits/mo). Flat per-location Pro pricing with unlimited users, unlimited audits, and 48-hour CAPA SLAs.',
+  title: 'Audit Management Software Pricing — Custom Plans',
+  description: 'Audit management software pricing built around your locations—not per-seat penalties. Start free for 1 site or request a custom multi-unit quote.',
   path: '/pricing',
   keywords: [
-    'audiment pricing',
     'audit management software pricing',
-    'free audit software',
+    'audiment pricing',
     'multi-location audit software cost',
-    'audit software per location pricing',
-    'audit management free tier limits',
+    'custom audit software pricing',
     'safetyculture alternative pricing',
   ],
 });
@@ -55,9 +53,9 @@ const pricingStructuredData = {
       '@id': 'https://audiment.in/#software',
       name: 'Audiment',
       applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web, iOS, Android (PWA)',
+      operatingSystem: 'Web, iOS, Android (Mobile Browser)',
       description:
-        'Audit management and operational compliance software built for multi-location businesses. Features mandatory live photo evidence, GPS verification, automated 48-hour corrective action SLAs, and flat per-location pricing.',
+        'Lightweight browser-based audit software for multi-location businesses. Features live camera photo evidence blocking gallery uploads, GPS verification, automated 48-hour corrective action SLAs, and custom location-based pricing.',
       publisher: {
         '@type': 'Organization',
         '@id': 'https://audiment.in/#organization',
@@ -97,13 +95,13 @@ const pricingStructuredData = {
           availability: 'https://schema.org/InStock',
           url: 'https://audiment.in/pricing',
           description:
-            'Unlimited paid tier for multi-location businesses. Flat per-location monthly pricing with volume tiers. Includes unlimited locations, unlimited auditors (zero per-seat charges), unlimited monthly audits, automated 48-hour SLA CAPAs, multi-branch rollups, trend detection, surprise audits, regulatory compliance blueprints (HACCP, FDA, FSSAI), branded PDF reports, and RBAC.',
+            'Custom multi-location tier tailored to your branch footprint and inspection cadence with unlimited frontline users, automated 48-hour SLA CAPAs, multi-branch rollups, trend detection, surprise audits, global compliance blueprints (HACCP, FDA, EHO, FSSAI), PDF/CSV exports, and RBAC.',
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
             priceType: 'https://schema.org/Subscription',
             unitText: 'Location / Month',
             description:
-              'Custom flat rate per location per month based on total location volume with unlimited users.',
+              'Custom pricing scoped to active locations with unlimited auditors and frontline users.',
           },
           itemOffered: {
             '@type': 'Service',
@@ -129,10 +127,10 @@ const pricingStructuredData = {
         },
         {
           '@type': 'Question',
-          name: 'How is the Paid plan priced?',
+          name: 'How is multi-location pricing calculated?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The Paid plan is priced on a flat rate per location per month, with volume discounts applied as your network scales. You get unlimited users, auditors, audits, and templates across all your branches with no per-seat fees.',
+            text: 'All multi-location plans are quoted custom based on your active site count and operational setup—without charging extra for every frontline manager or auditor.',
           },
         },
         {
@@ -140,7 +138,7 @@ const pricingStructuredData = {
           name: 'Does Audiment charge per user or per location?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Audiment charges per location, not per user. You can invite all your branch managers, assistant managers, field inspectors, and HQ leadership without paying extra per-seat fees.',
+            text: 'We scope custom pricing around your locations rather than penalizing every shift supervisor or store manager login.',
           },
         },
         {
@@ -148,7 +146,7 @@ const pricingStructuredData = {
           name: 'What happens when our business grows beyond 1 location?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'When you are ready to expand to multiple locations, you can upgrade to the Paid plan with a quick call. All your existing templates, audit histories, and photo proof transfer seamlessly with zero downtime.',
+            text: 'When you expand to multiple branches, book a quick scoping call for a custom multi-unit quote. Your templates, audit histories, and photo records carry straight over.',
           },
         },
         {
@@ -156,31 +154,31 @@ const pricingStructuredData = {
           name: 'What is included in "Get a quote"?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'A 20-minute operational walkthrough with our team. We review your branch count, team structure, and compliance checklists, and deliver a tailored proposal within the same business day.',
+            text: 'A 15-minute operational walkthrough with our team. We review your location count, team structure, and checklists, then share a tailored quote.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Are there any hidden setup fees or storage surcharges?',
+          name: 'Are there integrations or IT setup fees required?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No. There are no setup fees, no onboarding surcharges, and no media storage overage charges. High-resolution photo and video evidence storage is included in your plan.',
+            text: 'No. Audiment is a lightweight browser-run standalone tool with zero setup fees and no ERP/POS integration bottleneck. You can export PDF compliance reports anytime.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How does Audiment pricing compare to SafetyCulture (iAuditor)?',
+          name: 'How does Audiment compare to SafetyCulture (iAuditor) cost-wise?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'SafetyCulture charges $19 to $29 per user per month. For a 30-location brand with 3 users per store, SafetyCulture can cost $2,000 to $3,500+ every month. Audiment charges a predictable rate per location with unlimited users, typically reducing software spend by 50% to 70%.',
+            text: 'SafetyCulture typically charges $19 to $29 per user per month, which multiplies quickly when every store manager needs a seat. Audiment quotes custom location-based plans rather than taxing frontline headcount.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Can we test the Paid plan across our team before committing?',
+          name: 'Can we test multi-location workflows before committing?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. You can start immediately on the Free plan for 1 location. For multi-unit businesses evaluating the Paid plan, our team provides an assisted trial across selected branches during your onboarding walkthrough.',
+            text: 'Yes. You can start on the 1-location Free plan today or request a scoped multi-branch pilot during your walkthrough.',
           },
         },
       ],

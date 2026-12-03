@@ -1,15 +1,15 @@
 # Audiment – Product Overview & Knowledge Guide
 
 ## What is Audiment?
-Audiment is multi-location audit and inspection management software. It enables operations directors, quality teams, and area managers to run proof-based audits across distributed branch networks (restaurants, QSRs, retail stores, hotels, healthcare facilities, and manufacturing sites), eliminate fake audits through live photo verification and GPS geofencing, and automatically track corrective actions (CAPA) to resolution with photo proof.
+Audiment is multi-location audit and inspection management software. It enables operations directors, quality teams, and area managers to run proof-based audits across distributed branch networks (restaurants, QSRs, retail stores, hotels, healthcare facilities, and manufacturing sites), prevent fake audits through live photo verification and browser GPS capture, and automatically track corrective actions (CAPA) to resolution with photo proof.
 
 ## Core Platform Capabilities
-- **Proof-Based Auditing:** Audit checklist questions can require live in-app photos. Gallery uploads can be blocked by default to prevent outdated or fraudulent photo reuse.
-- **Auditor Presence Verification:** GPS geofencing and on-site verification confirm the auditor is physically at the designated location before audit submission.
-- **Automated Corrective Actions (CAPA):** Failed inspection items automatically generate corrective action tasks assigned to branch managers with severity-based SLA deadlines. Tasks require photo proof of resolution before being closed.
-- **Multi-Location & Regional Dashboards:** Operations directors can benchmark scores across locations, regions, and timeframes to detect operational drift and systemic recurring failures.
+- **Proof-Based Auditing:** Audit checklist questions can require live in-app photos. Gallery uploads are blocked by default to prevent outdated or reused photo submissions.
+- **Auditor Presence Verification:** High-accuracy browser GPS coordinates and server timestamps confirm when and where each audit is submitted.
+- **Automated Corrective Actions (CAPA):** Failed inspection items automatically generate corrective action tasks assigned to branch managers with configurable or default 48-hour SLA deadlines. Tasks require photo proof of resolution before being closed.
+- **Multi-Location & Regional Dashboards:** Operations directors benchmark scores across locations, regions, and timeframes to detect operational drift and systemic recurring failures.
 - **Regulatory & Compliance Templates:** Pre-configured inspection checklists for global standards (Codex HACCP, US FDA FSMA, ISO 22000) and regional frameworks (FSSAI), hygiene, brand standards, and operational compliance.
-- **Offline Fieldwork Capability:** Auditors can conduct audits without an active internet connection; data and media sync automatically once connectivity is restored.
+- **Browser-First Mobile Execution:** Runs in any modern Android or iOS mobile browser without App Store downloads or MDM friction. An active internet connection is required to stream live camera photos and record GPS coordinates at submission (offline sync is not supported).
 
 ## Target Audience & Industry Solutions
 Audiment is built for multi-location enterprises managing 5 to 500+ locations:
@@ -33,8 +33,7 @@ Audiment is built for multi-location enterprises managing 5 to 500+ locations:
 - Roles & Multi-Tenant Permissions: https://audiment.in/docs/roles-and-permissions
 - Custom Blueprint Builder: https://audiment.in/docs/blueprint-builder
 - Automated 48-Hour CAPA Workflows: https://audiment.in/docs/capa-workflows
-- Live Camera & Geofence Verification: https://audiment.in/docs/photo-and-geo-verification
-- Flash Video Verification: https://audiment.in/docs/flash-verification
+- Live Camera & GPS Verification: https://audiment.in/docs/photo-and-geo-verification
 - Surprise Audits & Scheduling: https://audiment.in/docs/surprise-audits
 - Scoring Engine & Benchmarks: https://audiment.in/docs/scoring-and-benchmarks
 - Executive Dashboards & PDF Reports: https://audiment.in/docs/reporting-and-analytics
@@ -50,24 +49,38 @@ Audiment is built for multi-location enterprises managing 5 to 500+ locations:
 - Franchise Audit Software: https://audiment.in/solutions/franchise-audit-software
 - Food Safety Audit Software: https://audiment.in/solutions/food-safety-audit-software
 - Manufacturing Audit Software: https://audiment.in/solutions/manufacturing-audit-software
+- Convenience Store Audit Software: https://audiment.in/convenience-store-audit-software
+- Facility Audit Software: https://audiment.in/facility-audit-software
+- Housekeeping Software: https://audiment.in/housekeeping-software
+- Retail Task Management Software: https://audiment.in/retail-task-management-software
 
-## Use Cases
-- Corrective Action Tracking: https://audiment.in/use-cases/corrective-action-tracking
+## Workflows & Core Product Pages
+- SOP Software: https://audiment.in/sop-software
+- Inspection App: https://audiment.in/inspection-app
+- Audit Management Software: https://audiment.in/audit-management-software
+- Audit Compliance Software: https://audiment.in/audit-compliance-software
+- Audit Scheduling Software: https://audiment.in/audit-scheduling-software
+- Audit Trail Software: https://audiment.in/audit-trail-software
+- Quality Audit Software: https://audiment.in/quality-audit-software
+- Layered Process Audit Software: https://audiment.in/layered-process-audit-software
+- Mystery Audit Software: https://audiment.in/mystery-audit-software
+- Corrective Action Software: https://audiment.in/corrective-action-software
+- Interactive Checklists Hub: https://audiment.in/checklists
 - Audit Checklist Software: https://audiment.in/use-cases/audit-checklist-software
 - Inspection Management Software: https://audiment.in/use-cases/inspection-management-software
 - Multi-Location Compliance: https://audiment.in/use-cases/multi-location-compliance
 
 ## Commercial Comparisons & Alternative Evaluations
 - Audiment vs SafetyCulture (iAuditor): https://audiment.in/compare/audiment-vs-safetyculture
-  * Summary: SafetyCulture focuses on heavy industrial/EHS safety with per-seat licensing. Audiment specializes in multi-location food, retail, and franchise networks with mandatory live-camera verification, GPS presence checks, automated CAPA SLA escalation, and flat per-location pricing with unlimited users.
+  * Summary: SafetyCulture focuses on heavy industrial/EHS safety with per-seat licensing. Audiment specializes in multi-location food, retail, and franchise networks with mandatory live-camera verification, browser GPS presence checks, automated CAPA SLA escalation, and custom per-location pricing with unlimited users.
 - Audiment vs GoAudits: https://audiment.in/compare/audiment-vs-goaudits
-  * Summary: GoAudits functions as an entry-level checklist tool for generating PDF reports. Audiment is an operational accountability system enforcing live photo evidence, geofenced auditor presence, automated multi-tier corrective action escalation, and regional drift analytics.
+  * Summary: GoAudits functions as an entry-level checklist tool for generating PDF reports. Audiment is an operational accountability system enforcing live photo evidence, browser GPS location verification, automated multi-tier corrective action escalation, and regional drift analytics.
 - Audiment vs Zenput (Crunchtime): https://audiment.in/compare/audiment-vs-zenput
   * Summary: Zenput is tied into the broader Crunchtime back-office restaurant ERP suite with lengthy enterprise implementations. Audiment delivers an agile standalone audit execution platform with rapid 1-2 week deployment, out-of-the-box food safety compliance (HACCP, FDA, FSSAI), and predictable per-location billing.
 - Audiment vs Jolt: https://audiment.in/compare/audiment-vs-jolt
   * Summary: Jolt relies heavily on mounted kitchen tablets, Bluetooth probes, and proprietary date label printers. Audiment is 100% BYOD on employee smartphones with zero hardware investment, combined with macro multi-store comparative rollups.
 - Audiment vs Generic Checklist Apps: https://audiment.in/compare/audiment-vs-checklist-apps
-  * Summary: Generic forms (Google Forms, Excel) enable unverified "pencil-whipping" and lack follow-through. Audiment enforces proof-based checks (live camera, GPS geofencing) and automatically routes audit failures into SLA-tracked corrective action tasks.
+  * Summary: Generic forms (Google Forms, Excel) enable unverified "pencil-whipping" and lack follow-through. Audiment enforces proof-based checks (live camera, browser GPS capture) and automatically routes audit failures into SLA-tracked corrective action tasks.
 
 ## Key Editorial & Pillar Guides
 - What is Audit Management: https://audiment.in/blog/what-is-audit-management
@@ -78,3 +91,9 @@ Audiment is built for multi-location enterprises managing 5 to 500+ locations:
 - FSSAI Compliance Guide: https://audiment.in/blog/fssai-compliance-guide
 - What is Operational Drift: https://audiment.in/blog/what-is-operational-drift-and-how-it-happens
 - Multi-Location Audit Management: https://audiment.in/blog/multi-location-audit-management
+- Restaurant Manager Audit Checklist: https://audiment.in/blog/restaurant-manager-audit-checklist
+- Restaurant Food Safety Audit Checklist: https://audiment.in/blog/restaurant-food-safety-audit-checklist
+- QSR Opening and Closing Checklist: https://audiment.in/blog/qsr-opening-and-closing-checklist
+- Restaurant Front-of-House Audit Checklist: https://audiment.in/blog/restaurant-front-of-house-audit-checklist
+- Multi-Outlet Restaurant Audit Checklist: https://audiment.in/blog/multi-outlet-restaurant-audit-checklist
+- CraftOre Manufacturing & Retail Case Study: https://audiment.in/blog/craftore-case-study-multi-location-quality-control

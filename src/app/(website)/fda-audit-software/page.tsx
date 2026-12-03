@@ -79,7 +79,7 @@ export default function Page() {
           },
           {
             question: 'Does the system work offline in refrigerated walk-in coolers?',
-            answer: 'Yes. Audiment runs seamlessly in any mobile browser with full offline caching. Auditors can conduct temperature checks and record evidence deep inside cold storage vaults; all data syncs automatically when network connectivity resumes.',
+            answer: 'No. Audiment is a browser-run tool that requires an active Wi-Fi or mobile data connection to capture live camera photos, record GPS coordinates, and submit completed audits. Offline syncing is not currently supported.',
           },
         ]}
         relatedLinks={[

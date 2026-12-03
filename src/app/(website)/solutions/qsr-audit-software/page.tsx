@@ -35,20 +35,6 @@ export default function QSRAuditSoftware() {
           }),
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://audiment.in' },
-              { '@type': 'ListItem', position: 2, name: 'Solutions', item: 'https://audiment.in/solutions' },
-              { '@type': 'ListItem', position: 3, name: 'QSR Audit Software', item: 'https://audiment.in/solutions/qsr-audit-software' },
-            ],
-          }),
-        }}
-      />
       <SolutionPageTemplate
         industry="Quick Service Restaurants (QSR)"
         heroH1="QSR Audit Software – Operational Control Across 30–50 Outlets"
@@ -234,6 +220,18 @@ export default function QSRAuditSoftware() {
             title: "Improving Accountability",
             href: "/improving-accountability",
             description: "Assign concrete ownership and deadline-driven follow-up for every operational failure."
+          },
+          {
+            tag: "Checklist",
+            title: "QSR Opening and Closing Checklist",
+            href: "/blog/qsr-opening-and-closing-checklist",
+            description: "Practical timed QSR opening, mid-shift handover, and closing SOP template with live photo checks."
+          },
+          {
+            tag: "Checklist",
+            title: "Multi-Outlet Restaurant Audit Checklist",
+            href: "/blog/multi-outlet-restaurant-audit-checklist",
+            description: "Standardized multi-branch area coach blueprint with Low/Medium/Critical weights."
           }
         ]}
       />

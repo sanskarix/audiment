@@ -95,7 +95,7 @@ export const Footer = ({
               <div className="flex flex-col gap-4">
                 <h3 className="font-medium text-heading mb-2">Use Cases</h3>
 
-                <Link className="hover:text-heading transition-colors duration-200 text-muted-text" href="/use-cases/corrective-action-tracking">Corrective Actions</Link>
+                <Link className="hover:text-heading transition-colors duration-200 text-muted-text" href="/corrective-action-software">Corrective Actions</Link>
                 <Link className="hover:text-heading transition-colors duration-200 text-muted-text" href="/use-cases/multi-location-compliance">Multi-Location Compliance</Link>
                 <Link className="hover:text-heading transition-colors duration-200 text-muted-text" href="/use-cases/inspection-management-software">Inspection Management</Link>
                 <Link className="hover:text-heading transition-colors duration-200 text-muted-text" href="/use-cases/audit-checklist-software">Audit Checklists</Link>

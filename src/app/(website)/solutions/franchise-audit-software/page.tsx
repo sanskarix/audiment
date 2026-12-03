@@ -2,18 +2,16 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Franchise Audit Software for Multi-Unit Brands',
-  description: 'Verify franchisee brand standards with dispute-free photo evidence, weighted compliance scorecards, and automated cure-period CAPA workflows.',
+  title: 'Franchise Audit Software — Brand Standards & Proof',
+  description: 'Verify franchisee brand standards in any mobile browser with live camera evidence, GPS presence checks, and automated 48-hour cure-period CAPAs.',
   path: '/solutions/franchise-audit-software',
   keywords: [
     'franchise audit software',
     'franchise compliance software',
     'multi-unit franchise operations',
     'franchise brand standards',
-    'field consultant audit software',
-    'franchisee scorecard software',
-    'franchise inspection software',
-    'franchise operations platform'
+    'field consultant audit tool',
+    'franchisee scorecard platform',
   ]
 })
 
@@ -28,19 +26,19 @@ export default function FranchiseAuditSoftware() {
             '@type': 'SoftwareApplication',
             name: 'Audiment – Franchise Audit Software',
             applicationCategory: 'BusinessApplication',
-            operatingSystem: 'Web, iOS, Android',
+            operatingSystem: 'Web, iOS, Android (Mobile Browser)',
             url: 'https://audiment.in/solutions/franchise-audit-software',
             description:
-              'Audit and compliance management software for franchise networks. Standardize brand operating blueprints, conduct geo-verified field inspections, and track corrective action remediation across franchisee units.',
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free tier available for 1 location; Paid tier is custom flat pricing with unlimited everything' },
+              'Browser-based audit and compliance platform for franchise networks. Standardize brand operating blueprints, conduct GPS-verified field inspections with live photo proof, and track corrective actions across franchisee units.',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: '1-location starter access available; multi-unit franchise networks use custom quotes.' },
             provider: { '@type': 'Organization', name: 'Audiment', url: 'https://audiment.in' }
           })
         }}
       />
       <SolutionPageTemplate
         industry="Franchises"
-        heroH1="Franchise Audit Software – Maintain Brand Standards Across Every Franchisee"
-        heroSubheadline="Protect your brand equity across independently operated franchise locations. Audiment standardizes corporate operational blueprints, enables objective on-site field inspections, and automates 48-hour corrective actions when brand standards slip—giving head office transparent, data-driven network oversight."
+        heroH1="Franchise Audit Software – Protect Brand Standards Network-Wide"
+        heroSubheadline="Franchise audit software by Audiment equips corporate operations teams with live camera proof, GPS submission verification, and automated 48-hour cure-period tracking across independently run units—all in a lightweight browser tool with zero app install or IT setup."
         painPoints={[
           {
             title: "Operational Drift in Independently Operated Units",
@@ -138,9 +136,9 @@ export default function FranchiseAuditSoftware() {
         ]}
         faqs={[
           {
-            question: "How does Audiment pricing work for multi-location operations?",
+            question: "How does Audiment pricing work for multi-unit franchise networks?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location businesses, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users and auditor logins (zero per-seat fees), and unlimited monthly audits and templates."
+              "Audiment offers 1-location starter access for evaluation and custom quotes scaled to your franchise network—without per-seat fees or third-party ERP integration costs."
           },
           {
             question: "How does Audiment help head office identify underperforming franchise units?",

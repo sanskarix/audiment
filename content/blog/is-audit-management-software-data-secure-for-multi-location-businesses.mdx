@@ -56,67 +56,25 @@ A defense-in-depth architecture must protect audit data across four key technica
 | :--- | :--- | :--- |
 | **Data in Transit** | TLS 1.3 cryptographic protocols with perfect forward secrecy | Prevents man-in-the-middle packet sniffing over store Wi-Fi networks |
 | **Data at Rest** | AES-256 encryption applied to databases, file storage, and backups | Protects stored inspection photos, PDFs, and notes from disk theft |
-| **Multi-Tenant Isolation** | Row-Level Security (RLS) and cryptographically enforced tenant IDs | Guarantees Client A cannot access or query data belonging to Client B |
-| **User Authentication** | Enterprise Single Sign-On (SAML 2.0 / OAuth2 / Azure AD / Okta) | Enforces corporate multi-factor authentication (MFA) and auto-deprovisioning |
-| **Mobile Device Storage** | Sandbox application storage with local SQLite encryption (SQLCipher) | Prevents extracted device dumps from exposing cached inspection records |
+| **Multi-Tenant Isolation** | Strict database scoping and tenant boundary enforcement | Keeps Client A's locations, photos, and reports isolated from Client B |
+| **Role-Based Access Control** | Separate Admin, Manager, and Auditor permissions | Frontline staff see only their assigned branches and tasks |
+| **No Local Photo Clutter** | Live browser camera capture without encouraging personal camera roll saves | Reduces sensitive facility photos sitting unorganized in employee phones |
 
 ---
 
-## How does modern audit software secure photos taken on frontline mobile devices?
+## How does modern browser audit software keep photos off personal galleries?
 
-> **Modern audit software secures photos by executing camera capture within an encrypted application sandbox, disabling device gallery storage, and preventing unauthorized file sharing to consumer cloud backups.**
+> **Capturing photos inside the mobile browser camera workflow rather than picking files off personal phone galleries stops teams from keeping or resharing store photos in consumer messaging groups.**
 
-A significant security vulnerability in traditional inspection methods is the use of personal smartphones: staff take photos of cash safes or broken machines on personal cameras, and the photos automatically synchronize to personal Google Photos or Apple iCloud backups.
-
-Enterprise platforms eliminate this leakage through four device controls:
-
-```
-Sandboxed Mobile Evidence Security Protocol:
-
-Inspector Opens Native Camera Inside Audit App
-                     |
-                     v
-Live Photo Captured (Gallery Uploads Disabled at OS Level)
-Photo directly written to encrypted app sandbox container (SQLCipher AES-256)
-                     |
-                     v
-Device Public Camera Roll Bypassed Entirely:
-- Photo does NOT appear in Google Photos / Apple Photos
-- Photo CANNOT be shared via WhatsApp, Telegram, or personal email
-- Photo is excluded from unencrypted device cloud backups
-                     |
-                     v
-Encrypted Payload Transmitted to Secure Cloud Bucket via TLS 1.3
-Local cache wiped immediately upon successful cloud synchronization confirmation.
-```
+A common security gap in casual audit setups is asking staff to snap photos with their normal phone camera and text them to head office, leaving store interiors synced onto personal cloud accounts and chat threads. Running inspections inside dedicated browser audit workflows keeps photos tied straight to the branch record under role-based visibility.
 
 ---
 
 ## How does the system handle employee turnover and account offboarding?
 
-> **The system handles turnover through centralized Single Sign-On (SSO) integration and automated SCIM directory synchronization, instantly revoking mobile app access and invalidating offline authentication tokens the second an employee is deactivated in HR systems.**
+> **Role-based user management lets admins revoke branch manager or auditor permissions immediately from the central dashboard when someone leaves.**
 
-In retail and restaurant chains where frontline turnover exceeds 40% annually, manual user de-provisioning is a severe security risk. Modern platforms enforce automated identity lifecycle governance:
-
-```
-Automated SCIM User Deprovisioning Flow:
-
-Store Manager Resigns or is Terminated
-                  |
-                  v
-HR deactivates employee account in Corporate Active Directory / Okta
-                  |
-                  v
-SCIM Integration automatically pushes deactivation to Audit Platform (<10 Seconds)
-                  |
-                  v
-Mobile App Session Terminated:
-- Active JWT access tokens revoked
-- Local offline cached data securely purged from mobile device
-- User credentials blocked from logging into any corporate audit dashboard
-```
-
-Automating access revocation guarantees that terminated employees cannot review sensitive store compliance records or view internal security photos after leaving the company.
+When retail or restaurant teams see regular staff turnover, leaving old logins active or leaving checklists stored on personal phones creates unnecessary risk. Because Audiment runs inside mobile web browsers without storing offline local inspection databases, revoking a departing employee's workspace access immediately prevents future logins or dashboard access.
 
 ---
 

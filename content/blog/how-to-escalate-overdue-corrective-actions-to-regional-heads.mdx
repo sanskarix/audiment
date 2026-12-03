@@ -82,34 +82,19 @@ By removing human discretion from task escalation, operational bottlenecks are s
 
 > **Configure four risk-calibrated SLA tiers: Critical Life/Food Safety (4-hour SLA escalating at 2 hours), High Operational Impact (24-hour SLA escalating at 18 hours), Medium Merchandising (48-hour SLA), and Low Cosmetic Maintenance (7-day SLA).**
 
-| Defect Priority Tier | Risk Definition & Common Examples | Target SLA | Tier 1 Escalation (Store Lead) | Tier 2 Escalation (Regional VP) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Critical** | Walk-in freezer >6°C, blocked fire exit, exposed 415V electrical wiring | **4 Hours** | At 2 Hours (SMS / Push) | At 4 Hours (Immediate Call / Red Banner) |
-| **Tier 2: High** | Customer AC failure, broken POS receipt printer, unserviced pest bait trap | **24 Hours** | At 18 Hours (WhatsApp / Push) | At 24 Hours (Executive Dashboard Alert) |
-| **Tier 3: Medium** | Promotional window vinyl torn, shelf price talker missing, uniform badge lost | **48 Hours** | At 36 Hours (App Push) | At 48 Hours (Weekly Regional Digest) |
-| **Tier 4: Low** | Backroom paint scuff, unpalletized dry packaging, loose cabinet handle | **7 Days** | At Day 5 (Email Reminder) | At Day 7 (Scheduled Maintenance Round) |
+| Defect Priority Tier | Risk Definition & Common Examples | Target SLA | Escalation Visibility |
+| :--- | :--- | :--- | :--- |
+| **Tier 1: Critical** | Walk-in freezer >6°C, blocked fire exit, exposed electrical hazard | **Urgent / Same-Shift** | Highlighted immediately on Regional & Admin Dashboards |
+| **Tier 2: High** | Customer AC failure, damaged equipment, sanitation gap | **24–48 Hours (Default 48h)** | Assigned to Branch Manager; flagged overdue once SLA expires |
+| **Tier 3: Standard** | Minor display damage, missing signage, uniform standard gap | **48 Hours–7 Days** | Reviewed in weekly regional operations standups |
 
 ---
 
-## What communication channels are most effective for escalation alerts?
+## Keeping escalation visible without noisy chat threads
 
-> **The most effective channels are automated mobile push notifications for initial reminders, automated WhatsApp and SMS alerts for Tier 1 supervisory escalations, and live red dashboard warning banners for executive leadership.**
+> **The cleanest escalation workflow pairs automated branch task assignment with clear due timers and central overdue-task views for regional heads.**
 
-Relying exclusively on email for urgent escalations fails frontline operations: store managers and area leads spend their shifts on store floors rather than checking email inboxes:
-
-```
-Multi-Channel Escalation Matrix:
-
-Escalation Level           Primary Delivery Channel       Delivery Latency
-----------------           ------------------------       ----------------
-Standard Task Assignment   Mobile App In-Box & Push       Instant (<5 Seconds)
-75% SLA Warning            Mobile Push & SMS Alert        Instant (<10 Seconds)
-100% Overdue Breach        Automated WhatsApp Message     Instant (<10 Seconds)
-Executive Tier 2 Alert     Live Operational Dashboard     Real-Time WebSocket
-Board Governance Digest    Weekly Executive PDF Digest    Scheduled Monday 08:00 AM
-```
-
-Pushing urgent alerts directly to WhatsApp and SMS guarantees that operational leads receive notifications wherever they are in transit.
+Chasing managers across WhatsApp messages and email threads fails because open tasks get buried as soon as new messages arrive. Keeping tasks tied to the failed check, complete with the original defect photo and SLA clock inside one dashboard, lets regional heads filter straight to overdue stores in seconds without messaging twenty people one by one.
 
 ---
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import { buildPageMeta } from '@/lib/seo';
 import { AudimentGlossaryClient } from '@/components/glossary/AudimentGlossaryClient';
 

@@ -20,6 +20,17 @@ export async function generateStaticParams() {
   }));
 }
 
+function resolveOgImageUrl(slug: string, ogImage?: string): string {
+  if (!ogImage) {
+    return `https://audiment.in/og/blog/${slug}`;
+  }
+  if (ogImage.startsWith('http://') || ogImage.startsWith('https://')) {
+    return ogImage;
+  }
+  const normalized = ogImage.startsWith('/') ? ogImage : `/${ogImage}`;
+  return `https://audiment.in${normalized}`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const post = getPostBySlug(resolvedParams.slug);
@@ -27,6 +38,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const displayTitle = post.metaTitle || post.title;
   const metaTitle = displayTitle;
+  const ogImageUrl = resolveOgImageUrl(resolvedParams.slug, post.ogImage);
+  const keywords = post.targetKeyword
+    ? [post.targetKeyword, ...post.tags.filter((t) => t.toLowerCase() !== post.targetKeyword!.toLowerCase())]
+    : post.tags;
 
   return {
     metadataBase: new URL('https://audiment.in'),
@@ -40,15 +55,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: post.description,
       url: `https://audiment.in/blog/${resolvedParams.slug}`,
       type: 'article',
-      images: [{ url: 'https://audiment.in/opengraph-image.png', width: 1200, height: 630 }],
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: displayTitle,
       description: post.description,
-      images: ['https://audiment.in/opengraph-image.png'],
+      images: [ogImageUrl],
     },
-    keywords: post.tags,
+    keywords,
   };
 }
 
@@ -162,12 +177,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ],
   };
 
+  const ogImageUrl = resolveOgImageUrl(post.slug, post.ogImage);
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.description,
-    image: 'https://audiment.in/opengraph-image.png',
+    image: ogImageUrl,
     datePublished: post.date,
     dateModified: post.dateModified || post.date,
     author: {
@@ -225,6 +242,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         date={post.date}
         readingTime={post.readingTime}
         slug={post.slug}
+        tldr={post.tldr}
+        heroImage={post.heroImage}
+        heroImageAlt={post.heroImageAlt}
         toc={toc}
         relatedPosts={relatedPosts}
         hubLinks={hubLinks}
@@ -241,6 +261,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             h1: () => null,
             script: () => null,
             BlogCTA: () => null,
+            img: ({ alt, ...props }: any) => (
+              <img
+                loading="lazy"
+                decoding="async"
+                alt={alt || post.title}
+                {...props}
+              />
+            ),
             h2: ({ children, ...props }: any) => {
               const getText = (node: any): string => {
                 if (!node) return '';

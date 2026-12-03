@@ -12,9 +12,9 @@ featured: false
 
 Audit management is the systematic process of designing inspection standards, executing on-site evaluations, gathering verified evidence, resolving non-conformances, and analyzing systemic operational performance across an organization.
 
-In multi-unit operations—such as restaurant chains, retail store networks, convenience retail, and franchise groups—audit management governs how headquarters verifies that physical facilities execute daily operating procedures. It tracks whether food is held at safe temperatures, visual merchandising matches approved planograms, cash handling protocols are followed, and fire exits remain unobstructed.
+In multi-unit operations (such as restaurant chains, retail store networks, convenience stores, and franchise groups), audit management governs how headquarters verifies that physical facilities execute daily operating procedures. It tracks whether food is held at safe temperatures, visual merchandising matches approved planograms, cash handling protocols are followed, and fire exits remain unobstructed.
 
-When organizations manage five locations, audit oversight is handled informally through direct owner visits. When operations expand to twenty, fifty, or five hundred locations, physical distance breaks direct observation. Operational standards degrade across distributed units—a process known as operational drift. Audit management systems provide the structured framework and software tools required to measure and control this variance.
+When organizations manage five locations, audit oversight is handled informally through direct owner visits. When operations expand to twenty, fifty, or five hundred locations, physical distance breaks direct observation. Operational standards degrade across distributed units (a pattern known as operational drift). Audit management systems provide the structured framework and software tools required to measure and control this variance.
 
 ---
 
@@ -78,7 +78,7 @@ flowchart TD
 
 In single-store operations, the owner operates as the first, second, and third lines simultaneously. When a brand expands across regions, these responsibilities separate:
 
-1. **The First Line (Store Staff):** Frontline staff face peak order volumes, staffing absences, and delivery delays. When audits rely on unmonitored paper binders or simple digital forms, staff fill out forms from memory without inspecting the physical assets—a practice known as pencil-whipping.
+1. **The First Line (Store Staff):** Frontline staff face peak order volumes, staffing absences, and delivery delays. When audits rely on unmonitored paper binders or simple digital forms, staff fill out forms from memory without inspecting the physical assets (a practice known as pencil-whipping).
 2. **The Second Line (District Managers):** Responsible for 12 to 25 physical outlets across hundreds of miles, district managers spend substantial working hours traveling between branches and manually transcribing inspection notes into spreadsheets. They lack the tooling to verify whether store managers resolved previously cited non-conformances.
 3. **The Third Line (Executive Leadership):** Leadership reviews monthly compliance spreadsheets that present 95%+ passing rates, while customer reviews report dirty restrooms and cold food, and local health authorities issue inspection citations.
 
@@ -123,8 +123,8 @@ Audit questions must define objective, binary verification criteria. Subjective 
 
 A complete blueprint specifies:
 * **Binary condition criteria:** Clear definitions of acceptable and unacceptable states.
-* **Evidence mandates:** Specification of required verification (live photo, numerical temperature reading, barcode scan, or digital sign-off).
-* **Weighted scoring:** Mathematical point deductions scaled by operational risk (e.g., cosmetic flaw = 1 point; critical food safety hazard = 5 points with an immediate critical audit failure override).
+* **Evidence mandates:** Specify where a live photo, 1–10 rating, or written note is required.
+* **Weighted scoring:** Scale point deductions by operational risk (e.g., Low = 1x, Medium = 2x, Critical = 5x with an immediate Critical Fail override on failed Critical gates).
 
 ### Stage 2: Automated Scheduling and Dispatch
 Operational audit management systems automate inspection frequencies based on risk profiles:
@@ -133,14 +133,14 @@ Operational audit management systems automate inspection frequencies based on ri
 * **Monthly / Quarterly:** District manager evaluations, surprise brand integrity audits, fire protection reviews.
 
 ### Stage 3: Mobile Field Execution
-Auditors inspect retail aisles, basements, and commercial kitchens where cellular data drops. The system must operate on an **offline-first local database architecture** (such as IndexedDB or SQLite). Checklists, logic branches, and captured images must save locally on the device, syncing automatically once internet connectivity is re-established.
+Inspectors walk stores, storage rooms, and kitchens using a smartphone rather than carrying clipboards. Native offline apps cache forms for zero-signal basements, while connected browser tools like Audiment launch with zero App Store download over branch Wi-Fi or 4G.
 
 ### Stage 4: Evidence Verification (Anti-Fraud Controls)
-Digital checklists that allow device gallery photo uploads invite falsification. When users can select images from phone storage, staff can submit photos taken weeks prior or download stock images from internal chats. 
+Digital checklists that allow device gallery photo uploads invite shortcuts. Staff can pick old photos saved weeks ago instead of inspecting today's station.
 
-Operational audit systems enforce hardware-level controls:
-1. **Camera-Roll Lockout:** The application accesses the device camera API directly. Gallery selection is restricted, requiring the user to capture the photo live at the physical asset.
-2. **GPS Geofenced Gating:** Device GPS coordinates are measured against the geofenced boundary of the physical store. If coordinates cannot be verified within the store perimeter, final audit submission is blocked.
+Operational audit tools restrict those workarounds:
+1. **Camera-Roll Lockout:** Photo questions capture live through the device camera rather than picking old files from the phone album.
+2. **GPS Check at Submission:** Device GPS coordinates (`enableHighAccuracy: true`) and server timestamps log when the auditor finishes, halting submission if location permissions are turned off.
 
 ### Stage 5: Closed-Loop Remediation (CAPA Engine)
 Generating an inspection report without tracking corrective actions produces dead data. 
@@ -242,7 +242,7 @@ When expanding beyond ten locations, organizations typically rely on three manua
 
 ### 3. The Generic Form (Google Forms / Airtable)
 * **The failure mode:** Anyone with the form link can submit responses remotely from off-site. Users can upload old photos from their camera rolls.
-* **The data cost:** Generic forms do not support offline execution in walk-in freezers, offer no weighted scoring matrices, and lack automated CAPA ticketing when critical checks fail.
+* **The data cost:** Generic forms have no weighted scoring matrices, cannot lock out old gallery photos, and lack automated CAPA ticketing when critical checks fail.
 
 ---
 
@@ -254,19 +254,19 @@ Audiment is engineered specifically for multi-unit retail, food service, and fra
 ┌────────────────────────────────────────────────────────────────────────┐
 │                   AUDIMENT ARCHITECTURAL PILLARS                       │
 ├────────────────────────────────────────────────────────────────────────┤
-│ 1. Proof-Based Verification: In-app camera only, 8-sec GPS gate.       │
-│ 2. Automated 48-Hour CAPA: Photo-verified closure, 6-hr escalation.    │
-│ 3. Offline Mobile Execution: PWA web app, local SQLite sync.           │
-│ 4. Systemic Drift Detection: 3x consecutive failure trend alert.       │
-│ 5. Predictable Economics: Free 1-store plan, unlimited flat paid tiers.│
+│ 1. Proof-Based Verification: In-app camera only, GPS capture at submit │
+│ 2. Automated 48-Hour CAPA: Photo-verified closure, deadline reminders  │
+│ 3. Browser-First Mobile Execution: Zero app install over Wi-Fi / 4G    │
+│ 4. Systemic Drift Detection: 3x consecutive failure trend alerts       │
+│ 5. Predictable Economics: Free 1-store plan, unlimited flat paid tiers │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-1. **Hardware-Level Evidence Verification:** The camera interface locks gallery uploads by default, requiring real-time photo capture. High-accuracy GPS geolocation validates physical presence within the store perimeter before submissions can be finalized.
-2. **Automated CAPA SLAs:** Critical failures immediately spawn tracked corrective action tickets assigned to the store manager. If the ticket is not resolved within the SLA window, automated reminders notify regional leadership.
-3. **PWA Mobile Web Architecture:** Audiment runs directly in standard smartphone browsers without requiring App Store downloads, device management profiles (MDM), or personal storage consumption.
-4. **Multi-Branch Drift Alerts:** Dashboards monitor cross-store performance, automatically flagging branches that fail three consecutive audits or show abnormal completion speeds.
-5. **Flat Store Pricing:** A completely Free tier covers single-location operators (up to 3 auditor logins and 25 audits/month). Multi-unit plans use flat pricing with unlimited locations, unlimited users, and zero per-seat fees, allowing companies to give audit access to every shift lead without cost penalties.
+1. **Live Evidence & GPS Submission Checks:** Photo questions enforce live in-app camera capture (blocking gallery reuse), and final submission captures high-accuracy browser GPS coordinates together with server timestamps.
+2. **Automated CAPA SLAs:** Critical failures spawn tracked corrective action tickets assigned to the store manager with a 48-hour SLA, deadline alerts, and photo proof required before closure.
+3. **Browser-First Mobile Execution:** Audiment runs directly in mobile browsers with zero App Store downloads or device MDM profiles (active Wi-Fi or mobile data is required to submit audits and upload live photos).
+4. **Multi-Branch Drift Alerts:** Dashboards track branch scores over time, surfacing locations that score poorly across three consecutive audits.
+5. **Flat Store Pricing:** A Free tier covers single-location operators (up to 3 auditor logins and 25 audits/month). Multi-unit plans use custom flat per-location pricing with unlimited locations and unlimited users (zero per-seat fees).
 
 ---
 
@@ -298,8 +298,8 @@ Audiment is engineered specifically for multi-unit retail, food service, and fra
 </details>
 
 <details>
-<summary><strong>How does audit management software handle zero-connectivity environments?</strong></summary>
-<p>Audit management software uses an offline-first mobile architecture. Draft inspections, branch blueprints, and captured media store locally on the device in indexed storage (such as IndexedDB or SQLite). When internet connectivity returns, the application automatically syncs the records to the central cloud database without data loss.</p>
+<summary><strong>How does audit management software handle connectivity in basements or remote sites?</strong></summary>
+<p>Offline-first native mobile apps cache inspection forms on the device when there is no cellular signal and upload them later. Browser-based tools like Audiment require active Wi-Fi or cellular data so live photos, server timestamps, and GPS coordinates verify cleanly at submission.</p>
 </details>
 
 <script

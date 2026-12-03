@@ -8,7 +8,6 @@ import { Footer } from '@/components/website/Footer';
 import { Header } from '@/components/website/Header';
 import { FAQSection } from '@/components/website/FAQSection';
 import { IconHover3D } from '@/components/website/icon-3d-hover';
-import { LogosSection } from '@/components/website/LogosSection';
 import { initSmoothScroll } from '@/lib/smoothScroll';
 import { getCalAttributes } from '@/lib/cal';
 
@@ -139,9 +138,9 @@ const steps = [
   {
     num: '02',
     title: 'Audit on-site',
-    question: 'The auditor walks the floor and completes the checklist on their phone – even offline.',
-    solution: 'Auditors open the link in any mobile browser without downloading an app. Responses save locally and automatically sync once back online.',
-    features: ['Works Offline', 'No App Download', 'Mobile Web App'],
+    question: 'The auditor walks the floor and completes the checklist directly in their mobile browser.',
+    solution: 'Auditors open a direct link on any smartphone without downloading an app. Built for connected kitchens, stores, clinics, and hotels over Wi-Fi or mobile data.',
+    features: ['Browser-Run', 'No App Download', 'Instant Sync'],
   },
   {
     num: '03',
@@ -190,9 +189,9 @@ const features = [
   },
   {
     category: 'Templates & Compliance',
-    title: 'Standardized blueprints & FSSAI-ready templates',
+    title: 'Standardized blueprints & global compliance templates',
     heading: 'Build once or load compliant checklists in one click.',
-    description: 'Create reusable audit templates with custom questions, scoring weights, and severity levels—or load pre-built FSSAI and food safety templates and deploy across every location instantly.',
+    description: 'Create reusable audit templates with custom questions, scoring weights, and severity levels—or load HACCP, FDA, EHO, and FSSAI templates and deploy across every location instantly.',
     imageUrl: '/images/templates.webp',
   },
   {
@@ -239,64 +238,16 @@ const comparisonRows = [
     audiment: { sym: '✓', label: '3-audit pattern alerts' },
   },
   {
-    capability: 'FSSAI-ready templates',
+    capability: 'Global compliance templates',
     paper: { sym: '—', label: 'None', red: true },
     generic: { sym: '—', label: 'None', red: true },
-    audiment: { sym: '✓', label: 'One-click load' },
+    audiment: { sym: '✓', label: 'HACCP, FDA, FSSAI' },
   },
   {
     capability: 'PDF compliance reports',
     paper: { sym: '—', label: 'None', red: true },
     generic: { sym: '⚠️', label: 'Basic export', amber: true },
     audiment: { sym: '✓', label: 'High-fidelity export' },
-  },
-];
-
-const testimonials = [
-  {
-    text: "Before Audiment, audits took two weeks to reach my desk. Now I see results before the auditor leaves the branch.",
-    name: 'Rajesh S.',
-    role: 'Head of Operations, Chai Point',
-  },
-  {
-    text: 'The mandatory photo evidence stopped people from pencil-whipping checklists. Our audit quality went from 60% to 95% in the first quarter.',
-    name: 'Meera R.',
-    role: 'Quality & Compliance Lead, Blue Tokai',
-  },
-  {
-    text: 'When FSSAI comes in, we used to scramble for binders. Now we pull up six months of timestamped records in thirty seconds.',
-    name: 'Anil P.',
-    role: 'Fleet Operations Head, VRL Logistics',
-  },
-  {
-    text: "We rolled out Audiment to all our franchise locations in under a month. It's given us verified visibility into food safety and cleanliness, ensuring a consistent customer experience across the network.",
-    name: 'Sneha K.',
-    role: 'VP of Operations, Tom & Chee',
-  },
-  {
-    text: 'Housekeeping and maintenance audits are no longer just a checkbox exercise. We can see real-time conditions of our rooms and facilities right from the dashboard.',
-    name: 'Pooja V.',
-    role: 'Operations Manager, Best Western Plus',
-  },
-  {
-    text: "The offline capability is a lifesaver. Our auditors can inspect remote villas where Wi-Fi is spotty, and everything syncs up perfectly once they're back in range.",
-    name: 'Priya N.',
-    role: 'Quality Assurance Lead, Ayatana Resorts',
-  },
-  {
-    text: 'The 48-hour SLA for critical issues changed everything. If a warehouse fails a safety inspection, the facility manager has to fix it and upload photo proof.',
-    name: 'Vivek D.',
-    role: 'Supply Chain Director, VRL Logistics',
-  },
-  {
-    text: 'No more guesswork. The mandatory photo evidence ensures our teams are actually verifying temperatures and prep stations, not just signing off from memory.',
-    name: 'Aditya M.',
-    role: 'Food Safety Manager, Tom & Chee',
-  },
-  {
-    text: 'Standardized audit scoring stopped subjective interpretations across regions. Now our executives see true benchmarked operational performance.',
-    name: 'Vikram R.',
-    role: 'COO, Nexus Retail Group',
   },
 ];
 
@@ -358,13 +309,13 @@ const AudProblemCard: React.FC<{ card: typeof audProblemCards[0] }> = ({ card })
 
 const faqs = [
   { q: 'What is audit management software?', a: 'Software that replaces paper checklists with digital audits. You create templates, assign them to locations, and track results – with photo evidence, scoring, and automatic follow-up tasks.' },
-  { q: 'How does Audiment pricing work?', a: 'Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location teams, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users and auditors (zero per-seat fees), and unlimited audits and templates.' },
-  { q: 'Do my auditors need to download an app?', a: 'No. Audiment runs in the browser – open the link, log in, start auditing. Works on any phone.' },
-  { q: "What happens if the auditor doesn't have internet?", a: 'Audits keep running offline. Everything syncs automatically when the connection is back.' },
+  { q: 'How does Audiment pricing work?', a: 'Audiment offers starter access for 1 location and custom quotes tailored to your active locations and audit workflow—with no hidden per-seat penalties or ERP integration fees.' },
+  { q: 'Do my auditors need to download an app?', a: 'No. Audiment is a lightweight browser-run tool – open the link, log in, and start auditing on any phone.' },
+  { q: 'Does Audiment require an internet connection?', a: 'Yes. Auditing in Audiment requires active Wi-Fi or mobile data to stream live camera photos, capture GPS coordinates, and trigger corrective actions in real time. Offline sync is not supported.' },
   { q: 'Can managers see surprise audits before the auditor arrives?', a: "No. Surprise audits stay hidden on the manager's dashboard until the auditor starts the inspection." },
-  { q: 'How does Audiment verify that the auditor was on-site?', a: "The auditor records a short geo-tagged video and selfie at the location. If they're outside the registered GPS range, the system flags it." },
+  { q: 'How does Audiment verify that the auditor was on-site?', a: "The auditor captures live camera evidence on-site while Audiment logs server timestamps and browser GPS coordinates. If they're outside the registered location range, the system flags it." },
   { q: 'Can I customise the audit templates?', a: 'Yes. Build your own templates from scratch – questions, severity levels, photo requirements, and how often they repeat.' },
-  { q: 'Does Audiment support FSSAI compliance?', a: 'Yes. You can load a pre-built FSSAI template and start auditing immediately. All records, including photos, GPS data, timestamps, and corrective actions, are stored for regulatory review.' },
+  { q: 'Does Audiment support HACCP, FDA, and FSSAI compliance?', a: 'Yes. Load standardized templates covering HACCP, FDA food safety, EHO hygiene, and regional FSSAI standards with live photo proof, GPS records, and corrective action trails.' },
   { q: 'How is Audiment different from iAuditor?', a: 'iAuditor is a general-purpose inspection tool. Audiment is built specifically for multi-location businesses where accountability is critical. We ensure photo evidence is mandatory, auditor presence is GPS-verified, and corrective actions are automatically generated with deadlines.' },
   { q: 'Who can see what?', a: 'Admins see all locations. Managers see only their assigned branches, and auditors see only their assigned audits. Access controls are enforced at the server level.' },
   { q: 'What happens when an audit score is low?', a: "Critical failures trigger corrective action tasks immediately. If a location's score keeps dropping across consecutive audits, alerts escalate to regional management and then leadership." },
@@ -494,32 +445,6 @@ const StickyFeaturesSection: React.FC = () => {
   );
 };
 
-// ─── Testimonials Marquee Column (GPU-composited CSS animation) ────────────────
-
-const TestimonialsColumn: React.FC<{
-  testimonials: { text: string; name: string; role: string }[];
-  duration?: number;
-  className?: string;
-}> = ({ testimonials, duration = 22, className }) => {
-  return (
-    <div className={`aud-testimonials-col ${className || ''}`}>
-      <ul style={{ '--marquee-duration': `${duration}s` } as React.CSSProperties}>
-        {[...testimonials, ...testimonials].map((t, idx) => (
-          <li key={`${t.name}-${idx}`} className="aud-testimonial-card-v2">
-            <blockquote>
-              <p>“{t.text}”</p>
-              <footer>
-                <cite>{t.name}</cite>
-                <span className="role">{t.role}</span>
-              </footer>
-            </blockquote>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
 // ─── Main Audiment Landing Client Component ───────────────────────────────────
 
 export default function AudimentLandingClient() {
@@ -601,9 +526,6 @@ export default function AudimentLandingClient() {
             </div>
           </div>
         </section>
-
-        {/* ── §2 Client Logos Runner ── */}
-        <LogosSection />
 
         {/* ── §3 Problem Section (Home Page Three Areas style) ── */}
         <section className="intro" id="problem">
@@ -891,8 +813,8 @@ export default function AudimentLandingClient() {
                   },
                   {
                     iconKey: 'wifi' as const,
-                    title: 'Works offline',
-                    desc: 'Audits keep running smoothly without internet in basements and walk-in chillers. Everything syncs automatically the moment connectivity returns.',
+                    title: 'Standalone & lightweight',
+                    desc: 'No complex ERP integrations, device MDM setups, or app bloat. Launch across locations on existing phones and export clean PDF or CSV records anytime.',
                   },
                   {
                     iconKey: 'zap' as const,
@@ -919,28 +841,6 @@ export default function AudimentLandingClient() {
                   </motion.article>
                 ))}
               </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── §10 Customer Testimonials Marquee ── */}
-        <section className="aud-testimonials-section" id="testimonials">
-          <div className="aud-inner">
-            <InView>
-              <div className="aud-head--center">
-                <h2>
-                  What operations leaders say<br />
-                  about <span className="aud-text-orange">Audiment.</span>
-                </h2>
-                <p style={{ marginTop: 14 }}>
-                  Real feedback from hospitality groups, retail chains, and franchise operators auditing daily.
-                </p>
-              </div>
-            </InView>
-            <div className="aud-testimonials-scroll-wrap">
-              <TestimonialsColumn testimonials={testimonials.slice(0, 3)} duration={22} />
-              <TestimonialsColumn testimonials={testimonials.slice(3, 6)} duration={28} className="col-mid" />
-              <TestimonialsColumn testimonials={testimonials.slice(6, 9)} duration={25} className="col-end" />
             </div>
           </div>
         </section>

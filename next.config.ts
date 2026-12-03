@@ -179,6 +179,49 @@ const nextConfig: NextConfig = {
         destination: '/use-cases/audit-checklist-software',
         permanent: true,
       },
+      // Consolidate 0-click cannibalizing BOFU blogs into canonical conversion pages
+      {
+        source: '/blog/franchise-audit-software',
+        destination: '/solutions/franchise-audit-software',
+        permanent: true,
+      },
+      {
+        source: '/blog/outlet-audit-software',
+        destination: '/solutions/retail-audit-software',
+        permanent: true,
+      },
+      // Exact-match BOFU slug upgrades & compliance duplicate consolidation
+      {
+        source: '/use-cases/corrective-action-tracking',
+        destination: '/corrective-action-software',
+        permanent: true,
+      },
+      {
+        source: '/blog/compliance-audit-software',
+        destination: '/audit-compliance-software',
+        permanent: true,
+      },
+      // Redirect pruned offline/off-ICP blog posts to closest live pages
+      {
+        source: '/blog/audit-app-that-works-fully-offline-and-syncs-later',
+        destination: '/inspection-app',
+        permanent: true,
+      },
+      {
+        source: '/blog/resort-villa-inspection-software-that-works-offline',
+        destination: '/solutions/hotel-audit-software',
+        permanent: true,
+      },
+      {
+        source: '/blog/best-construction-site-inspection-software',
+        destination: '/facility-audit-software',
+        permanent: true,
+      },
+      {
+        source: '/blog/best-energy-utility-field-inspection-software',
+        destination: '/facility-audit-software',
+        permanent: true,
+      },
     ];
   },
 };

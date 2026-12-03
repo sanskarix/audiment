@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { buildPageMeta } from '@/lib/seo';
 import { AudimentAboutClient } from '@/components/about/AudimentAboutClient';
 
@@ -27,12 +26,26 @@ const aboutPageSchema = {
   }
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://audiment.in/about/#breadcrumb",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://audiment.in" },
+    { "@type": "ListItem", "position": 2, "name": "About", "item": "https://audiment.in/about" },
+  ],
+};
+
 export default function AboutPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <AudimentAboutClient />
     </>

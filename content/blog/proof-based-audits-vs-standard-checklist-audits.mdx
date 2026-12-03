@@ -65,14 +65,14 @@ The fundamental difference between checklist audits and proof-based audits lies 
 
 | Operational Dimension | Standard Checklist Audit (Paper / Basic App) | Modern Proof-Based Audit (Audiment) |
 | :--- | :--- | :--- |
-| **1. Verification Mechanism** | Subjective assertion (User selects "Pass" or "Fail") | Objective verification (GPS coordinate gating + live camera frame) |
-| **2. Physical Presence Proof** | None. Audits can be completed from a car, hotel room, or home | Hardware GPS geofencing unlocks the template only within 50m of facility |
-| **3. Photographic Integrity** | Permits smartphone gallery uploads; easily bypassed with screenshots | Native camera hardware lock; gallery pickers disabled; EXIF time verified |
-| **4. Fraud & Pencil-Whipping** | High vulnerability. 40 checks completed in under 90 seconds | Automated anomaly detection flags abnormal completion velocity |
-| **5. Non-Conformance Handling** | Defect noted as text in a PDF; manual follow-up via email or calls | Automated CAPA ticketing with severity SLAs and assigned owners |
-| **6. Issue Closure Proof** | Status manually toggled to "Resolved" in a spreadsheet | Ticket closure requires mandatory live "After" photograph |
-| **7. Regulatory Defensibility** | Easily challenged by statutory examiners (FDA, FSSAI, OSHA, RBI) | Tamper-proof digital dossier with GPS, atomic UTC timestamps, and hash |
-| **8. Frontline Engagement** | Viewed by staff as punitive corporate paperwork | High trust. Transparent SLAs ensure logged maintenance defects get fixed |
+| **1. Verification Mechanism** | Subjective assertion (User selects "Pass" or "Fail") | Objective verification (live in-app camera capture + browser GPS logged) |
+| **2. Physical Presence Proof** | None. Audits can be completed from a car, hotel room, or home | Browser GPS coordinates and server timestamp captured at submission |
+| **3. Photographic Integrity** | Permits smartphone gallery uploads; easily bypassed with screenshots | Live camera viewfinder enforced; saved gallery uploads disabled |
+| **4. Fraud & Pencil-Whipping** | High vulnerability. 40 checks completed in seconds | Audit Lock time-windows prevent early form filling; Surprise Audits block staging |
+| **5. Non-Conformance Handling** | Defect noted as text in a PDF; manual follow-up via email or calls | Automated CAPA tasks with 48-hour SLAs and assigned branch owners |
+| **6. Issue Closure Proof** | Status manually toggled to "Resolved" in a spreadsheet | Task closure requires mandatory live "After" photograph |
+| **7. Regulatory Defensibility** | Easily challenged by statutory examiners (FDA, FSSAI, OSHA, RBI) | Timestamped digital PDF report with photos, scores, and GPS log |
+| **8. Frontline Engagement** | Viewed by staff as punitive corporate paperwork | Transparent SLAs ensure logged equipment issues actually get fixed |
 
 ---
 
@@ -133,28 +133,15 @@ Whether responding to an OSHA workplace safety inquiry, an FDA/FSSAI food safety
 
 Many operators hesitate to upgrade from paper checklists or basic forms due to perceived implementation friction. However, the economic cost of operating on false assurance vastly exceeds the cost of modern software:
 
-> **The Economic Calculation:**  
-> `Cost of False Assurance = Uncaught Spoilage + Regulatory Fines + Franchise Litigation + Customer Churn`
+> **The Economic Reality:**
+> False assurance costs operators through uncaught spoilage, inspection penalties, repeated maintenance callouts, and hours of manual Excel consolidation.
 
-```
-Financial Impact Comparison (50-Unit QSR / Retail Network):
-
-┌───────────────────────────────────────┬───────────────────────────────────────┐
-│ Traditional Checklist Blindness       │ Proof-Based Operating System          │
-├───────────────────────────────────────┼───────────────────────────────────────┤
-│ • $45,000 annual cold-chain inventory │ • 82% reduction in perishable food    │
-│   loss due to unflagged cooler drift  │   spoilage via daily photo temp logs  │
-│                                       │                                       │
-│ • $60,000 in disputed facility vendor │ • Zero disputed vendor invoices;      │
-│   invoices for unverified repairs     │   Before/After photo matching         │
-│                                       │                                       │
-│ • Catastrophic brand damage from one  │ • 100% regulatory pass rate across    │
-│   viral hygiene video on TikTok/X     │   unannounced municipal inspections   │
-│                                       │                                       │
-│ • $35,000 spent on manual Excel       │ • Real-time operational dashboards    │
-│   consolidation by regional directors │   eliminating manual reporting waste  │
-└───────────────────────────────────────┴───────────────────────────────────────┘
-```
+| Cost Driver | Paper or Basic Form Workflow | Proof-Based Workflow |
+| :--- | :--- | :--- |
+| **Cold-Chain & Spoilage** | Unchecked temperature boxes stay hidden until stock spoils | Live photos of unit gauges spot drift on the same shift |
+| **Contractor & Repairs** | Disputed vendor bills with no proof of work done | Side-by-side Before and After photos attached to each CAPA task |
+| **Unannounced Visits** | Managers scramble to stage floors before expected visits | Surprise checks and live camera proof reflect everyday conditions |
+| **Regional Reporting** | Hours spent chasing screenshots in chats and merging sheets | Instant scored PDF reports and live multi-location dashboards |
 
 ---
 
@@ -228,7 +215,7 @@ Audiment eliminates the restrictive per-seat licensing fees that prevent compani
 
 <details>
 <summary><strong>Can proof-based audits operate offline in basements or walk-in coolers?</strong></summary>
-<p>Yes. Audiment operates 100% offline. Field staff can capture photographs, record responses, and collect digital signatures in cellular dead zones. The encrypted data is stored locally on the device and synchronizes automatically the moment an internet connection is re-established.</p>
+<p>No. Audiment runs in mobile browsers and requires an active Wi-Fi or mobile data connection to verify GPS location and upload live camera photos at submission. Offline syncing is not supported.</p>
 </details>
 
 ---

@@ -12,8 +12,8 @@ export default function MultiLocationCompliance() {
     <UseCaseTemplate
       path="/use-cases/multi-location-compliance"
       title="Multi-Location Compliance Software"
-      heroH1="Multi-Location Compliance Software – Verified Standards Across Every Branch"
-      heroSubheadline="When you manage 10 locations, you can visit each one monthly. When you manage 50, you can't. Audiment gives you verified audit data from every branch – without having to be physically present."
+      heroH1="Multi-Location Compliance Software – Verified Standards Across Branches"
+      heroSubheadline="Multi-location compliance runs automatically when every branch submits live camera evidence and GPS checks in a mobile browser—giving head office real-time visibility without store-by-store guessing."
       primaryKeyword="multi-location compliance"
       operationalScenario={{
         title: "What changes when compliance is verified, not assumed",
@@ -52,7 +52,7 @@ export default function MultiLocationCompliance() {
           {
             question: "What is Audiment's pricing structure?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location teams, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users with zero per-seat fees, and unlimited monthly audits and templates."
+              "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active locations—with zero per-seat license fees."
           },
         {
           question: "How does Audiment verify that audits were actually completed on-site?",

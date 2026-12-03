@@ -81,6 +81,9 @@ export interface BlogPostClientProps {
   date: string;
   readingTime?: string;
   slug: string;
+  tldr?: string;
+  heroImage?: string;
+  heroImageAlt?: string;
   toc: TOCItem[];
   relatedPosts: RelatedPost[];
   hubLinks?: HubLink[];
@@ -95,6 +98,9 @@ export function AudimentBlogPostClient({
   author,
   date,
   readingTime,
+  tldr,
+  heroImage,
+  heroImageAlt,
   toc,
   relatedPosts,
   hubLinks,
@@ -207,6 +213,22 @@ export function AudimentBlogPostClient({
 
               {/* Right Prose Content Column */}
               <div className="aud-article-main-col">
+                {tldr && (
+                  <div className="aud-article-tldr" role="note" aria-label="Quick Answer">
+                    <span className="aud-article-tldr-label">Quick Answer</span>
+                    <p>{tldr}</p>
+                  </div>
+                )}
+                {heroImage && (
+                  <figure className="aud-article-hero-figure">
+                    <img
+                      src={heroImage}
+                      alt={heroImageAlt || title}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </figure>
+                )}
                 <article className="aud-article-prose">
                   {children}
                 </article>

@@ -41,22 +41,22 @@ Lead-lined walls block cellular and Wi-Fi signals completely
 Basement chillers   Technician logs 30 have zero mobile    readings; app crashes; signal penetration  data lost completely
 ```
 
-[Audiment](/) is audit management software for multi-location businesses, built to run proof-based audits, verify on-site execution, and track corrective actions to resolution. By utilizing an offline-first architecture that caches checklists and encrypts media locally, Audiment ensures that biomedical engineers and facility technicians can execute thorough audits anywhere on the hospital campus without connectivity dependencies.
+[Audiment](/) is audit management software for multi-location businesses, built to run proof-based audits, verify on-site execution, and track corrective actions to resolution. Notice that Audiment is a connected browser-based platform: plant rooms, surgical corridors, and hospital basements inspected with Audiment must have campus Wi-Fi or cellular coverage at submission ([review geo-verification requirements](/platform/geo-verified-audits)).
 
 ---
 
-## How Does Offline-First Mobile Architecture Function in Shielded Hospital Zones?
+## How Do Hospital Facility Audits Handle Connectivity in Basements and Plant Rooms?
 
-**Offline-first mobile architecture functions by pre-caching facility inspection blueprints directly onto the mobile device, storing captured meter readings and encrypted photos in local memory, and automatically uploading records in the background once Wi-Fi reconnects.**
+**Hospital engineering rounds either use dedicated offline-capable native apps in zero-signal tunnels or run connected browser-based audits like Audiment over hospital campus Wi-Fi.**
 
-The difference between a generic web app that "reloads" and a purpose-built offline platform is architectural:
+Understanding the connectivity trade-off prevents stalled rounds in mechanical levels:
 
-| Technical Dimension | Online-Only Audit Software | Hardened Offline Platform (Audiment) |
+| Technical Dimension | Native Offline-First Apps | Connected Browser Platform (Audiment) |
 | :--- | :--- | :--- |
-| **Checklist Loading** | Requires live server ping to render every screen | Fully pre-cached on device memory; opens instantly |
-| **Data Storage** | Discarded if connection drops before submission | Stored in local encrypted SQLite database sandbox |
-| **Photo Capture** | Fails or hangs if internet is interrupted | Compresses and tags photos locally with hardware timestamps |
-| **Sync Protocol** | User must manually retry failed submissions | Background synchronization queues automatically upon Wi-Fi handshake |
+| **Setup & Device Rollout** | Native app download + MDM updates per phone | Opens in mobile browser with zero app-store install |
+| **Basement Connectivity** | Caches checklists locally when zero Wi-Fi/cellular exists | Requires active hospital Wi-Fi or mobile data to stream photos and GPS |
+| **Photo Proof Enforcement** | Varies by app (often allows gallery uploads by default) | Live in-app camera capture blocks old gallery reuse |
+| **CAPA Escalation** | Often manual or add-on module | Auto-spawns 48-hour CAPA tickets with proof of repair |
 
 When an electrical engineer heads into Basement Level 2 to inspect the 1500 kVA diesel generator and main switchgear panels, their device operates completely autonomously. They can record oil pressure, voltage balance, battery electrolyte specific gravity, and exhaust temperature without requiring a single bar of cellular signal.
 
@@ -73,7 +73,7 @@ Hospital engineering teams manage life-critical infrastructure where equipment f
 * **HVAC Air Handling Units (AHUs):** Chilled water supply and return temperatures, belt tension, condensate drain pan clearance, and differential manometer pressure across primary, secondary, and HEPA filter banks.
 * **Water Treatment & Dialysis RO:** Total dissolved solids (TDS), pH balance, chlorine hardness levels, and ultraviolet disinfection lamp operational hours for haemodialysis water supply.
 
-To review overall hospital quality frameworks, explore [audit management software for hospital groups in India](/content/blog/audit-management-software-for-hospital-groups-in-india.mdx).
+To review overall hospital quality frameworks, explore [audit management software for hospital groups in India](/blog/audit-management-software-for-hospital-groups-in-india).
 
 ---
 
@@ -84,9 +84,9 @@ To review overall hospital quality frameworks, explore [audit management softwar
 In large hospital complexes, facility technicians under pressure sometimes perform "desk rounds", sitting in the engineering office and filling out equipment logs from memory.
 
 Audiment enforces physical accountability at the hardware level:
-1. **Camera-Only Input:** The mobile application locks out local smartphone media galleries. Technicians cannot upload screenshots or previously captured photos.
-2. **Meter Display Validation:** For critical parameters (like the liquid oxygen tank level or fire pump pressure gauge), the checklist requires a clear, live photograph showing the physical needle or digital display.
-3. **Hardware Monotonic Timestamps:** Time data is recorded using internal system uptime tickers, preventing technicians from rolling back phone clocks to backdate skipped shift checks.
+1. **Camera-Only Input:** The mobile interface requires live camera captures on photo-mandatory checks. Technicians cannot substitute old gallery images.
+2. **Meter Display Validation:** For critical parameters (like liquid oxygen tank pressure or fire pump pressure gauge), the checklist requires a clear live photo of the physical needle or digital display.
+3. **Server Timestamps & GPS Submission Checks:** Every completed audit logs a server timestamp and requires device location access (`enableHighAccuracy: true`) at final submission.
 
 To learn how operations teams verify evidence across large facilities, see our guide on [audit evidence collection and verification](/blog/audit-evidence-collection-verification).
 
@@ -124,12 +124,12 @@ Eliminate operational blind spots in your hospital's most critical environments.
 </details>
 
 <details>
-<summary><strong>How does Audiment guarantee zero data loss in signal-dead zones?</strong></summary>
-<p>Audiment uses native transactional SQLite storage on the device. All responses, timestamps, and compressed photos save securely to local device memory and sync via background retries when signal returns.</p>
+<summary><strong>Does Audiment work offline in zero-signal hospital sub-basements?</strong></summary>
+<p>No. Audiment runs in mobile web browsers and requires active campus Wi-Fi or cellular data to upload live camera photos, capture GPS coordinates, and submit audits. Offline SQLite caching and QR/NFC asset scanning are not supported.</p>
 </details>
 
 <details>
-<summary><strong>How do facility engineers verify equipment inspections inside basement pump rooms?</strong></summary>
-<p>Engineers scan heavy-duty QR codes or NFC tags mounted on diesel generators, water chillers, and medical gas manifold panels to prove physical presence at the asset.</p>
+<summary><strong>How do hospital engineers prove physical inspections in connected plant rooms with Audiment?</strong></summary>
+<p>Engineers capture live in-app photos of boiler, MGPS, and fire pump gauges directly on campus Wi-Fi, with gallery uploads restricted, server timestamps attached, and high-accuracy GPS verified at submission.</p>
 </details>
 

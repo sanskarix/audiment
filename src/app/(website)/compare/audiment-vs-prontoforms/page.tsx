@@ -149,7 +149,7 @@ export default function CompareProntoforms() {
         {
           question: "Does Audiment work offline inside walk-in freezers?",
           answer:
-            "Yes. Audiment features an offline-first architecture. Auditors can capture live photos, enter readings, and complete checks in walk-in freezers or basements without Wi-Fi. Data syncs automatically once the device reconnects to a signal.",
+            "No. Submitting audits and streaming live photos in Audiment requires an active Wi-Fi or cellular connection. Offline caching and automatic background sync are not supported.",
         },
       ]}
     />

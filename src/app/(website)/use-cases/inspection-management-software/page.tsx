@@ -2,9 +2,15 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Inspection Management Software for Field Teams',
-  description: 'Schedule, execute, and track multi-location inspections with offline mobile browser access, GPS presence checks, and one-click PDF reports.',
+  title: 'Inspection Management Software — Field Proof & CAPA',
+  description: 'Run inspection management software in any mobile browser. Capture live GPS-verified photos, enforce 48-hour corrective actions, and export PDFs.',
   path: '/use-cases/inspection-management-software',
+  keywords: [
+    'inspection management software',
+    'inspection management system',
+    'field inspection software',
+    'multi-location inspection tool',
+  ],
 })
 
 export default function InspectionManagementSoftware() {
@@ -12,8 +18,8 @@ export default function InspectionManagementSoftware() {
     <UseCaseTemplate
       path="/use-cases/inspection-management-software"
       title="Inspection Management Software"
-      heroH1="Inspection Management Software – Verified Data from the Field"
-      heroSubheadline="Inspections only matter if they actually happened. Stop relying on trust and paper trails. Capture GPS-verified, photo-proofed inspection data from every location in real time."
+      heroH1="Inspection Management Software – Verified Data From the Field"
+      heroSubheadline="Inspection management software from Audiment runs directly in any mobile browser so field and site leads capture live camera photos (blocking gallery uploads), verify GPS presence, and resolve issues within 48 hours."
       primaryKeyword="inspection management software"
       operationalScenario={{
         title: "The difference between an assumed inspection and a verified one",
@@ -52,7 +58,7 @@ export default function InspectionManagementSoftware() {
           {
             question: "What is Audiment's pricing structure?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location teams, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users with zero per-seat fees, and unlimited monthly audits and templates."
+              "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active sites—without per-seat license fees or integration setup costs."
           },
         {
           question: "How does the software verify that inspections actually happened on-site?",

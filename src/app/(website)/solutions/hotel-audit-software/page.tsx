@@ -2,10 +2,10 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Hotel & Hospitality Audit Software',
-  description: 'Standardize housekeeping, F&B safety, and guest-experience inspections across hotels and route maintenance fixes directly to engineering teams.',
+  title: 'Hotel Audit Software — Housekeeping & QA Checks',
+  description: 'Standardize housekeeping, F&B safety, and guest-room inspections in any mobile browser—with live camera proof and instant engineering CAPA tickets.',
   path: '/solutions/hotel-audit-software',
-  keywords: ['hotel audit software', 'hotel inspection software', 'housekeeping audit', 'hotel compliance', 'property audit management'],
+  keywords: ['hotel audit software', 'hotel inspection software', 'housekeeping inspection app', 'hotel compliance', 'property quality audit'],
 })
 
 export default function HotelAuditSoftware() {
@@ -16,25 +16,16 @@ export default function HotelAuditSoftware() {
         "@type": "SoftwareApplication",
         "name": "Audiment – Hotel Audit Software",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web, iOS, Android",
+        "operatingSystem": "Web, iOS, Android (Mobile Browser)",
         "url": "https://audiment.in/solutions/hotel-audit-software",
-        "description": "Proof-based audit management software for hotels and hospitality groups. Housekeeping, F&B, maintenance, and safety audits with corrective action tracking across every property.",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free tier available for 1 location; Paid tier is custom flat pricing with unlimited everything" },
+        "description": "Lightweight browser-based quality inspection platform for hotels and hospitality groups. Standardize housekeeping, F&B, maintenance, and safety checks with live photo proof and automated corrective action tracking.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "1-location starter access available; multi-property hotel groups use custom quotes." },
         "provider": { "@type": "Organization", "name": "Audiment", "url": "https://audiment.in" }
-      }) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://audiment.in" },
-          { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://audiment.in/solutions" },
-          { "@type": "ListItem", "position": 3, "name": "Hotel Audit Software", "item": "https://audiment.in/solutions/hotel-audit-software" }
-        ]
       }) }} />
       <SolutionPageTemplate
       industry="Hotels & Hospitality"
-      heroH1="Hotel Audit Software – Maintain Guest Experience Standards at Every Property"
-      heroSubheadline="Guest satisfaction depends on consistency across every property. From housekeeping to F&B to engineering – Audiment shows your operations team what's actually happening at each location, every day."
+      heroH1="Hotel Audit Software – Keep Every Property Guest-Ready"
+      heroSubheadline="Hotel audit software from Audiment standardizes room housekeeping, F&B hygiene, and property maintenance across hospitality portfolios—running directly in any phone browser with live photo proof and automated engineering handoffs."
       painPoints={[
         {
           title: "Inconsistent Guest Experience",
@@ -84,9 +75,9 @@ export default function HotelAuditSoftware() {
       ]}
       faqs={[
           {
-            question: "How does Audiment pricing work for multi-location operations?",
+            question: "How does Audiment pricing work for hotel groups?",
             answer:
-              "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location businesses, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users and auditor logins (zero per-seat fees), and unlimited monthly audits and templates."
+              "Audiment provides 1-property starter access for evaluation and custom multi-property quotes scoped to your portfolio—with zero per-user licensing fees for housekeeping supervisors or general managers."
           },
         {
           question: "Can we use this for our F&B departments as well as Rooms?",
@@ -105,8 +96,8 @@ export default function HotelAuditSoftware() {
           answer: "Yes, our executive dashboards give real-time scoring comparisons between all properties in your portfolio, highlighting the weakest performers immediately."
         },
         {
-          question: "Does it support offline room inspections?",
-          answer: "Yes. Audits continue offline and sync automatically once the device reconnects."
+          question: "Does Audiment work offline during room inspections?",
+          answer: "No. Auditing in Audiment requires an active Wi-Fi or mobile data connection to capture live photo evidence and verify GPS coordinates at submission. Offline syncing is not supported."
         }
       ]}
       relatedBlogLink="/blog/multi-location-compliance-guide"

@@ -140,8 +140,8 @@ const comparisonCategories: TableCategory[] = [
   {
     category: 'Field Execution & Evidence',
     rows: [
-      { label: 'Mobile web app (no app download)', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
-      { label: 'Offline audit execution', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Mobile browser access (no app install)', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Internet connectivity required', free: { sym: '✓', label: 'Real-time cloud sync' }, paid: { sym: '✓', label: 'Real-time cloud sync' } },
       { label: 'Live in-app photo & video proof', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
       { label: 'GPS submission verification', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
       { label: 'Unannounced surprise audit mode', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included (hidden until arrival)' } },
@@ -167,9 +167,9 @@ const comparisonCategories: TableCategory[] = [
   {
     category: 'Compliance, Export & Support',
     rows: [
-      { label: 'Pre-built food safety & hygiene checklists (HACCP, FDA, FSSAI)', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Pre-built templates (HACCP, FDA, EHO, FSSAI)', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
       { label: 'One-click branded PDF compliance reports', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
-      { label: 'REST API & data export', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Standalone browser deployment (zero IT/ERP setup)', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
       { label: 'Onboarding & technical support', free: { sym: '—', label: 'Self-serve', dim: true }, paid: { sym: '✓', label: 'Dedicated onboarding & priority support' } },
     ],
   },
@@ -205,36 +205,28 @@ const competitorComparisons = [
 
 const faqs = [
   {
-    q: 'Can I use Audiment for free?',
-    a: 'Yes. Audiment Free is completely free forever with no credit card required. It is designed for single-location operations to run proof-based audits, capture photo evidence, and verify standards with up to 3 auditors and 25 audits per month.',
+    q: 'Can I test Audiment for free?',
+    a: 'Yes. You can start free on 1 location with no credit card required to run live photo-verified audits and GPS checks before scoping a multi-site rollout.',
   },
   {
-    q: 'How is the Paid plan priced?',
-    a: 'The Paid plan is priced on a flat rate per location per month, with volume discounts applied as your network scales. You get unlimited users, auditors, audits, and templates across all your branches with no per-seat fees.',
+    q: 'How are multi-location plans billed?',
+    a: 'Every multi-location rollout is quoted custom around your active site count and audit scope—rather than charging a penalty for every store manager login.',
   },
   {
     q: 'Does Audiment charge per user or per location?',
-    a: 'Audiment charges per location, not per user. You can invite all your branch managers, assistant managers, field inspectors, and HQ leadership without paying extra per-seat fees.',
+    a: 'We scope custom quotes around your physical locations rather than taxing frontline user headcount.',
   },
   {
-    q: 'What happens when our business grows beyond 1 location?',
-    a: 'When you are ready to expand to multiple locations, you can upgrade to the Paid plan with a quick call. All your existing templates, audit histories, and photo proof transfer seamlessly with zero downtime.',
+    q: 'Do we need IT integrations or App Store downloads to start?',
+    a: 'No. Audiment is a lightweight browser-run standalone tool with zero third-party ERP integration bottlenecks and zero app downloads. Active internet (Wi-Fi or mobile data) is required on-site.',
   },
   {
     q: 'What is included in "Get a quote"?',
-    a: 'A 20-minute operational walkthrough with our team. We review your branch count, team structure, and compliance checklists, and deliver a tailored proposal within the same business day.',
+    a: 'A 15-minute operational walkthrough of your locations, checklist requirements, and proof rules, followed by a tailored quote.',
   },
   {
-    q: 'Are there any hidden setup fees or storage surcharges?',
-    a: 'No. There are no setup fees, no onboarding surcharges, and no media storage overage charges. High-resolution photo and video evidence storage is included in your plan.',
-  },
-  {
-    q: 'How does Audiment pricing compare to SafetyCulture (iAuditor)?',
-    a: 'SafetyCulture charges $19 to $29 per user per month. For a 30-location brand with 3 users per store, SafetyCulture can cost $2,000 to $3,500+ every month. Audiment charges a predictable rate per location with unlimited users, typically reducing software spend by 50% to 70%.',
-  },
-  {
-    q: 'Can we test the Paid plan across our team before committing?',
-    a: 'Yes. You can start immediately on the Free plan for 1 location. For multi-unit businesses evaluating the Paid plan, our team provides an assisted trial across selected branches during your onboarding walkthrough.',
+    q: 'How does Audiment compare to SafetyCulture (iAuditor) cost-wise?',
+    a: 'Per-seat tools multiply cost quickly as you add store managers across 20+ locations. Audiment uses custom location-based quotes instead of per-seat licensing.',
   },
 ];
 
@@ -263,11 +255,10 @@ export default function PricingClient() {
         <section className="aud-hero--pricing">
           <div>
             <h1>
-              Plans and <span className="muted">pricing</span>
+              Audit management software pricing <span className="muted">built for your sites</span>
             </h1>
             <p>
-              Start for free on your first location, or unlock unlimited scale across all your branches.
-              No per-seat penalties, no hidden fees.
+              Audit management software pricing shouldn&apos;t punish every frontline manager login. Start free on your first branch or request a custom quote tailored to your multi-location network.
             </p>
           </div>
         </section>
@@ -315,12 +306,12 @@ export default function PricingClient() {
                   <h2 className="aud-pricing-title">Paid</h2>
 
                   <p className="aud-pricing-desc">
-                    Scale operational consistency across all your branches with zero per-seat fees.
+                    Custom multi-unit rollout scoped to your locations—no per-seat bloat.
                   </p>
 
                   <div className="aud-pricing-price-wrap">
                     <div className="aud-pricing-amount aud-pricing-amount--orange">Custom</div>
-                    <div className="aud-pricing-cadence">Flat rate per location / month</div>
+                    <div className="aud-pricing-cadence">Custom quote per location</div>
                   </div>
 
                   <div className="aud-pricing-cta-wrap">

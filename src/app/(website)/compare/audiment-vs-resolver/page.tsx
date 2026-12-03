@@ -70,9 +70,9 @@ export default function CompareResolver() {
         {
           area: "Mass Dispatch & Unannounced Audits",
           audiment:
-            "Features surprise audit workflows that suppress store notifications, plus 'Flashmob' mass dispatches with hourly deadlines to verify promotional rollouts across hundreds of stores simultaneously.",
+            "Features Surprise Audit workflows that suppress advance store notifications, plus Audit Lock time-windows so checks happen only during the assigned window.",
           competitor:
-            "Tracks periodic security risk assessments and scheduled loss prevention reviews, but lacks consumer-speed operational flashmob dispatch tools.",
+            "Tracks periodic security risk assessments and scheduled loss prevention reviews, rather than store-level Surprise Audits and automated 48-hour operational CAPAs.",
         },
         {
           area: "Operational Drift & Multi-Unit Benchmarking",
@@ -137,7 +137,7 @@ export default function CompareResolver() {
         {
           question: "Does Audiment work offline inside walk-in freezers or basements?",
           answer:
-            "Yes. Audiment functions entirely offline. Auditors can capture live camera photos and complete inspection logic in zero-connectivity areas like walk-in coolers, with data automatically syncing once internet connectivity is restored.",
+            "No. Submitting audits, capturing live in-app photos, and verifying GPS location in Audiment require an active internet connection. Offline operation is not supported.",
         },
       ]}
     />

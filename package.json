@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "clean": "rm -rf .next",
-    "provision-org": "npx tsx scripts/provision-paid-org.ts"
+    "provision-org": "npx tsx scripts/provision-paid-org.ts",
+    "audit:seo": "node scripts/audit-seo-blogs.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",

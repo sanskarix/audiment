@@ -52,14 +52,14 @@ When an institution manages 50 to 1,500 branches across diverse geographies, exe
 
 To eliminate ghost audits and falsified inspection records, modern branch audit systems enforce hardware-level constraints directly through the mobile application.
 
-| Security Dimension | Banking Operational Need | Software Implementation |
+| Security Dimension | Banking Operational Need | Browser Audit Capability |
 | :--- | :--- | :--- |
-| **Physical Branch Presence** | Verify the auditor is physically inside the branch premises | Hardware GPS coordinates must match registered branch geofence (within 50 meters) |
-| **Tamper-Proof Photo Evidence** | Eliminate recycled photos of cash vaults, strongrooms, and CCTV racks | Direct camera sensor integration; gallery and file picker uploads strictly blocked |
-| **Dual-Custody Sign-Off** | Verify joint vault cash verification with branch manager | On-screen dual biometric/digital signatures locked with UTC timestamps |
-| **Gold Loan Packet Verification** | Inspect tamper-evident seals on pledged collateral packets | Macro photo capture with barcode/packet number scanning and tag verification |
-| **Vault Lock Verification** | Verify time-delay locks and alarm sensor operation | Live macro-photo required of dial positions and control panels |
-| **Regulator-Ready Dossiers** | Immediate export of RBI/statutory inspection records | 1-click automated PDF generation with GPS coordinates, timestamps, and evidence hashes |
+| **Physical Branch Presence** | Confirm where the branch inspection was submitted | High-accuracy browser GPS coordinates logged at submission |
+| **Tamper-Proof Photo Evidence** | Prevent recycled photos of cash counters or CCTV racks | Live in-browser camera capture; saved gallery uploads disabled |
+| **Timestamp Integrity** | Prevent backdated branch self-assessments | Server-side submission timestamps recorded automatically |
+| **Equipment & Facility Safety** | Verify fire alarms, exits, and UPS logs visually | Mandatory per-question live photo evidence on critical items |
+| **Corrective Action Follow-Up** | Track open branch remediation items to closure | Auto-created CAPA tasks requiring "After" photo proof |
+| **Inspection Reports** | Fast clean records for internal audit teams | 1-click PDF export with scores, photos, GPS log, and timestamps |
 
 By replacing open-ended checkboxes with verifiable evidence rules, financial institutions transform subjective opinion into objective, auditable operational records.
 
@@ -120,16 +120,15 @@ Record Tamper-Proof UTC Timestamp"]
 Trigger Immediate Security Flag
 to Chief Internal Auditor"]
     
-    Unlock --> OfflineVault["Step Into Underground Basement Vault
-(Full Offline Functionality)"]
-    OfflineVault --> Sync["Sync to Central Cloud Upon Reconnecting"]
+    Verify --> Logged["Browser GPS Coordinates & Server Timestamp Recorded
+Live Photos Uploaded Over Branch Wi-Fi or 4G"]
 ```
 
-### The Geofence Verification Mechanics
+### How Browser Presence Verification Works
 
-1. **Polygon Geofencing:** Rather than a simple radius circle that might overlap with adjacent buildings or streets, branches are configured with polygonal GPS boundaries encompassing the physical property lines.
-2. **Anti-Mock Detection:** The application queries the Android/iOS kernel to detect active developer options, mock location providers, or device rooting/jailbreaking frameworks. If mocking is active, the app refuses execution.
-3. **Cellular Base Station Corroboration:** In dense urban corridors or deep basement strongrooms where GPS satellite signals degrade, the system corroborates cellular cell tower IDs and Wi-Fi BSSID signals to authenticate proximity before transitioning to offline mode.
+1. **High-Accuracy Browser GPS:** At final submission, Audiment requests high-accuracy location coordinates from the device browser and stores them directly on the audit record.
+2. **Live Browser Camera Only:** Gallery file uploads stay disabled on required photo checkpoints so inspectors capture fresh, on-site frames of cash drawers, vault locks, and notices.
+3. **Server-Side Timestamps & Audit Lock:** Scheduled checks stay locked until their assigned window opens and carry server-recorded submission timestamps over an active internet connection (offline caching is not used).
 
 ---
 
@@ -198,7 +197,7 @@ Leadership should evaluate branch operational health using four key metrics:
 
 <details>
 <summary><strong>Can branch audit software work offline in basement vault areas with zero cellular signal?</strong></summary>
-<p>Yes. The Audiment mobile application operates 100% offline. Auditors can complete cash counts, inspect strongrooms, and photograph security panels in shielded underground vaults. The device encrypts and caches all audit answers, photos, and signatures locally, synchronizing automatically once the auditor returns to cell coverage or branch Wi-Fi.</p>
+<p>Audiment runs in mobile browsers and requires an active branch Wi-Fi or mobile data connection at submission so live camera photos and GPS location validate immediately. Offline vault caching and offline synchronization are not supported.</p>
 </details>
 
 <details>

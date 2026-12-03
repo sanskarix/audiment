@@ -3,21 +3,21 @@ import { Metadata } from "next";
 import AudimentLandingClient from "@/components/home/AudimentLandingClient";
 
 export const metadata: Metadata = {
-  title: { absolute: 'Multi-Location Audit & Inspection Software | Audiment' },
-  description: 'Run audits across every location with proof, tracking, and corrective actions. Audiment is audit management software built for multi-location businesses.',
-  keywords: ['audit and inspection software', 'multi-location audit software', 'proof-based audits', 'quality consistency', 'operational consistency', 'corrective action tracking', 'food safety audit software', 'field audit app'],
+  title: { absolute: 'Audit Software for Multi-Location Businesses | Audiment' },
+  description: 'Audit software built for multi-location chains. Run lightweight browser-based inspections with live camera proof, GPS verification, and 48-hour CAPAs.',
+  keywords: ['audit software', 'multi-location audit software', 'audit management software', 'proof-based audits', 'corrective action tracking', 'browser-based audit tool'],
   alternates: { canonical: 'https://audiment.in' },
   openGraph: {
-    title: 'Multi-Location Audit & Inspection Software | Audiment',
-    description: 'Run audits across every location with proof, tracking, and corrective actions. Audiment is audit management software built for multi-location businesses.',
+    title: 'Audit Software for Multi-Location Businesses | Audiment',
+    description: 'Audit software built for multi-location chains. Run lightweight browser-based inspections with live camera proof, GPS verification, and 48-hour CAPAs.',
     url: 'https://audiment.in',
     siteName: 'Audiment',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Multi-Location Audit & Inspection Software | Audiment',
-    description: 'Run audits across every location with proof, tracking, and corrective actions. Audiment is audit management software built for multi-location businesses.',
+    title: 'Audit Software for Multi-Location Businesses | Audiment',
+    description: 'Audit software built for multi-location chains. Run lightweight browser-based inspections with live camera proof, GPS verification, and 48-hour CAPAs.',
   },
 };
 
@@ -31,14 +31,14 @@ function StructuredData() {
         "name": "Audiment",
         "url": "https://audiment.in",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web, Mobile",
-        "description": "Audiment is audit management software for multi-location businesses. Run proof-based audits across locations with photo evidence, corrective action tracking, and accountability.",
-        "keywords": "multi-location audit software, inspection software, proof-based audits, quality consistency, operational consistency, corrective action tracking",
+        "operatingSystem": "Web, iOS, Android (Mobile Browser)",
+        "description": "Audiment is lightweight browser-based audit software for multi-location businesses. Run proof-based audits across locations with live photo evidence, GPS verification, and automated 48-hour corrective actions.",
+        "keywords": "audit software, multi-location audit software, inspection software, proof-based audits, corrective action tracking",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "Free tier for 1 physical location (up to 3 auditor logins and 25 audits/month), with flat unlimited multi-location pricing."
+          "description": "1-location starter access available; multi-location plans use custom quotes tailored to active sites with unlimited auditors."
         },
         "publisher": {
           "@id": "https://audiment.in/#organization"
@@ -64,7 +64,7 @@ function StructuredData() {
             "name": "How does Audiment pricing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Audiment offers a completely Free tier for 1 physical location (supporting up to 3 auditor logins, 25 audits per month, and full proof verification). For multi-location teams, our Paid tier provides custom flat pricing where everything is unlimited—unlimited locations, unlimited users and auditors (zero per-seat fees), and unlimited audits and templates."
+              "text": "Audiment offers starter access for 1 location and custom pricing for multi-location networks tailored to your active branches and audit volume—with no per-seat penalties or integration fees."
             }
           },
           {
@@ -72,15 +72,15 @@ function StructuredData() {
             "name": "Do my auditors need to download an app?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Audiment runs in the browser. Open the link, log in, start auditing. Works on any phone."
+              "text": "No. Audiment is a lightweight browser-run tool. Open the link on any phone, log in, and start auditing."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens if the auditor doesn't have internet?",
+            "name": "Does Audiment require an internet connection?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Audits keep running offline. Everything syncs automatically when the connection is back."
+              "text": "Yes. Auditing in Audiment requires an active Wi-Fi or mobile data connection to stream live camera photos, verify browser GPS coordinates, and trigger corrective actions in real time. Offline sync is not currently supported."
             }
           },
           {
@@ -109,10 +109,10 @@ function StructuredData() {
           },
           {
             "@type": "Question",
-            "name": "Does Audiment support FSSAI compliance?",
+            "name": "Does Audiment support global food safety standards like HACCP, FDA, and FSSAI?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can load a pre-built FSSAI template and start auditing immediately. All records, including photos, GPS data, timestamps, and corrective actions, are stored for regulatory review."
+              "text": "Yes. Load standardized templates covering HACCP critical control points, FDA food safety, EHO hygiene, and regional FSSAI guidelines, complete with live photo proof, GPS data, and corrective actions."
             }
           },
           {
@@ -162,7 +162,7 @@ function StructuredData() {
           {
             "@type": "HowToStep",
             "name": "Audit on-site",
-            "text": "The auditor walks the floor and completes the checklist on their phone – even offline.",
+            "text": "The auditor walks the floor and completes the checklist directly in any mobile browser—no app download needed.",
             "url": "https://audiment.in#how-it-works"
           },
           {

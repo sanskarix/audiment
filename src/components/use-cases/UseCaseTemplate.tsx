@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import {
   AudimentUseCaseDetailClient,
   UseCaseDetailProps,
@@ -55,14 +54,14 @@ export default function UseCaseTemplate({
     '@id': `https://audiment.in${path}/#software`,
     name: `Audiment – ${title}`,
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, iOS, Android',
+    operatingSystem: 'Web, iOS, Android (Mobile Browser)',
     url: `https://audiment.in${path}`,
     description: heroSubheadline,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Free tier available for 1 location; Paid tier is custom flat pricing with unlimited everything',
+      description: '1-location starter access available; multi-location networks use custom quotes tailored to active sites.',
     },
     publisher: { '@id': 'https://audiment.in/#organization' },
     provider: { '@id': 'https://audiment.in/#organization' },
@@ -83,17 +82,17 @@ export default function UseCaseTemplate({
 
   return (
     <>
-      <Script
+      <script
         id={`faq-schema-${pathKey}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Script
+      <script
         id={`software-schema-${pathKey}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
-      <Script
+      <script
         id={`breadcrumb-schema-${pathKey}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

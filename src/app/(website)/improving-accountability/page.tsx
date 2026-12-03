@@ -105,8 +105,8 @@ Audiment automatically converts every critical audit failure into a dedicated Co
           },
           {
             tag: 'Use Case',
-            title: 'Corrective Action Tracking',
-            href: '/use-cases/corrective-action-tracking',
+            title: 'Corrective Action Software',
+            href: '/corrective-action-software',
             description: 'Track issue resolution speed across every store and region.',
           },
           {

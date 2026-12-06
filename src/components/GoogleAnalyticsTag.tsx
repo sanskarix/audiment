@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { GA_MEASUREMENT_ID } from "@/lib/analyticsConstants";
+import { GA_MEASUREMENT_ID, OPT_IN_CONSENT_REGIONS } from "@/lib/analyticsConstants";
 
 interface GoogleAnalyticsTagProps {
   /**
@@ -10,12 +10,14 @@ interface GoogleAnalyticsTagProps {
 }
 
 /**
- * Loads Google Consent Mode v2 defaults and the GA4 gtag.js snippet.
- * Guards prevent duplicate consent defaults or duplicate gtag('config') calls.
+ * Loads Google Consent Mode v2 defaults (strict opt-in in EEA/UK/CH, analytics granted globally)
+ * and the GA4 gtag.js snippet.
  */
 export function GoogleAnalyticsTag({
   consentDefaultStrategy = "afterInteractive",
 }: GoogleAnalyticsTagProps) {
+  const optInRegionsJson = JSON.stringify(OPT_IN_CONSENT_REGIONS);
+
   return (
     <>
       <Script id="google-consent-defaults" strategy={consentDefaultStrategy}>
@@ -29,7 +31,14 @@ export function GoogleAnalyticsTag({
               'ad_storage': 'denied',
               'ad_user_data': 'denied',
               'ad_personalization': 'denied',
+              'region': ${optInRegionsJson},
               'wait_for_update': 500
+            });
+            window.gtag('consent', 'default', {
+              'analytics_storage': 'granted',
+              'ad_storage': 'denied',
+              'ad_user_data': 'denied',
+              'ad_personalization': 'denied'
             });
           }
         `}

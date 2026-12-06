@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { isOptInConsentTimezone, OPT_IN_CONSENT_REGIONS } from "@/lib/analyticsConstants";
 
 export interface ConsentCategories {
   necessary: boolean;
@@ -102,7 +103,15 @@ export function setGoogleConsentDefaults() {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
+    region: [...OPT_IN_CONSENT_REGIONS],
     wait_for_update: 500,
+  });
+
+  window.gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
   });
 }
 
@@ -151,6 +160,14 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
       });
       setHasDecision(true);
       updateGoogleConsentMode(stored.analytics, stored.marketing);
+    } else if (!isOptInConsentTimezone()) {
+      // Outside EEA/UK/CH: enable analytics by default while keeping marketing opt-in
+      setConsent({
+        necessary: true,
+        analytics: true,
+        marketing: false,
+      });
+      setHasDecision(true);
     }
   }, []);
 

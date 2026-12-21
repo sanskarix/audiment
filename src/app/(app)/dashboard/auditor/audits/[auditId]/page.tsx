@@ -2,8 +2,6 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { getIdToken } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import Image from 'next/image';
 import { db } from '@/lib/firebase';
 import {
@@ -13,10 +11,7 @@ import {
   getDocs,
   query,
   orderBy,
-  serverTimestamp,
   where,
-  writeBatch,
-  Timestamp,
 } from 'firebase/firestore';
 import {
   AlertDialog,
@@ -29,17 +24,9 @@ import {
   AlertDialogTitle,
 } from "@/components/app-ui/alert-dialog";
 import { Button } from '@/components/app-ui/button';
-import { Progress } from '@/components/app-ui/progress';
 import { Label } from '@/components/app-ui/label';
 import { Textarea } from '@/components/app-ui/textarea';
 import { Badge } from '@/components/app-ui/badge';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription
-} from '@/components/app-ui/card';
 import {
   ChevronLeft,
   ChevronRight,
@@ -52,11 +39,33 @@ import {
   UploadCloud,
   FlipHorizontal,
   MapPin,
+  WifiOff,
+  RefreshCw,
+  Clock,
 } from 'lucide-react';
 import { Skeleton } from "@/components/app-ui/skeleton";
 import { cn } from '@/lib/utils';
+import DashboardShell from '@/components/DashboardShell';
+import AuditReportDocument from '@/components/AuditReportDocument';
 import { useAuthSync } from '@/components/AuthProvider';
-import { calculateAuditScore, ScoreInputQuestion, QuestionType, Severity } from '@/lib/scoring';
+import { useOfflineSync } from '@/components/OfflineSyncProvider';
+import {
+  commitAuditToFirestore,
+  compressVideoFrameToJpegBlob,
+  deleteOfflineDraft,
+  extractLocalPhotoId,
+  getOfflineDraft,
+  getQueuedPhoto,
+  isLikelyNetworkError,
+  isLocalPhotoRef,
+  OfflineAuditSnapshot,
+  OfflineDraft,
+  queuePhotoLocally,
+  removeQueuedPhotoIfLocal,
+  saveOfflineDraft,
+  subscribeOfflineSync,
+  syncAllForAuditor,
+} from '@/lib/offline-sync';
 
 interface Question {
   id: string;
@@ -64,6 +73,7 @@ interface Question {
   questionType: 'yes_no' | 'rating';
   severity: 'low' | 'medium' | 'critical';
   requiresPhoto: boolean;
+  criticalDeadlineHours?: number;
   order: number;
 }
 
@@ -75,7 +85,8 @@ interface Response {
 }
 
 export default function AuditExecutionPage() {
-  const { isSynced, orgId, uid } = useAuthSync();
+  const { isSynced, orgId, uid, plan } = useAuthSync();
+  const { isOnline, triggerSync } = useOfflineSync();
   const { auditId } = useParams() as { auditId: string };
   const router = useRouter();
 
@@ -88,6 +99,13 @@ export default function AuditExecutionPage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState<string | null>(null);
   const [showExitDialog, setShowExitDialog] = useState(false);
+  const [showOfflineSubmitDialog, setShowOfflineSubmitDialog] = useState(false);
+  const [queuedDraftState, setQueuedDraftState] = useState<OfflineDraft | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [localPhotoPreviews, setLocalPhotoPreviews] = useState<Record<string, string>>({});
+  const previewUrlMapRef = useRef<Record<string, string>>({});
+  const initialLoadDoneRef = useRef(false);
+  const needsDraftSyncRef = useRef(false);
 
   // Camera popup state
   const [cameraOpen, setCameraOpen] = useState(false);
@@ -102,7 +120,106 @@ export default function AuditExecutionPage() {
   const [showLocationErrorDialog, setShowLocationErrorDialog] = useState(false);
   const [showInitialLocationPrompt, setShowInitialLocationPrompt] = useState(false);
 
-  // No longer needed
+  const buildAuditSnapshot = useCallback((auditObj: any): OfflineAuditSnapshot => ({
+    id: auditObj.id || auditId,
+    locationId: auditObj.locationId || '',
+    locationName: auditObj.locationName || '',
+    assignedManagerId: auditObj.assignedManagerId,
+    templateId: auditObj.templateId || '',
+    templateTitle: auditObj.templateTitle,
+    templateCategory: auditObj.templateCategory,
+    organizationId: orgId || auditObj.organizationId || '',
+  }), [auditId, orgId]);
+
+  // Revoke any created object URLs on unmount
+  useEffect(() => {
+    return () => {
+      Object.values(previewUrlMapRef.current).forEach((blobUrl) => {
+        URL.revokeObjectURL(blobUrl);
+      });
+      previewUrlMapRef.current = {};
+    };
+  }, []);
+
+  // Resolve local-photo:// references to object URLs for thumbnail previews
+  useEffect(() => {
+    const missingRefs: string[] = [];
+    for (const resp of Object.values(responses)) {
+      for (const url of resp.photoUrls || []) {
+        if (isLocalPhotoRef(url) && !previewUrlMapRef.current[url]) {
+          missingRefs.push(url);
+        }
+      }
+    }
+    if (missingRefs.length === 0) return;
+
+    let cancelled = false;
+    (async () => {
+      const additions: Record<string, string> = {};
+      for (const ref of missingRefs) {
+        try {
+          const photo = await getQueuedPhoto(extractLocalPhotoId(ref));
+          if (photo && !cancelled) {
+            const objectUrl = URL.createObjectURL(photo.blob);
+            previewUrlMapRef.current[ref] = objectUrl;
+            additions[ref] = objectUrl;
+          }
+        } catch (err) {
+          console.error('[AuditPage] Failed to load local photo preview:', err);
+        }
+      }
+      if (!cancelled && Object.keys(additions).length > 0) {
+        setLocalPhotoPreviews((prev) => ({ ...prev, ...additions }));
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [responses]);
+
+  // Keep UI in sync when background worker finishes uploading a queued photo or submitting an audit
+  useEffect(() => {
+    if (!auditId) return;
+    return subscribeOfflineSync((event) => {
+      if (event.type === 'photo_uploaded' && event.auditId === auditId) {
+        setResponses((prev) => {
+          const existing = prev[event.questionId];
+          if (!existing || !existing.photoUrls.includes(event.localRef)) {
+            return prev;
+          }
+          return {
+            ...prev,
+            [event.questionId]: {
+              ...existing,
+              photoUrls: existing.photoUrls.map((u) =>
+                u === event.localRef ? event.remoteUrl : u
+              ),
+            },
+          };
+        });
+      } else if (event.type === 'audit_synced' && event.auditId === auditId) {
+        if (event.wasFinal) {
+          setHasUnsavedChanges(false);
+          setQueuedDraftState(null);
+          router.push('/dashboard/auditor');
+        } else {
+          needsDraftSyncRef.current = false;
+        }
+      } else if (event.type === 'state_changed') {
+        getOfflineDraft(auditId).then((d) => {
+          if (
+            d &&
+            (d.syncStatus === 'pending_sync' ||
+              d.syncStatus === 'syncing' ||
+              d.syncStatus === 'sync_error')
+          ) {
+            setQueuedDraftState(d);
+          }
+        }).catch(() => {});
+      }
+    });
+  }, [auditId, router]);
 
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
@@ -119,6 +236,13 @@ export default function AuditExecutionPage() {
     if (!isSynced || !uid || !auditId) return;
 
     async function fetchData() {
+      let localDraft: OfflineDraft | null = null;
+      try {
+        localDraft = await getOfflineDraft(auditId);
+      } catch (err) {
+        console.warn('[AuditPage] Failed to read local draft:', err);
+      }
+
       try {
         const auditSnap = await getDoc(doc(db, 'audits', auditId));
         if (!auditSnap.exists()) {
@@ -138,7 +262,8 @@ export default function AuditExecutionPage() {
           return;
         }
 
-        setAudit({ id: auditSnap.id, ...auditData });
+        const hydratedAudit = { id: auditSnap.id, ...auditData };
+        setAudit(hydratedAudit);
 
         const qParams = query(
           collection(db, 'auditTemplates', auditData.templateId, 'questions'),
@@ -163,15 +288,67 @@ export default function AuditExecutionPage() {
             photoUrls: data.photoUrls || []
           };
         });
-        setResponses(existingResponses);
 
-        if (auditData.status !== 'completed') {
-          setShowInitialLocationPrompt(true);
+        if (auditData.status === 'completed' || auditData.status === 'missed') {
+          if (localDraft) {
+            await deleteOfflineDraft(auditId).catch(() => {});
+          }
+          setResponses(existingResponses);
+          initialLoadDoneRef.current = true;
+          return;
         }
 
+        if (localDraft && localDraft.auditorId === uid) {
+          if (
+            localDraft.syncStatus === 'pending_sync' ||
+            localDraft.syncStatus === 'syncing' ||
+            localDraft.syncStatus === 'sync_error'
+          ) {
+            setQueuedDraftState(localDraft);
+            setResponses({ ...existingResponses, ...localDraft.responses });
+            initialLoadDoneRef.current = true;
+            return;
+          }
+
+          // Merge local draft over remote responses so no offline edits/photos are lost
+          const mergedResponses = { ...existingResponses, ...localDraft.responses };
+          setResponses(mergedResponses);
+          if (fetchedQuestions.length > 0 && typeof localDraft.currentIndex === 'number') {
+            setCurrentIndex(
+              Math.max(0, Math.min(localDraft.currentIndex, fetchedQuestions.length - 1))
+            );
+          }
+          needsDraftSyncRef.current = localDraft.needsDraftSync;
+        } else {
+          setResponses(existingResponses);
+        }
+
+        initialLoadDoneRef.current = true;
+        setShowInitialLocationPrompt(true);
       } catch (err: any) {
         if (err.name === 'AbortError') return;
         console.error('Fetch error:', err);
+
+        // Fallback to local IndexedDB snapshot when offline & Firestore cache miss occurs
+        if (localDraft && localDraft.auditorId === uid && localDraft.questionsSnapshot.length > 0) {
+          setAudit(localDraft.auditSnapshot);
+          setQuestions(localDraft.questionsSnapshot);
+          setResponses(localDraft.responses);
+          setCurrentIndex(
+            Math.max(0, Math.min(localDraft.currentIndex, localDraft.questionsSnapshot.length - 1))
+          );
+          needsDraftSyncRef.current = localDraft.needsDraftSync;
+          if (
+            localDraft.syncStatus === 'pending_sync' ||
+            localDraft.syncStatus === 'syncing' ||
+            localDraft.syncStatus === 'sync_error'
+          ) {
+            setQueuedDraftState(localDraft);
+          } else {
+            setShowInitialLocationPrompt(true);
+          }
+          initialLoadDoneRef.current = true;
+        }
       } finally {
         setLoading(false);
       }
@@ -179,6 +356,53 @@ export default function AuditExecutionPage() {
 
     fetchData();
   }, [uid, auditId, router, isSynced]);
+
+  // Auto-save draft changes locally (debounced) so work survives refreshes/signal drops
+  useEffect(() => {
+    if (
+      !initialLoadDoneRef.current ||
+      !uid ||
+      !audit ||
+      audit.status === 'completed' ||
+      queuedDraftState ||
+      questions.length === 0
+    ) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      const hasAnyData = Object.keys(responses).length > 0;
+      if (!hasAnyData) return;
+
+      saveOfflineDraft({
+        auditId,
+        auditorId: uid,
+        organizationId: orgId || audit.organizationId || '',
+        auditSnapshot: buildAuditSnapshot(audit),
+        questionsSnapshot: questions,
+        responses,
+        currentIndex,
+        updatedAt: Date.now(),
+        syncStatus: 'draft',
+        needsDraftSync: needsDraftSyncRef.current,
+        pendingSubmission: null,
+        lastError: null,
+        lastErrorCode: null,
+      }).catch((err) => console.warn('[AuditPage] Auto-save draft failed:', err));
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    responses,
+    currentIndex,
+    uid,
+    orgId,
+    audit,
+    questions,
+    auditId,
+    queuedDraftState,
+    buildAuditSnapshot,
+  ]);
 
   const currentQuestion = questions[currentIndex];
   const currentResponse = currentQuestion ? (responses[currentQuestion.id] || {
@@ -213,42 +437,6 @@ export default function AuditExecutionPage() {
     setHasUnsavedChanges(true);
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !currentQuestion || !uid) return;
-
-    setUploading(currentQuestion.id);
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error('Cloudinary upload failed');
-      }
-
-      const data = await response.json();
-      const downloadURL = data.url;
-
-      setResponses(prev => ({
-        ...prev,
-        [currentQuestion.id]: {
-          ...(prev[currentQuestion.id] || { answer: '', score: 0, notes: '', photoUrls: [] }),
-          photoUrls: [...(prev[currentQuestion.id]?.photoUrls || []), downloadURL]
-        }
-      }));
-    } catch (err: any) {
-      if (err.name === 'AbortError') return;
-      console.error('Upload failed', err);
-    } finally {
-      setUploading(null);
-    }
-  };
-
   const removePhoto = (urlToRemove: string) => {
     if (!currentQuestion) return;
     setResponses(prev => ({
@@ -258,6 +446,15 @@ export default function AuditExecutionPage() {
         photoUrls: prev[currentQuestion.id]!.photoUrls.filter(url => url !== urlToRemove)
       }
     }));
+    if (isLocalPhotoRef(urlToRemove)) {
+      removeQueuedPhotoIfLocal(urlToRemove).catch((err) =>
+        console.warn('[AuditPage] Failed to remove local photo:', err)
+      );
+      if (previewUrlMapRef.current[urlToRemove]) {
+        URL.revokeObjectURL(previewUrlMapRef.current[urlToRemove]);
+        delete previewUrlMapRef.current[urlToRemove];
+      }
+    }
     setHasUnsavedChanges(true);
   };
 
@@ -311,8 +508,9 @@ export default function AuditExecutionPage() {
   };
 
   const capturePhoto = async () => {
-    if (!cameraVideoRef.current || !cameraStreamRef.current || !currentQuestion || !uid) return;
+    if (!cameraVideoRef.current || !cameraStreamRef.current || !currentQuestion || !uid || !audit) return;
     setCapturing(true);
+    const questionId = currentQuestion.id;
     try {
       const video = cameraVideoRef.current;
 
@@ -322,68 +520,60 @@ export default function AuditExecutionPage() {
         return;
       }
 
-      const canvas = document.createElement('canvas');
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      if (cameraFacing === 'user') {
-        ctx.translate(canvas.width, 0);
-        ctx.scale(-1, 1);
+      const blob = await compressVideoFrameToJpegBlob(video, cameraFacing === 'user');
+      closeCamera();
+
+      // Store photo locally first so capture never fails offline
+      const { localRef } = await queuePhotoLocally({
+        auditId,
+        questionId,
+        auditorId: uid,
+        blob,
+      });
+
+      const objectUrl = URL.createObjectURL(blob);
+      previewUrlMapRef.current[localRef] = objectUrl;
+      setLocalPhotoPreviews((prev) => ({ ...prev, [localRef]: objectUrl }));
+
+      const nextResponses: Record<string, Response> = {
+        ...responses,
+        [questionId]: {
+          ...(responses[questionId] || { answer: '', score: 0, notes: '', photoUrls: [] }),
+          photoUrls: [...(responses[questionId]?.photoUrls || []), localRef],
+        },
+      };
+
+      setResponses(nextResponses);
+      setHasUnsavedChanges(true);
+
+      // Persist draft immediately alongside the queued photo
+      await saveOfflineDraft({
+        auditId,
+        auditorId: uid,
+        organizationId: orgId || audit.organizationId || '',
+        auditSnapshot: buildAuditSnapshot(audit),
+        questionsSnapshot: questions,
+        responses: nextResponses,
+        currentIndex,
+        updatedAt: Date.now(),
+        syncStatus: 'draft',
+        needsDraftSync: needsDraftSyncRef.current,
+        pendingSubmission: null,
+        lastError: null,
+        lastErrorCode: null,
+      });
+
+      if (typeof navigator === 'undefined' || navigator.onLine) {
+        // Upload in the background without blocking the auditor
+        syncAllForAuditor(uid, { onlyAuditId: auditId }).catch((err) =>
+          console.warn('[AuditPage] Background photo sync deferred:', err)
+        );
       }
-      ctx.drawImage(video, 0, 0);
-
-      canvas.toBlob(async (blob) => {
-        if (!blob) {
-          console.error('Canvas produced an empty blob');
-          alert('Photo capture failed: image data is empty.');
-          setCapturing(false);
-          return;
-        }
-        try {
-          const formData = new FormData();
-          formData.append('file', blob, `photo_${Date.now()}.jpg`);
-          setUploading(currentQuestion.id);
-          closeCamera();
-
-          let authHeaders: any = {};
-          if (auth.currentUser) {
-            const idToken = await getIdToken(auth.currentUser);
-            authHeaders['Authorization'] = `Bearer ${idToken}`;
-          }
-
-          const response = await fetch('/api/upload', {
-            method: 'POST',
-            body: formData,
-            headers: authHeaders
-          });
-
-          if (!response.ok) {
-            const errData = await response.json().catch(() => ({}));
-            throw new Error(errData.error || `Upload failed with status ${response.status}`);
-          }
-          const data = await response.json();
-
-          setResponses(prev => ({
-            ...prev,
-            [currentQuestion.id]: {
-              ...(prev[currentQuestion.id] || { answer: '', score: 0, notes: '', photoUrls: [] }),
-              photoUrls: [...(prev[currentQuestion.id]?.photoUrls || []), data.url]
-            }
-          }));
-          setHasUnsavedChanges(true);
-        } catch (err: any) {
-          if (err.name === 'AbortError') return;
-          console.error('Upload failed:', err);
-          alert(`Photo upload failed: ${err.message || 'Please try again.'}`);
-        } finally {
-          setUploading(null);
-          setCapturing(false);
-        }
-      }, 'image/jpeg', 0.9);
     } catch (err: any) {
       console.error('Capture error:', err);
       alert(`Photo capture error: ${err.message || 'Unknown error'}`);
+    } finally {
+      setUploading(null);
       setCapturing(false);
     }
   };
@@ -420,6 +610,13 @@ export default function AuditExecutionPage() {
     });
   };
 
+  const showTemporaryStatus = (msg: string) => {
+    setStatusMessage(msg);
+    window.setTimeout(() => {
+      setStatusMessage((curr) => (curr === msg ? null : curr));
+    }, 3500);
+  };
+
   const saveProgress = async (isFinal = false) => {
     console.log(`[AuditSubmission] Starting saveProgress. isFinal: ${isFinal}`);
     if (!uid || !audit) {
@@ -429,93 +626,9 @@ export default function AuditExecutionPage() {
     setSaving(true);
 
     try {
-      const batch = writeBatch(db);
-
-      // Calculate final scores first for consistency
-      const scoringInput: ScoreInputQuestion[] = questions.map(q => ({
-        questionId: q.id,
-        questionText: q.questionText,
-        questionType: q.questionType as QuestionType,
-        severity: (q.severity || 'medium') as Severity,
-        answer: q.questionType === 'yes_no'
-          ? (responses[q.id]?.answer === 'yes' ? 'Yes' : responses[q.id]?.answer === 'no' ? 'No' : null)
-          : (responses[q.id]?.score ?? null)
-      }));
-
-      const scoreResult = calculateAuditScore(scoringInput);
+      const auditSnapshot = buildAuditSnapshot(audit);
 
       if (isFinal) {
-        console.log('AUDIT SCORING TRACE:', JSON.stringify({
-          auditId,
-          locationName: audit.locationName,
-          ...scoreResult
-        }, null, 2));
-      }
-
-      Object.entries(responses).forEach(([qId, r]) => {
-        const q = questions.find(question => question.id === qId);
-        if (!q) return;
-
-        const traceItem = scoreResult.trace.find(t => t.questionId === qId);
-
-        const responseRef = doc(db, 'auditResponses', `${auditId}_${qId}`);
-        batch.set(responseRef, {
-          auditId,
-          questionId: qId,
-          questionText: q.questionText,
-          questionType: q.questionType,
-          answer: r.answer,
-          score: r.score,
-          severity: q.severity,
-          auditorId: uid,
-          locationId: audit.locationId,
-          photoUrls: r.photoUrls,
-          notes: r.notes,
-          submittedAt: serverTimestamp(),
-          isCriticalFailure: traceItem?.isCriticalFailure ?? false
-        });
-
-        // Auto-create corrective action for failed critical questions
-        if (isFinal && traceItem?.isCriticalFailure) {
-          const caData = {
-            auditId,
-            questionId: qId,
-            questionText: q.questionText,
-            locationId: audit.locationId,
-            locationName: audit.locationName,
-            organizationId: orgId,
-            assignedManagerId: audit.assignedManagerId,
-            description: r.notes || `Critical Failure detected: ${q.questionText}`,
-            severity: q.severity,
-            status: 'open',
-            reminderSent: false,
-            deadline: Timestamp.fromDate(new Date(Date.now() + 48 * 60 * 60 * 1000)),
-            createdAt: serverTimestamp()
-          };
-          const caRef = doc(collection(db, 'correctiveActions'));
-          batch.set(caRef, caData);
-        }
-      });
-
-      const auditRef = doc(db, 'audits', auditId);
-      const updateData: any = {
-        updatedAt: serverTimestamp()
-      };
-
-      if (isFinal) {
-        updateData.status = 'completed';
-        updateData.finalScore = scoreResult.finalScore;
-        updateData.scorePercentage = scoreResult.finalScore; // backward compatibility
-        updateData.grade = scoreResult.grade;
-        updateData.hasCriticalFailure = scoreResult.hasCriticalFailure;
-        updateData.criticalFailureCount = scoreResult.criticalFailureCount;
-        updateData.scoringVersion = scoreResult.scoringVersion;
-        updateData.scoringTrace = scoreResult.trace;
-        updateData.weightedEarned = scoreResult.weightedEarned;
-        updateData.weightedMax = scoreResult.weightedMax;
-        updateData.completedAt = serverTimestamp();
-
-        // Geolocation
         const location = await getLocation();
         if (!location.locationCaptured) {
           console.warn('[AuditSubmission] Location not captured, aborting final submission.');
@@ -524,62 +637,124 @@ export default function AuditExecutionPage() {
           return;
         }
 
-        updateData.latitude = location.latitude;
-        updateData.longitude = location.longitude;
-        updateData.locationCaptured = location.locationCaptured;
-      } else if (audit.status !== 'completed') {
-        updateData.status = 'in_progress';
-      }
+        const pendingDraft: OfflineDraft = {
+          auditId,
+          auditorId: uid,
+          organizationId: orgId || audit.organizationId || '',
+          auditSnapshot,
+          questionsSnapshot: questions,
+          responses,
+          currentIndex,
+          updatedAt: Date.now(),
+          syncStatus: 'pending_sync',
+          needsDraftSync: true,
+          pendingSubmission: {
+            latitude: location.latitude,
+            longitude: location.longitude,
+            locationCaptured: location.locationCaptured,
+            submittedAtClient: Date.now(),
+          },
+          lastError: null,
+          lastErrorCode: null,
+        };
 
-      batch.update(auditRef, updateData);
+        await saveOfflineDraft(pendingDraft);
+        setHasUnsavedChanges(false);
 
-      console.log('[AuditSubmission] Committing batch...');
-      await batch.commit();
-      console.log('[AuditSubmission] Batch committed successfully');
-
-      // ── Post-commit: fire-and-forget low-score & trend alert notifications ──
-      // This runs AFTER the main batch succeeds so it can never block submission.
-      // Notifications are generated server-side (Admin SDK) to avoid Firestore
-      // security-rule denials – auditors cannot query other auditors' completed
-      // audit docs from the client, which caused "Missing or insufficient permissions".
-      if (isFinal && updateData.scorePercentage < 60) {
-        console.log('[AuditSubmission] Low score detected, dispatching server notification job...');
-        try {
-          const currentUser = auth.currentUser;
-          if (currentUser) {
-            const idToken = await getIdToken(currentUser);
-            fetch('/api/audit/submit-notifications', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${idToken}`,
-              },
-              body: JSON.stringify({
-                auditId,
-                scorePercentage: updateData.scorePercentage,
-                locationId: audit.locationId,
-                locationName: audit.locationName,
-                assignedManagerId: audit.assignedManagerId,
-                organizationId: orgId,
-              }),
-            }).then(res => {
-              if (!res.ok) console.warn('[AuditSubmission] Notification job responded with non-OK status:', res.status);
-              else console.log('[AuditSubmission] Notification job dispatched successfully.');
-            }).catch(err => console.warn('[AuditSubmission] Notification job failed (non-blocking):', err));
-          }
-        } catch (notifErr) {
-          // Non-blocking: log but do not rethrow – the audit itself already succeeded.
-          console.warn('[AuditSubmission] Could not dispatch notification job:', notifErr);
+        if (typeof navigator !== 'undefined' && !navigator.onLine) {
+          setQueuedDraftState(pendingDraft);
+          setShowOfflineSubmitDialog(true);
+          return;
         }
-      }
-      setHasUnsavedChanges(false);
 
-      if (isFinal) {
-        router.push('/dashboard/auditor');
+        // Online: run sync immediately so photos upload first, then Firestore batch commits
+        await syncAllForAuditor(uid, { onlyAuditId: auditId, includeHardErrors: true });
+
+        const remaining = await getOfflineDraft(auditId);
+        if (!remaining) {
+          // Fully synced and cleaned up!
+          router.push('/dashboard/auditor');
+          return;
+        }
+
+        if (remaining.syncStatus === 'sync_error') {
+          setQueuedDraftState(remaining);
+          alert(`Submission paused: ${remaining.lastError || 'Could not upload queued photos.'}`);
+          return;
+        }
+
+        // Connection dropped during upload – safely queued
+        setQueuedDraftState(remaining);
+        setShowOfflineSubmitDialog(true);
+        return;
       }
+
+      // Non-final draft save
+      needsDraftSyncRef.current = true;
+      await saveOfflineDraft({
+        auditId,
+        auditorId: uid,
+        organizationId: orgId || audit.organizationId || '',
+        auditSnapshot,
+        questionsSnapshot: questions,
+        responses,
+        currentIndex,
+        updatedAt: Date.now(),
+        syncStatus: 'draft',
+        needsDraftSync: true,
+        pendingSubmission: null,
+        lastError: null,
+        lastErrorCode: null,
+      });
+
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setHasUnsavedChanges(false);
+        showTemporaryStatus('Saved on device — will sync when online');
+        return;
+      }
+
+      await syncAllForAuditor(uid, { onlyAuditId: auditId });
+      const afterSync = await getOfflineDraft(auditId);
+      const stillHasLocalPhotos = afterSync
+        ? Object.values(afterSync.responses).some((r) =>
+            r.photoUrls.some((u) => isLocalPhotoRef(u))
+          )
+        : false;
+
+      if (!stillHasLocalPhotos) {
+        const latestResponses = afterSync?.responses || responses;
+        await commitAuditToFirestore({
+          auditId,
+          uid,
+          orgId: orgId || audit.organizationId || '',
+          auditSnapshot,
+          questions,
+          responses: latestResponses,
+          isFinal: false,
+        });
+        needsDraftSyncRef.current = false;
+        if (afterSync) {
+          await saveOfflineDraft({
+            ...afterSync,
+            needsDraftSync: false,
+            lastError: null,
+            lastErrorCode: null,
+          });
+        }
+        showTemporaryStatus('Saved');
+      } else {
+        showTemporaryStatus('Saved on device — photo upload pending');
+      }
+
+      setHasUnsavedChanges(false);
     } catch (err: any) {
+      if (isLikelyNetworkError(err)) {
+        setHasUnsavedChanges(false);
+        showTemporaryStatus('Saved on device — will sync when online');
+        return;
+      }
       console.error('[AuditSubmission] CRITICAL ERROR during submission:', err);
-      alert(`Failed to submit audit: ${err.message || 'Unknown error'}. Please check your connection or console for details.`);
+      alert(`Failed to save audit: ${err.message || 'Unknown error'}. Your draft remains safely stored on this device.`);
     } finally {
       setSaving(false);
     }
@@ -606,7 +781,112 @@ export default function AuditExecutionPage() {
     );
   }
 
-  if (!currentQuestion) {
+  if (queuedDraftState) {
+    const queuedPhotosCount = Object.values(queuedDraftState.responses).reduce(
+      (acc, r) => acc + r.photoUrls.filter((u) => isLocalPhotoRef(u)).length,
+      0
+    );
+    const isSyncError = queuedDraftState.syncStatus === 'sync_error';
+
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
+        <div className="max-w-md w-full rounded-[10px] border border-border bg-card p-6 md:p-8 text-center space-y-5">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-warning/10 text-warning">
+            {isOnline ? (
+              isSyncError ? <AlertCircle className="h-6 w-6 text-destructive" /> : <RefreshCw className="h-6 w-6 animate-spin text-primary" />
+            ) : (
+              <WifiOff className="h-6 w-6" />
+            )}
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-lg font-bold text-heading">
+              {isSyncError
+                ? 'Sync Paused'
+                : isOnline
+                  ? 'Syncing Audit…'
+                  : 'Audit Saved Offline'}
+            </h1>
+            <p className="text-sm text-muted-text leading-relaxed">
+              {isSyncError
+                ? queuedDraftState.lastError || 'Some queued photos could not be uploaded.'
+                : isOnline
+                  ? `Uploading ${queuedPhotosCount > 0 ? `${queuedPhotosCount} photo${queuedPhotosCount === 1 ? '' : 's'} and ` : ''}finalizing your audit submission.`
+                  : `Your responses${queuedPhotosCount > 0 ? ` and ${queuedPhotosCount} photo${queuedPhotosCount === 1 ? '' : 's'}` : ''} are safely saved on this device and will upload automatically once you're back online.`}
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <Button
+              variant="outline"
+              className="flex-1 h-10 text-xs font-semibold"
+              onClick={() => router.push('/dashboard/auditor')}
+            >
+              Back to Dashboard
+            </Button>
+            {isOnline && (
+              <Button
+                className="flex-1 h-10 text-xs font-semibold"
+                onClick={() => triggerSync({ includeHardErrors: true, onlyAuditId: auditId })}
+              >
+                <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
+                {isSyncError ? 'Retry Sync' : 'Sync Now'}
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+        if (audit.status === 'completed') {
+          const readOnlyResponses = questions.map((q) => {
+            const r = responses[q.id];
+            return {
+              id: `${auditId}_${q.id}`,
+              questionId: q.id,
+              questionText: q.questionText,
+              questionType: q.questionType,
+              severity: q.severity,
+              order: q.order,
+              answer: r?.answer ?? null,
+              score: r?.score ?? null,
+              notes: r?.notes ?? '',
+              photoUrls: r?.photoUrls ?? [],
+            };
+          });
+          return (
+            <DashboardShell role="auditor">
+              <AuditReportDocument
+                audit={audit}
+                responses={readOnlyResponses}
+                backHref="/dashboard/auditor/history"
+                plan={plan}
+              />
+            </DashboardShell>
+          );
+        }
+
+        if (audit.status === 'missed') {
+          return (
+            <div className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
+              <div className="max-w-md w-full rounded-[10px] border border-border bg-card p-6 md:p-8 text-center space-y-4">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+                  <AlertCircle className="h-5 w-5" />
+                </div>
+                <div className="space-y-1.5">
+                  <h1 className="text-[17px] font-semibold text-heading">Audit Missed</h1>
+                  <p className="text-[13px] text-muted-foreground leading-relaxed">
+                    This audit passed its deadline and can no longer be submitted.
+                  </p>
+                </div>
+                <Button variant="outline" className="w-full h-9 text-[13px]" onClick={() => router.push('/dashboard/auditor')}>
+                  Back to Overview
+                </Button>
+              </div>
+            </div>
+          );
+        }
+
+        if (!currentQuestion) {
     return (
       <div className="flex min-h-[500px] items-center justify-center bg-background">
         <div className="text-center space-y-4">
@@ -620,6 +900,11 @@ export default function AuditExecutionPage() {
     );
   }
 
+  const pendingLocalPhotosForAudit = Object.values(responses).reduce(
+    (acc, r) => acc + r.photoUrls.filter((u) => isLocalPhotoRef(u)).length,
+    0
+  );
+
   const progressValue = Math.round(((currentIndex + 1) / questions.length) * 100);
   const isQuestionAnswered = !!currentResponse?.answer;
   const isPhotoRequired = currentQuestion?.requiresPhoto;
@@ -629,14 +914,14 @@ export default function AuditExecutionPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background overflow-x-hidden">
       {/* Header with Progress Bar */}
-      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl px-6 py-4 shadow-sm">
+      <header className="sticky top-0 z-50 w-full border-b border-border bg-background px-6 py-4">
         <div className="mx-auto max-w-2xl w-full">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-3">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => {
-                if (hasUnsavedChanges) {
+                if (hasUnsavedChanges && isOnline) {
                   setShowExitDialog(true);
                 } else {
                   router.push('/dashboard/auditor');
@@ -661,6 +946,28 @@ export default function AuditExecutionPage() {
               {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <UploadCloud className="h-3.5 w-3.5" />} Save
             </Button>
           </div>
+          {(!isOnline || pendingLocalPhotosForAudit > 0 || statusMessage) && (
+            <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-[11px]">
+              {!isOnline && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/10 text-warning border border-warning/25 px-2.5 py-0.5 font-medium">
+                  <WifiOff className="h-3 w-3" />
+                  Offline · Saving on device
+                </span>
+              )}
+              {pendingLocalPhotosForAudit > 0 && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 px-2.5 py-0.5 font-medium">
+                  <Clock className="h-3 w-3" />
+                  {pendingLocalPhotosForAudit} photo{pendingLocalPhotosForAudit === 1 ? '' : 's'} queued
+                </span>
+              )}
+              {statusMessage && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 text-success border border-success/20 px-2.5 py-0.5 font-medium">
+                  <CheckCircle2 className="h-3 w-3" />
+                  {statusMessage}
+                </span>
+              )}
+            </div>
+          )}
           <div className="relative h-1.5 w-full bg-muted rounded-full overflow-hidden">
             <div
               className="absolute top-0 left-0 h-full bg-primary transition-all duration-500 ease-out"
@@ -677,15 +984,15 @@ export default function AuditExecutionPage() {
               <Badge
                 variant={currentQuestion.severity === 'critical' ? 'destructive' : 'secondary'}
                 className={cn(
-                  "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5",
+                  "text-[11px] font-medium capitalize px-2 py-0.5",
                   currentQuestion.severity !== 'critical' && "bg-muted text-muted-text"
                 )}
               >
                 {currentQuestion.severity}
               </Badge>
               {currentQuestion.requiresPhoto && (
-                <Badge variant="outline" className="text-[10px] font-bold text-warning border-warning/30 bg-warning/5 tracking-wider px-2 py-0.5">
-                  PHOTO REQUIRED
+                <Badge variant="outline" className="text-[11px] font-medium text-amber-800 border-amber-200 bg-amber-50 px-2 py-0.5">
+                  Photo required
                 </Badge>
               )}
             </div>
@@ -704,8 +1011,8 @@ export default function AuditExecutionPage() {
                     className={cn(
                       "flex-1 h-14 text-lg font-semibold rounded-xl border-2 transition-all",
                       currentResponse?.answer === 'yes'
-                        ? "bg-success hover:bg-success/90 text-success-foreground border-success shadow-lg active:scale-95"
-                        : "hover:bg-success/5 border-border active:scale-95"
+                        ? "bg-success hover:bg-success/90 text-success-foreground border-success"
+                        : "hover:bg-success/5 border-border"
                     )}
                     onClick={() => handleAnswer('yes', 1)}
                   >
@@ -716,8 +1023,8 @@ export default function AuditExecutionPage() {
                     className={cn(
                       "flex-1 h-14 text-lg font-semibold rounded-xl border-2 transition-all",
                       currentResponse?.answer === 'no'
-                        ? "bg-destructive hover:bg-destructive/90 text-destructive-foreground border-destructive shadow-lg active:scale-95"
-                        : "hover:bg-destructive/5 border-border active:scale-95"
+                        ? "bg-destructive hover:bg-destructive/90 text-destructive-foreground border-destructive"
+                        : "hover:bg-destructive/5 border-border"
                     )}
                     onClick={() => handleAnswer('no', 0)}
                   >
@@ -731,9 +1038,9 @@ export default function AuditExecutionPage() {
                       key={num}
                       variant={currentResponse?.score === num ? 'default' : 'outline'}
                       className={cn(
-                        "w-10 h-10 p-0 font-bold text-sm transition-all rounded-lg active:scale-95",
+                        "w-10 h-10 p-0 font-semibold text-sm transition-colors rounded-lg",
                         currentResponse?.score === num
-                          ? "bg-primary text-primary-foreground shadow-md"
+                          ? "bg-primary text-primary-foreground"
                           : "hover:bg-primary/10 hover:border-primary/30 text-muted-text"
                       )}
                       onClick={() => handleAnswer(num.toString(), num)}
@@ -765,23 +1072,42 @@ export default function AuditExecutionPage() {
               </div>
 
               {isPhotoRequired && !hasPhoto && (
-                <p className="text-xs font-semibold text-destructive mb-4 animate-pulse">
+                <p className="text-xs font-medium text-destructive mb-4">
                   * Evidence photo is required for this question.
                 </p>
               )}
 
               <div className="flex flex-wrap gap-3">
-                {currentResponse?.photoUrls.map((url, i) => (
-                  <div key={i} className="group relative w-20 h-20 rounded-xl overflow-hidden border border-border/50 bg-muted/30">
-                    <Image src={url} alt="Evidence" width={80} height={80} className="h-full w-full object-cover" unoptimized />
-                    <button
-                      onClick={() => removePhoto(url)}
-                      className="absolute right-1 top-1 rounded-full bg-destructive shadow-lg p-1 text-white opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </div>
-                ))}
+                {currentResponse?.photoUrls.map((url, i) => {
+                  const isLocal = isLocalPhotoRef(url);
+                  const previewSrc = isLocal ? localPhotoPreviews[url] : url;
+                  return (
+                    <div key={url || i} className="group relative w-20 h-20 rounded-xl overflow-hidden border border-border/50 bg-muted/30">
+                      {previewSrc ? (
+                        <Image src={previewSrc} alt="Evidence" width={80} height={80} className="h-full w-full object-cover" unoptimized />
+                      ) : (
+                        <div className="h-full w-full flex items-center justify-center text-muted-text/40">
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        </div>
+                      )}
+                      {isLocal && (
+                        <span
+                          title="Saved on device — waiting to upload"
+                          className="absolute left-1 bottom-1 inline-flex items-center gap-0.5 rounded-full bg-black/75 px-1.5 py-0.5 text-[9px] font-semibold text-amber-300"
+                        >
+                          <Clock className="h-2.5 w-2.5" />
+                          Queued
+                        </span>
+                      )}
+                      <button
+                        onClick={() => removePhoto(url)}
+                        className="absolute right-1 top-1 rounded-full bg-destructive p-1 text-white opacity-90 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -800,7 +1126,7 @@ export default function AuditExecutionPage() {
       </main>
 
       {/* Footer Navigation */}
-      <footer className="sticky bottom-0 z-50 w-full border-t border-border/50 bg-background/95 backdrop-blur-xl px-6 py-4 shadow-xl">
+      <footer className="sticky bottom-0 z-50 w-full border-t border-border bg-background px-6 py-4">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
           <Button
             variant="outline"
@@ -815,16 +1141,26 @@ export default function AuditExecutionPage() {
           {currentIndex === questions.length - 1 ? (
             <Button
               size="lg"
-              className="flex-1 h-12 font-bold text-sm rounded-xl bg-primary text-white shadow-lg shadow-primary/20 active:scale-95"
+              className="flex-1 h-11 font-medium text-[14px] rounded-[8px] bg-primary text-white"
               disabled={!canProceed || saving}
               onClick={() => saveProgress(true)}
             >
-              {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-white" /> : <CheckCircle2 className="mr-2 h-4 w-4" />} Submit Audit
+              {saving ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin text-white" />
+                  Submitting…
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="mr-2 h-4 w-4" />
+                  Submit Audit
+                </>
+              )}
             </Button>
           ) : (
             <Button
               size="lg"
-              className="flex-1 h-12 font-bold text-sm rounded-xl bg-primary text-white shadow-lg shadow-primary/20 active:scale-95 transition-all"
+              className="flex-1 h-11 font-medium text-[14px] rounded-[8px] bg-primary text-white"
               onClick={() => setCurrentIndex(prev => prev + 1)}
               disabled={!canProceed}
             >
@@ -879,13 +1215,38 @@ export default function AuditExecutionPage() {
         </AlertDialogContent>
       </AlertDialog>
 
+      {/* Offline Submission Confirmation Dialog */}
+      <AlertDialog open={showOfflineSubmitDialog} onOpenChange={setShowOfflineSubmitDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2 text-heading">
+              <CheckCircle2 className="h-5 w-5 text-success" /> Audit Saved Offline
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-body">
+              Your audit responses{pendingLocalPhotosForAudit > 0 ? ` and ${pendingLocalPhotosForAudit} photo${pendingLocalPhotosForAudit === 1 ? '' : 's'}` : ''} are safely saved on this device. They will upload automatically once your connection returns — just keep or reopen Audiment briefly when online.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction
+              onClick={() => {
+                setShowOfflineSubmitDialog(false);
+                router.push('/dashboard/auditor');
+              }}
+              className="bg-primary hover:bg-primary/90 h-10 text-[13px] font-medium"
+            >
+              Return to Dashboard
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       {/* Unsaved Changes Guard Dialog */}
       <AlertDialog open={showExitDialog} onOpenChange={setShowExitDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-semibold text-heading">Unsaved Progress</AlertDialogTitle>
+            <AlertDialogTitle className="font-semibold text-heading">Sync Progress Before Leaving?</AlertDialogTitle>
             <AlertDialogDescription className="text-body font-normal">
-              You have completed {Object.keys(responses).length} questions. Would you like to save your progress before leaving?
+              Your work is auto-saved on this device ({Object.keys(responses).length} questions). Would you like to sync it to the cloud before returning to the dashboard?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 sm:gap-0">
@@ -897,7 +1258,7 @@ export default function AuditExecutionPage() {
               }}
               className="bg-muted hover:bg-muted/80 text-muted-foreground h-10 text-[13px] font-medium border-0"
             >
-              Exit Without Saving
+              Keep Local & Leave
             </AlertDialogAction>
             <AlertDialogAction
               onClick={() => {
@@ -906,7 +1267,7 @@ export default function AuditExecutionPage() {
               }}
               className="bg-primary hover:bg-primary/90 h-10 text-[13px] font-medium"
             >
-              Save and Leave
+              Sync & Leave
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

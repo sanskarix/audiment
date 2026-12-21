@@ -183,11 +183,11 @@
 
   /* Global App Design System Rules */
   .page-heading {
-    @apply text-[22px] font-semibold tracking-[-0.02em] text-heading leading-tight;
+    @apply text-[20px] font-semibold tracking-[-0.02em] text-heading leading-tight;
   }
 
   .section-heading {
-    @apply text-[15px] font-medium text-heading tracking-[-0.015em];
+    @apply text-[14px] font-medium text-heading tracking-[-0.01em];
   }
 
   .dark .section-heading {
@@ -195,20 +195,20 @@
   }
 
   .body-text {
-    @apply text-[12px] font-normal leading-relaxed tracking-[-0.005em];
-    color: var(--color-body);
+    @apply text-[13px] font-normal leading-relaxed tracking-[-0.005em];
+    color: var(--color-muted);
   }
 
   .dark .body-text {
-    color: var(--color-body);
+    color: var(--color-muted);
   }
 
   .muted-label {
-    @apply text-[12px] font-medium text-muted-text/80 tracking-[0.015em];
+    @apply text-[12px] font-normal text-muted-foreground tracking-normal;
   }
 
   .page-padding {
-    @apply p-5 md:p-10;
+    @apply p-5 md:p-8;
   }
 
   .card-gap {
@@ -216,43 +216,56 @@
   }
 
   .section-gap {
-    @apply gap-6;
+    @apply gap-5;
   }
 
   .dashboard-page-container {
-    @apply p-6 gap-6 flex flex-col min-h-full max-w-[1440px] mx-auto w-full pt-8 md:pt-[34px];
+    @apply px-4 md:px-9 pt-6 md:pt-8 pb-10 gap-6 md:gap-7 flex flex-col min-h-full max-w-[1440px] mx-auto w-full;
   }
 
   .page-header-section {
-    @apply flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6;
+    @apply flex flex-col md:flex-row md:items-center justify-between gap-4 pb-1;
   }
 
   .standard-card {
-    @apply transition-all border border-border/50 bg-card rounded-xl;
-    box-shadow:
-      0 1px 3px rgba(0, 0, 0, 0.02),
-      0 1px 2px rgba(0, 0, 0, 0.04);
+    @apply border border-border bg-card rounded-[10px] transition-colors;
   }
 
   .dark .standard-card {
-    @apply border-border/80 shadow-none;
+    @apply border-border/80;
   }
 
-  .standard-card:hover {
-    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.04);
+  /* ── Ruled Metric Strip (ref: UI-STRIP-001) ─────────────────────────── */
+  .metric-strip {
+    @apply grid border border-border bg-card rounded-[10px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-border;
+  }
+
+  .metric-cell {
+    @apply px-5 py-4 flex flex-col gap-1 min-w-0;
+  }
+
+  .metric-label {
+    @apply text-[12px] font-medium text-muted-foreground leading-4;
+  }
+
+  .metric-value {
+    @apply text-[28px] font-semibold tracking-[-0.03em] tabular-nums leading-[1.15] mt-0.5;
+  }
+
+  .metric-note {
+    @apply text-[12px] text-muted-foreground leading-4;
   }
 
   .standard-table-header {
-    @apply bg-muted/30 border-b border-muted/30;
+    @apply bg-muted/40 border-b border-border;
   }
 
   .standard-table-row {
-    @apply hover:bg-muted/10 transition-all border-b border-muted/20;
+    @apply hover:bg-muted/30 transition-colors border-b border-border/70 last:border-b-0;
   }
 
   .standard-table-head {
-    @apply py-3 px-4 font-medium text-[12px];
-    color: #6b7280;
+    @apply h-10 px-4 font-medium text-[12px] text-muted-foreground tracking-normal;
   }
 
   .dark .standard-table-head {
@@ -260,8 +273,7 @@
   }
 
   .standard-table-cell {
-    @apply px-4 py-3 text-[13px] font-normal;
-    color: #45474d;
+    @apply px-4 py-3 text-[13px] font-normal text-body;
   }
 
   .dark .standard-table-cell {
@@ -291,7 +303,7 @@
 
   /* Semantic colour modifiers for status badges */
   .badge-success   { @apply bg-success/10 text-success; }
-  .badge-warning   { @apply bg-warning/10 text-warning; }
+  .badge-warning   { @apply bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300; }
   .badge-danger    { @apply bg-destructive/10 text-destructive; }
   .badge-primary   { @apply bg-primary/10 text-primary; }
   .badge-muted     { @apply bg-muted/30 text-muted-foreground; }
@@ -299,37 +311,37 @@
   /* Audit status badges */
   .badge-completed   { @apply inline-flex items-center h-6 px-2.5 rounded-full border-none text-[12px] font-medium bg-success/10 text-success tracking-[0.02em]; }
   .badge-in-progress { @apply inline-flex items-center h-6 px-2.5 rounded-full border-none text-[12px] font-medium bg-primary/10 text-primary tracking-[0.02em]; }
-  .badge-assigned    { @apply inline-flex items-center h-6 px-2.5 rounded-full border-none text-[12px] font-medium bg-warning/10 text-warning tracking-[0.02em]; }
+  .badge-assigned    { @apply inline-flex items-center h-6 px-2.5 rounded-full border-none text-[12px] font-medium bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 tracking-[0.01em]; }
   .badge-missed      { @apply inline-flex items-center h-6 px-2.5 rounded-full border-none text-[12px] font-medium bg-destructive/10 text-destructive tracking-[0.02em]; }
   .badge-overdue     { @apply inline-flex items-center h-6 px-2.5 rounded-full border-none text-[12px] font-medium bg-destructive/10 text-destructive tracking-[0.02em]; }
 
   /* CAPA severity badges */
   .badge-high        { @apply inline-flex items-center px-2 py-0.5 rounded-full border-none text-[10px] font-semibold bg-destructive/10 text-destructive tracking-[0.025em]; }
-  .badge-medium      { @apply inline-flex items-center px-2 py-0.5 rounded-full border-none text-[10px] font-semibold bg-warning/10 text-warning tracking-[0.025em]; }
+  .badge-medium      { @apply inline-flex items-center px-2 py-0.5 rounded-full border-none text-[10px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 tracking-[0.025em]; }
   .badge-low         { @apply inline-flex items-center px-2 py-0.5 rounded-full border-none text-[10px] font-semibold bg-primary/10 text-primary tracking-[0.025em]; }
 
   /* ── Stat / KPI number ──────────────────────────────────────────────── */
   /* Big hero number in dashboard metric cards with optical sizing & tabular numerals */
   .stat-number {
-    @apply text-[32px] font-semibold tracking-[-0.03em] tabular-nums leading-tight;
+    @apply text-[28px] font-semibold tracking-[-0.03em] tabular-nums leading-tight;
   }
   .stat-number-lg {
-    @apply text-[36px] font-bold tracking-[-0.035em] tabular-nums leading-none;
+    @apply text-[34px] font-semibold tracking-[-0.035em] tabular-nums leading-none;
   }
   .stat-label {
-    @apply text-[11px] font-medium text-muted-foreground uppercase tracking-[0.08em];
+    @apply text-[12px] font-medium text-muted-foreground tracking-normal;
   }
   .stat-sub {
-    @apply text-[12px] text-muted-foreground mt-2 tracking-[-0.005em];
+    @apply text-[12px] text-muted-foreground mt-1 tracking-[-0.005em];
   }
 
   /* ── Card sub-header pattern ────────────────────────────────────────── */
   /* Used inside cards: title + subtitle + optional action row */
   .card-section-title {
-    @apply text-[14px] font-semibold text-heading;
+    @apply text-[14px] font-medium text-heading tracking-[-0.01em];
   }
   .card-section-subtitle {
-    @apply text-[11px] text-muted-foreground mt-0.5;
+    @apply text-[12px] text-muted-foreground mt-0.5;
   }
 
   /* ── Search bar (with left icon) ────────────────────────────────────── */
@@ -340,15 +352,15 @@
     @apply absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground transition-colors pointer-events-none;
   }
   .search-wrapper:focus-within .search-icon {
-    @apply text-primary;
+    @apply text-heading;
   }
   .search-input {
-    @apply pl-9 h-11 text-[13px] font-normal bg-background border border-border/50 text-foreground placeholder:text-muted-foreground;
+    @apply pl-9 h-9 text-[13px] font-normal bg-background border border-border text-foreground placeholder:text-muted-foreground rounded-md;
   }
 
   /* ── Filter / toolbar button ────────────────────────────────────────── */
   .filter-btn {
-    @apply h-11 px-4 gap-2 font-medium text-[13px] border-border/50 text-muted-foreground transition-all duration-150 active:scale-[0.98];
+    @apply h-9 px-3.5 gap-2 font-medium text-[13px] border-border text-body rounded-md transition-colors duration-100;
   }
 
   /* ── Segment control (pill tab switcher) ────────────────────────────── */
@@ -367,7 +379,7 @@
 
   /* ── Empty state ────────────────────────────────────────────────────── */
   .empty-state {
-    @apply py-16 border-2 border-dashed border-border/40 flex flex-col items-center justify-center text-center rounded-2xl bg-muted/5 gap-3;
+    @apply py-14 border border-dashed border-border flex flex-col items-center justify-center text-center rounded-[10px] bg-card gap-2;
   }
   .empty-state-icon {
     @apply h-10 w-10 text-muted-foreground opacity-40;
@@ -391,7 +403,7 @@
 
   /* ── Avatar camera overlay button ───────────────────────────────────── */
   .avatar-camera-btn {
-    @apply absolute -bottom-1 -right-1 h-6 w-6 flex items-center justify-center bg-primary text-primary-foreground rounded-full shadow-md hover:bg-primary/90 transition-all duration-150 cursor-pointer active:scale-95;
+    @apply absolute -bottom-1 -right-1 h-6 w-6 flex items-center justify-center bg-primary text-primary-foreground rounded-full border border-background hover:bg-primary/90 transition-colors duration-150 cursor-pointer;
   }
 
   /* ── Settings tab nav ───────────────────────────────────────────────── */
@@ -410,7 +422,7 @@
 
   /* ── Form field label ───────────────────────────────────────────────── */
   .field-label {
-    @apply text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.04em];
+    @apply text-[12px] font-medium text-muted-foreground;
   }
 
   /* ── Apple Tactile Press Utilities ──────────────────────────────────── */

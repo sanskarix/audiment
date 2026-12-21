@@ -40,7 +40,7 @@ import {
   Globe,
   Mail,
   Lock,
-  Sparkles
+  CreditCard
 } from 'lucide-react';
 import UpgradeModal from '@/components/UpgradeModal';
 import { cn } from '@/lib/utils';
@@ -67,7 +67,7 @@ type Tab = 'profile' | 'organization' | 'plan' | 'notifications' | 'danger';
 const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: 'profile', label: 'Profile', icon: User },
   { id: 'organization', label: 'Organization', icon: Building2 },
-  { id: 'plan', label: 'Plan & Billing', icon: Sparkles },
+  { id: 'plan', label: 'Plan & Billing', icon: CreditCard },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'danger', label: 'Danger Zone', icon: ShieldAlert },
 ];
@@ -569,25 +569,25 @@ function SettingsContent() {
 
                 <Card className="standard-card">
                   <CardHeader className="pb-4">
-                    <CardTitle className="text-[15px] font-semibold">Security</CardTitle>
+                    <CardTitle className="card-section-title">Security</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="grid gap-1.5">
-                      <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Current Password</Label>
+                      <Label className="text-[12px] font-medium text-muted-foreground">Current password</Label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text/50" />
                         <Input type="password" value={passwordForm.currentPassword} onChange={e => setPasswordForm(p => ({ ...p, currentPassword: e.target.value }))} className="h-10 pl-9" />
                       </div>
                     </div>
                     <div className="grid gap-1.5">
-                      <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">New Password</Label>
+                      <Label className="text-[12px] font-medium text-muted-foreground">New password</Label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text/50" />
                         <Input type="password" value={passwordForm.newPassword} onChange={e => setPasswordForm(p => ({ ...p, newPassword: e.target.value }))} className="h-10 pl-9" />
                       </div>
                     </div>
                     <div className="grid gap-1.5">
-                      <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Confirm Password</Label>
+                      <Label className="text-[12px] font-medium text-muted-foreground">Confirm password</Label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text/50" />
                         <Input type="password" value={passwordForm.confirmPassword} onChange={e => setPasswordForm(p => ({ ...p, confirmPassword: e.target.value }))} className="h-10 pl-9" />
@@ -656,11 +656,11 @@ function SettingsContent() {
 
                   <div className="grid gap-4">
                     <div className="grid gap-1.5">
-                      <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Company Name</Label>
+                      <Label className="text-[12px] font-medium text-muted-text">Company name</Label>
                       <Input value={orgForm.name} onChange={e => setOrgForm(p => ({ ...p, name: e.target.value }))} className="h-10" />
                     </div>
                     <div className="grid gap-1.5">
-                      <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Default Timezone</Label>
+                      <Label className="text-[12px] font-medium text-muted-text">Default timezone</Label>
                       <Select value={orgForm.timezone} onValueChange={val => setOrgForm(p => ({ ...p, timezone: val }))}>
                         <SelectTrigger className="h-10">
                           <div className="flex items-center gap-2">
@@ -674,7 +674,7 @@ function SettingsContent() {
                       </Select>
                     </div>
                     <div className="grid gap-1.5">
-                      <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Primary Country Jurisdiction</Label>
+                      <Label className="text-[12px] font-medium text-muted-text">Primary country jurisdiction</Label>
                       <Select
                         value={orgForm.country}
                         onValueChange={(val) => {
@@ -708,11 +708,11 @@ function SettingsContent() {
                     <h3 className="text-[13px] font-semibold text-heading">Audit Time Defaults</h3>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="grid gap-1.5">
-                        <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Audit Start Time</Label>
+                        <Label className="text-[12px] font-medium text-muted-text">Audit start time</Label>
                         <Input type="time" value={orgForm.defaultStartTime} onChange={e => setOrgForm(p => ({ ...p, defaultStartTime: e.target.value }))} className="h-10" />
                       </div>
                       <div className="grid gap-1.5">
-                        <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Audit Deadline (EOD)</Label>
+                        <Label className="text-[12px] font-medium text-muted-text">Audit deadline (EOD)</Label>
                         <Input type="time" value={orgForm.defaultEndTime} onChange={e => setOrgForm(p => ({ ...p, defaultEndTime: e.target.value }))} className="h-10" />
                       </div>
                     </div>
@@ -747,19 +747,19 @@ function SettingsContent() {
                   <CardContent className="pt-5 space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="p-3.5 rounded-lg border border-border/50 bg-muted/10 space-y-1">
-                        <div className="text-[11px] text-muted-text font-normal uppercase tracking-wider">Outlets</div>
+                        <div className="text-[12px] text-muted-text font-normal">Outlets</div>
                         <div className="text-lg font-medium text-heading">1 Location</div>
                         <div className="text-[11px] text-muted-text">Flagship Branch</div>
                       </div>
 
                       <div className="p-3.5 rounded-lg border border-border/50 bg-muted/10 space-y-1">
-                        <div className="text-[11px] text-muted-text font-normal uppercase tracking-wider">Team Seats</div>
+                        <div className="text-[12px] text-muted-text font-normal">Team seats</div>
                         <div className="text-lg font-medium text-heading">3 Members</div>
                         <div className="text-[11px] text-muted-text">Admin, Manager, Auditor</div>
                       </div>
 
                       <div className="p-3.5 rounded-lg border border-border/50 bg-muted/10 space-y-1">
-                        <div className="text-[11px] text-muted-text font-normal uppercase tracking-wider">Monthly Audits</div>
+                        <div className="text-[12px] text-muted-text font-normal">Monthly audits</div>
                         <div className="text-lg font-medium text-heading">30 / month</div>
                         <div className="text-[11px] text-muted-text">150 photos (30-day proof)</div>
                       </div>
@@ -791,10 +791,6 @@ function SettingsContent() {
                         <div className="flex items-center gap-2">
                           <Check className="w-3.5 h-3.5 text-primary shrink-0" />
                           <span>Multi-outlet management & cross-store benchmarks</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-primary shrink-0" />
-                          <span>Flashmob covert 20-second video presence audits</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <Check className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -841,7 +837,7 @@ function SettingsContent() {
                   ))}
 
                   <div className="pt-4 border-t border-border/50">
-                    <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Low Score Threshold</Label>
+                    <Label className="text-[12px] font-medium text-muted-text">Low score threshold</Label>
                     <div className="flex items-center gap-4 mt-2">
                       <Input
                         type="number" min={1} max={100}

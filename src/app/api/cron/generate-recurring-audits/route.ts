@@ -40,6 +40,8 @@ export async function GET(req: Request) {
     let generatedCount = 0;
 
     for (const audit of auditsToProcess) {
+      if (!audit.organizationId || !audit.templateId || !audit.locationId) continue;
+
       // Calculate next scheduled date
       let nextDate = new Date();
       const baseDate: Date = audit.scheduledDate ? audit.scheduledDate.toDate() : new Date();
@@ -75,12 +77,13 @@ export async function GET(req: Request) {
         organizationId: audit.organizationId,
         templateId: audit.templateId,
         templateTitle: audit.templateTitle,
+        templateCategory: audit.templateCategory || 'general',
         locationId: audit.locationId,
         locationName: audit.locationName,
         assignedManagerId: audit.assignedManagerId,
         isSurprise: audit.isSurprise || false,
         recurring: audit.recurring,
-        recurringDay: audit.recurringDay || null,
+        recurringDay: audit.recurringDay ?? null,
         scheduledDate: Timestamp.fromDate(nextDate),
         deadline: Timestamp.fromDate(nextDeadline),
         publishedBy: audit.publishedBy || 'cron',
@@ -95,18 +98,20 @@ export async function GET(req: Request) {
 
       const docRef = await adminDb.collection('audits').add(newAudit);
 
-      // Create notification for Manager
-      await adminDb.collection('notifications').add({
-        organizationId: audit.organizationId,
-        recipientId: audit.assignedManagerId,
-        recipientRole: 'manager',
-        type: newAudit.isSurprise ? 'surprise_audit' : 'audit_assigned',
-        title: `Recurring Audit Published: ${audit.templateTitle}`,
-        message: `A new recurring audit has been generated for ${audit.locationName}. Please assign an auditor.`,
-        relatedId: docRef.id,
-        isRead: false,
-        createdAt: FieldValue.serverTimestamp(),
-      });
+      // Create notification for Manager if assigned
+      if (audit.assignedManagerId) {
+        await adminDb.collection('notifications').add({
+          organizationId: audit.organizationId,
+          recipientId: audit.assignedManagerId,
+          recipientRole: 'manager',
+          type: newAudit.isSurprise ? 'surprise_audit' : 'audit_assigned',
+          title: `Recurring Audit Published: ${audit.templateTitle}`,
+          message: `A new recurring audit has been generated for ${audit.locationName}. Please assign an auditor.`,
+          relatedId: docRef.id,
+          isRead: false,
+          createdAt: FieldValue.serverTimestamp(),
+        });
+      }
 
       // Mark original as having generated its next instance
       await adminDb.collection('audits').doc(audit.id).update({

@@ -262,16 +262,28 @@ export default function AdminLocationsPage() {
         defaultEndTime: editFormData.defaultEndTime || null,
       });
 
-      if (selectedLocation.name !== editFormData.name) {
+      if (selectedLocation.name !== editFormData.name && orgId) {
         const batch = writeBatch(db);
-        const collectionsToUpdate = ['audits', 'correctiveActions', 'flashmobAudits'];
 
-        for (const collName of collectionsToUpdate) {
-          const q = query(collection(db, collName), where('locationId', '==', selectedLocation.id));
+        for (const collName of ['audits', 'correctiveActions']) {
+          const q = query(
+            collection(db, collName),
+            where('organizationId', '==', orgId),
+            where('locationId', '==', selectedLocation.id)
+          );
           const snap = await getDocs(q);
           snap.forEach((docSnap) => {
             batch.update(docSnap.ref, { locationName: editFormData.name });
           });
+        }
+
+        try {
+          const fmSnap = await getDocs(query(collection(db, 'flashmobAudits'), where('locationId', '==', selectedLocation.id)));
+          fmSnap.forEach((docSnap) => {
+            batch.update(docSnap.ref, { locationName: editFormData.name });
+          });
+        } catch {
+          // Non-critical if flashmob rules restrict cross-query
         }
 
         await batch.commit();
@@ -319,15 +331,15 @@ export default function AdminLocationsPage() {
   return (
     <DashboardShell role="admin">
       <div className="dashboard-page-container">
-        <div className="page-header-section mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="page-header-section flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-col gap-2">
             <h1 className="page-heading">Locations</h1>
-            <p className="body-text text-muted-text">Manage locations and add assign managers.</p>
+            <p className="body-text text-muted-text">Manage locations and assign managers.</p>
           </div>
 
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button size="default" className="shadow-lg shadow-primary/20 font-medium h-11 px-5 text-[14px] gap-2 active:scale-95 transition-all">
+              <Button size="default" className="h-9 px-4 font-medium text-[13px] gap-2">
                 <Plus className="mr-2 h-4 w-4" /> Add Location
               </Button>
             </DialogTrigger>
@@ -346,7 +358,7 @@ export default function AdminLocationsPage() {
                 </div>
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="city" className="text-body font-normal">City</Label>
-                  <Input value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} required placeholder="Megacity" className="text-body" />
+                  <Input value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} required placeholder="e.g. Bengaluru" className="text-body" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="flex flex-col gap-2">

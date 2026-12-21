@@ -285,7 +285,7 @@ export default function AuditorSettingsPage() {
               {/* Avatar upload */}
               <div className="flex flex-col sm:flex-row items-center gap-6 pb-2">
                 <div className="relative group">
-                  <Avatar className="h-24 w-24 rounded-full border-4 border-background shadow-xl ring-1 border-border/50">
+                  <Avatar className="h-24 w-24 rounded-full border-2 border-border/50 shadow-sm">
                     <AvatarImage src={userDoc?.photoUrl} className="object-cover" />
                     <AvatarFallback className="bg-primary/5 text-primary text-2xl font-semibold">
                       {userDoc?.name?.charAt(0) || <User2 className="h-8 w-8" />}
@@ -390,31 +390,31 @@ export default function AuditorSettingsPage() {
             </CardHeader>
             <CardContent className="p-8 space-y-6">
               <div className="grid gap-2">
-                <Label className="text-[12px] font-semibold text-muted-text uppercase tracking-wider">Current Password</Label>
+                <Label className="text-[12px] font-medium text-muted-text">Current password</Label>
                 <Input 
                   type="password" 
                   value={passwordForm.currentPassword} 
                   onChange={e => setPasswordForm(p => ({ ...p, currentPassword: e.target.value }))} 
-                  className="h-11 bg-background border-border/50 rounded-xl"
+                  className="h-9 bg-background border-border rounded-[8px]"
                 />
               </div>
               <div className="grid gap-2">
-                <Label className="text-[12px] font-semibold text-muted-text uppercase tracking-wider">New Password</Label>
+                <Label className="text-[12px] font-medium text-muted-text">New password</Label>
                 <Input 
                   type="password" 
                   placeholder="Minimum 8 characters"
                   value={passwordForm.newPassword} 
                   onChange={e => setPasswordForm(p => ({ ...p, newPassword: e.target.value }))} 
-                  className="h-11 bg-background border-border/50 rounded-xl"
+                  className="h-9 bg-background border-border rounded-[8px]"
                 />
               </div>
               <div className="grid gap-2">
-                <Label className="text-[12px] font-semibold text-muted-text uppercase tracking-wider">Confirm New Password</Label>
+                <Label className="text-[12px] font-medium text-muted-text">Confirm new password</Label>
                 <Input 
                   type="password" 
                   value={passwordForm.confirmPassword} 
                   onChange={e => setPasswordForm(p => ({ ...p, confirmPassword: e.target.value }))} 
-                  className="h-11 bg-background border-border/50 rounded-xl"
+                  className="h-9 bg-background border-border rounded-[8px]"
                 />
               </div>
               {passwordForm.newPassword && passwordForm.newPassword !== passwordForm.confirmPassword && (
@@ -446,11 +446,11 @@ export default function AuditorSettingsPage() {
 
       {/* Crop Modal */}
       <Dialog open={cropModalOpen} onOpenChange={setCropModalOpen}>
-        <DialogContent className="sm:max-w-[425px] rounded-2xl">
+        <DialogContent className="sm:max-w-[425px] rounded-[10px]">
           <DialogHeader>
             <DialogTitle className="text-[16px] font-semibold">Crop Profile Photo</DialogTitle>
           </DialogHeader>
-          <div className="relative h-72 w-full bg-black/5 rounded-2xl overflow-hidden my-4">
+          <div className="relative h-72 w-full bg-black/5 rounded-[10px] overflow-hidden my-4">
             {imageToCrop && (
               <Cropper
                 image={imageToCrop}

@@ -61,11 +61,10 @@ export async function GET(request: Request) {
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
     const thirtyDaysAgoTimestamp = Timestamp.fromDate(thirtyDaysAgo);
 
-    // 3. Find audit responses older than 30 days that still have an active photoUrl
-    // Querying in batches to keep reads & memory light
+    // 3. Find audit responses older than 30 days that still have active media
     const responsesSnap = await adminDb
       .collection('auditResponses')
-      .where('createdAt', '<', thirtyDaysAgoTimestamp)
+      .where('submittedAt', '<', thirtyDaysAgoTimestamp)
       .limit(100)
       .get();
 
@@ -74,28 +73,30 @@ export async function GET(request: Request) {
     for (const doc of responsesSnap.docs) {
       const data = doc.data();
       const orgId = data.organizationId;
-      const photoUrl = data.photoUrl;
+      const urls: string[] = Array.isArray(data.photoUrls)
+        ? data.photoUrls.filter((u: unknown): u is string => typeof u === 'string' && u.length > 0)
+        : (typeof data.photoUrl === 'string' && data.photoUrl ? [data.photoUrl] : []);
 
       // Only purge media for Free Plan tenants
-      if (orgId && freeOrgIds.has(orgId) && photoUrl && typeof photoUrl === 'string') {
-        const publicId = extractPublicId(photoUrl);
-
-        if (publicId) {
-          try {
-            await cloudinary.uploader.destroy(publicId);
-          } catch (destroyErr) {
-            console.error(`[media-cleanup] Failed to destroy Cloudinary asset ${publicId}:`, destroyErr);
+      if (orgId && freeOrgIds.has(orgId) && urls.length > 0 && !data.photoExpired) {
+        for (const url of urls) {
+          const publicId = extractPublicId(url);
+          if (publicId) {
+            try {
+              await cloudinary.uploader.destroy(publicId);
+            } catch (destroyErr) {
+              console.error(`[media-cleanup] Failed to destroy Cloudinary asset ${publicId}:`, destroyErr);
+            }
           }
+          deletedPhotosCount++;
         }
 
-        // Update document: set photoUrl to null, mark as expired
         await doc.ref.update({
+          photoUrls: [],
           photoUrl: null,
           photoExpired: true,
           photoDeletedAt: FieldValue.serverTimestamp(),
         });
-
-        deletedPhotosCount++;
       }
     }
 

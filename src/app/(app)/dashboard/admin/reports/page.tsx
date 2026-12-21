@@ -62,81 +62,72 @@ export default function AdminReportsPage() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const [selectedLocation, setSelectedLocation] = useState<string>('all');
-  const [dateRange, setDateRange] = useState<{ start: Date | null, end: Date | null }>({
-    start: null,
-    end: null
-  });
-
-  // No longer needed
 
   useEffect(() => {
     if (!isSynced || !orgId) return;
-    async function fetchInitialData() {
+    let cancelled = false;
+    async function fetchLocations() {
       try {
-        console.log('Admin Reports - Fetching locations for org:', orgId);
         const locationsSnap = await getDocs(query(
           collection(db, 'locations'),
           where('organizationId', '==', orgId)
         ));
-        console.log('Admin Reports - Locations found:', locationsSnap.size);
-        setLocations(locationsSnap.docs.map(d => ({ id: d.id, name: d.data().name })));
-
-        await fetchReports();
+        if (!cancelled) {
+          setLocations(locationsSnap.docs.map(d => ({ id: d.id, name: d.data().name })));
+        }
       } catch (error) {
-        console.error('Error fetching data:', error);
-      } finally {
-        setLoading(false);
+        console.error('Error fetching locations:', error);
       }
     }
-    if (orgId) {
-      fetchInitialData();
-    }
+    fetchLocations();
+    return () => { cancelled = true; };
   }, [orgId, isSynced]);
 
-  async function fetchReports() {
-    setLoading(true);
-    try {
-      if (!orgId) return;
+  useEffect(() => {
+    if (!isSynced || !orgId) return;
+    let cancelled = false;
+    async function fetchReports() {
+      setLoading(true);
+      try {
+        const q = query(
+          collection(db, 'audits'),
+          where('organizationId', '==', orgId),
+          where('status', '==', 'completed'),
+          orderBy('completedAt', 'desc')
+        );
 
-      console.log('Admin Reports - Fetching completed audits for org:', orgId);
-      let q = query(
-        collection(db, 'audits'),
-        where('organizationId', '==', orgId),
-        where('status', '==', 'completed'),
-        orderBy('completedAt', 'desc')
-      );
+        const snap = await getDocs(q);
+        let fetched = snap.docs.map(d => ({ id: d.id, ...d.data() } as any));
 
-      const snap = await getDocs(q);
-      console.log('Admin Reports - Audit reports found:', snap.size);
-      let fetched = snap.docs.map(d => ({ id: d.id, ...d.data() } as any));
+        if (selectedLocation !== 'all') {
+          fetched = fetched.filter(r => r.locationId === selectedLocation);
+        }
 
-      if (selectedLocation !== 'all') {
-        fetched = fetched.filter(r => r.locationId === selectedLocation);
+        if (!cancelled) {
+          setReports(fetched);
+        }
+      } catch (error) {
+        console.error('Error fetching reports:', error);
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
-
-      setReports(fetched);
-    } catch (error) {
-      console.error('Error fetching reports:', error);
-    } finally {
-      setLoading(false);
     }
-  }
+    fetchReports();
+    return () => { cancelled = true; };
+  }, [orgId, selectedLocation, isSynced]);
 
   const filteredReports = reports.filter((r) =>
     r.templateTitle?.toLowerCase().includes(searchQuery.toLowerCase()) ||
     r.locationName?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  useEffect(() => {
-    if (!isSynced) return;
-    fetchReports();
-  }, [selectedLocation, isSynced]);
-
   if (loading) {
     return (
       <DashboardShell role="admin">
         <div className="dashboard-page-container">
-          <div className="page-header-section mb-6">
+          <div className="page-header-section">
             <Skeleton className="h-8 w-64" />
             <Skeleton className="h-4 w-96 mt-2" />
           </div>
@@ -152,7 +143,7 @@ export default function AdminReportsPage() {
   return (
     <DashboardShell role="admin">
       <div className="dashboard-page-container">
-        <div className="page-header-section mb-6">
+        <div className="page-header-section">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-col gap-2">
               <h1 className="page-heading">Reports</h1>
@@ -165,8 +156,8 @@ export default function AdminReportsPage() {
           <div className="relative flex-1 group">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text group-focus-within:text-primary transition-colors" />
             <Input
-              placeholder="Search..."
-              className="pl-9 h-11 text-body font-normal bg-background border border-border/50 text-[#6b7280] placeholder:text-[#6b7280]/70"
+              placeholder="Search reports by template or location..."
+              className="pl-9 h-9 text-[13px] font-normal bg-background border border-border text-foreground placeholder:text-muted-foreground max-w-md"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -176,15 +167,15 @@ export default function AdminReportsPage() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className={cn(
-                  "h-11 px-4 gap-2 font-medium text-xs border-border/50",
-                  selectedLocation !== 'all' ? "text-primary border-primary/20 bg-primary/5" : "text-[#6b7280]"
+                  "h-9 px-3.5 gap-2 font-medium text-[13px] border-border",
+                  selectedLocation !== 'all' ? "text-primary border-primary/30 bg-primary/5" : "text-muted-text"
                 )}>
                   <Filter className="h-4 w-4" />
                   {selectedLocation === 'all' ? 'Filters' : locations.find(l => l.id === selectedLocation)?.name}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel className="text-xs font-normal text-muted-text/50 px-2 py-1.5">Filter by location</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-[12px] font-normal text-muted-foreground px-2 py-1.5">Filter by location</DropdownMenuLabel>
                 <DropdownMenuRadioGroup value={selectedLocation} onValueChange={setSelectedLocation}>
                   <DropdownMenuRadioItem value="all" className="text-body cursor-pointer">
                     All locations
@@ -218,12 +209,12 @@ export default function AdminReportsPage() {
             <TableBody>
               {filteredReports.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="standard-table-cell py-24 text-center bg-muted/5">
-                    <div className="flex flex-col items-center gap-4">
-                      <div className="bg-muted/10 p-4 rounded-full">
-                        <FileText className="h-8 w-8 opacity-20" />
-                      </div>
-                      <p className="page-heading opacity-40">No matching reports found.</p>
+                  <TableCell colSpan={5} className="standard-table-cell py-16 text-center">
+                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                      <FileText className="h-7 w-7 opacity-40" />
+                      <p className="text-[13px]">
+                        {reports.length === 0 ? 'No completed audit reports yet.' : 'No matching reports found.'}
+                      </p>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -250,12 +241,22 @@ export default function AdminReportsPage() {
                     </TableCell>
                     <TableCell className="standard-table-cell text-right">
                       {(() => {
-                        const scoreVal = report.finalScore ?? report.scorePercentage ?? 0;
+                        const scoreVal = typeof report.finalScore === 'number'
+                          ? report.finalScore
+                          : (typeof report.scorePercentage === 'number' ? report.scorePercentage : null);
+                        if (scoreVal === null) {
+                          return (
+                            <Link href={`/dashboard/admin/reports/${report.id}`} className="block">
+                              <span className="text-[13px] font-medium text-muted-foreground tabular-nums">—</span>
+                            </Link>
+                          );
+                        }
+                        const isCrit = Boolean(report.hasCriticalFailure);
                         return (
                           <Link href={`/dashboard/admin/reports/${report.id}`} className="block">
                             <span className={cn(
                               "text-[13px] font-medium tabular-nums",
-                              scoreVal < 70 ? "text-destructive" : scoreVal >= 90 ? "text-success" : "text-primary"
+                              isCrit || scoreVal < 70 ? "text-destructive" : scoreVal >= 85 ? "text-success" : "text-primary"
                             )}>
                               {scoreVal}%
                             </span>
@@ -264,7 +265,7 @@ export default function AdminReportsPage() {
                       })()}
                     </TableCell>
                     <TableCell className="px-4 py-3 text-right">
-                      <Link href={`/dashboard/admin/reports/${report.id}`} className="flex items-center justify-end text-muted-text/30 group-hover:text-primary group-hover:translate-x-1 transition-all">
+                      <Link href={`/dashboard/admin/reports/${report.id}`} className="flex items-center justify-end text-muted-foreground group-hover:text-primary transition-colors">
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     </TableCell>

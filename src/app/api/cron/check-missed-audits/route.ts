@@ -30,43 +30,75 @@ export async function GET(request: Request) {
     const missedAuditsSnap = await missedAuditsQuery.get();
     summary.auditsProcessed = missedAuditsSnap.size;
 
+    // Cache org notification settings so we only read once per org
+    const orgSettingsCache = new Map<string, { missedAuditAlert: boolean; correctiveOverdueAlert: boolean }>();
+    const getOrgNotifSettings = async (orgId: string) => {
+      if (!orgId) return { missedAuditAlert: true, correctiveOverdueAlert: true };
+      const cached = orgSettingsCache.get(orgId);
+      if (cached) return cached;
+      try {
+        const snap = await adminDb.collection('organizations').doc(orgId).get();
+        const ns = snap.data()?.notificationSettings || {};
+        const result = {
+          missedAuditAlert: ns.missedAuditAlert !== false,
+          correctiveOverdueAlert: ns.correctiveOverdueAlert !== false,
+        };
+        orgSettingsCache.set(orgId, result);
+        return result;
+      } catch {
+        const fallback = { missedAuditAlert: true, correctiveOverdueAlert: true };
+        orgSettingsCache.set(orgId, fallback);
+        return fallback;
+      }
+    };
+
     for (const doc of missedAuditsSnap.docs) {
-      const audit = doc.data();
-      const auditId = doc.id;
+      try {
+        const audit = doc.data();
+        const auditId = doc.id;
 
-      // Update audit status
-      await doc.ref.update({
-        status: 'missed',
-        updatedAt: FieldValue.serverTimestamp()
-      });
-      summary.missedAudits++;
-
-      // Notify Manager & Admin
-      // Fetch all admins for this organization
-      const adminsSnap = await adminDb.collection('users')
-        .where('organizationId', '==', audit.organizationId)
-        .where('role', '==', 'ADMIN')
-        .get();
-      
-      const adminIds = adminsSnap.docs.map(d => d.id);
-      const recipientIds = new Set([audit.assignedManagerId, ...adminIds]);
-
-      for (const recipientId of Array.from(recipientIds)) {
-        if (!recipientId) continue;
-        const recipientDoc = await adminDb.collection('users').doc(recipientId).get();
-        const recipientRole = (recipientDoc.data()?.role || 'manager').toLowerCase();
-
-        await adminDb.collection('notifications').add({
-          organizationId: audit.organizationId,
-          recipientId,
-          recipientRole,
-          type: 'audit_missed',
-          title: `Audit Missed: ${audit.templateTitle}`,
-          message: `The audit for ${audit.locationName} has passed its deadline and is now marked as missed.`,
-          relatedId: auditId,
-          isRead: false,
-          createdAt: FieldValue.serverTimestamp()
+        // Update audit status
+        await doc.ref.update({
+          status: 'missed',
+          updatedAt: FieldValue.serverTimestamp()
         });
+        summary.missedAudits++;
+
+        const settings = await getOrgNotifSettings(audit.organizationId);
+        if (!settings.missedAuditAlert) continue;
+
+        // Notify Manager, Assigned Auditor & Admins
+        const adminsSnap = await adminDb.collection('users')
+          .where('organizationId', '==', audit.organizationId)
+          .where('role', '==', 'ADMIN')
+          .get();
+
+        const adminIds = adminsSnap.docs.map(d => d.id);
+        const recipientIds = new Set<string>([
+          ...(audit.assignedManagerId ? [audit.assignedManagerId] : []),
+          ...(audit.assignedAuditorId ? [audit.assignedAuditorId] : []),
+          ...adminIds,
+        ]);
+
+        for (const recipientId of Array.from(recipientIds)) {
+          if (!recipientId) continue;
+          const recipientDoc = await adminDb.collection('users').doc(recipientId).get();
+          const recipientRole = (recipientDoc.data()?.role || 'manager').toLowerCase();
+
+          await adminDb.collection('notifications').add({
+            organizationId: audit.organizationId,
+            recipientId,
+            recipientRole,
+            type: 'audit_missed',
+            title: `Audit Missed: ${audit.templateTitle || 'Inspection'}`,
+            message: `The audit for ${audit.locationName || 'location'} has passed its deadline and is now marked as missed.`,
+            relatedId: auditId,
+            isRead: false,
+            createdAt: FieldValue.serverTimestamp()
+          });
+        }
+      } catch (itemErr) {
+        console.error('[check-missed-audits] Error processing missed audit:', doc.id, itemErr);
       }
     }
 
@@ -82,30 +114,34 @@ export async function GET(request: Request) {
     const caSnap = await caReminderQuery.get();
 
     for (const doc of caSnap.docs) {
-      const ca = doc.data();
-      // Only send if we haven't sent a deadline reminder
-      if (ca.reminderSent === true) {
-        continue;
+      try {
+        const ca = doc.data();
+        if (ca.reminderSent === true || !ca.assignedManagerId) {
+          continue;
+        }
+
+        const settings = await getOrgNotifSettings(ca.organizationId);
+        if (!settings.correctiveOverdueAlert) continue;
+
+        await adminDb.collection('notifications').add({
+          organizationId: ca.organizationId,
+          recipientId: ca.assignedManagerId,
+          recipientRole: 'manager',
+          type: 'corrective_action',
+          title: 'Corrective Action Due Soon',
+          message: `${ca.questionText || 'Task'} at ${ca.locationName || 'location'} is due in less than 6 hours.`,
+          relatedId: ca.auditId || doc.id,
+          isRead: false,
+          createdAt: FieldValue.serverTimestamp()
+        });
+
+        await doc.ref.update({
+          reminderSent: true
+        });
+        summary.caRemindersSent++;
+      } catch (itemErr) {
+        console.error('[check-missed-audits] Error sending CA reminder:', doc.id, itemErr);
       }
-
-      // Notify Manager
-      await adminDb.collection('notifications').add({
-        organizationId: ca.organizationId,
-        recipientId: ca.assignedManagerId,
-        recipientRole: 'manager',
-        type: 'corrective_action',
-        title: 'Corrective Action Due Soon',
-        message: `${ca.questionText} at ${ca.locationName} is due in less than 6 hours.`,
-        relatedId: ca.auditId,
-        isRead: false,
-        createdAt: FieldValue.serverTimestamp()
-      });
-
-      // Mark as reminded
-      await doc.ref.update({
-        reminderSent: true
-      });
-      summary.caRemindersSent++;
     }
 
     return NextResponse.json({

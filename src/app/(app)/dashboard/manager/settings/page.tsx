@@ -341,7 +341,7 @@ export default function ManagerSettingsPage() {
                   </div>
                 </CardContent>
                 <CardFooter className="bg-muted/5 border-t border-border/30 py-3 px-6 justify-end">
-                  <Button onClick={updateProfile} disabled={updating === 'profile'} className="h-9 px-4 gap-2 text-[13px] shadow-sm">
+                  <Button onClick={updateProfile} disabled={updating === 'profile'} className="h-9 px-4 gap-2 text-[13px]">
                     {updating === 'profile' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : saveSuccess === 'profile' ? <Check className="h-3.5 w-3.5" /> : null}
                     {saveSuccess === 'profile' ? 'Saved!' : 'Save Changes'}
                   </Button>
@@ -358,24 +358,24 @@ export default function ManagerSettingsPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid gap-1.5">
-                    <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Current Password</Label>
+                    <Label className="text-[12px] font-medium text-muted-text">Current password</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text/50" />
-                      <Input type="password" value={passwordForm.currentPassword} onChange={e => setPasswordForm(p => ({ ...p, currentPassword: e.target.value }))} className="h-10 pl-9 shadow-sm" />
+                      <Input type="password" value={passwordForm.currentPassword} onChange={e => setPasswordForm(p => ({ ...p, currentPassword: e.target.value }))} className="h-9 pl-9" />
                     </div>
                   </div>
                   <div className="grid gap-1.5">
-                    <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">New Password</Label>
+                    <Label className="text-[12px] font-medium text-muted-text">New password</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text/50" />
-                      <Input type="password" value={passwordForm.newPassword} onChange={e => setPasswordForm(p => ({ ...p, newPassword: e.target.value }))} className="h-10 pl-9 shadow-sm" />
+                      <Input type="password" value={passwordForm.newPassword} onChange={e => setPasswordForm(p => ({ ...p, newPassword: e.target.value }))} className="h-9 pl-9" />
                     </div>
                   </div>
                   <div className="grid gap-1.5">
-                    <Label className="text-[11px] font-semibold text-muted-text uppercase tracking-wider">Confirm Password</Label>
+                    <Label className="text-[12px] font-medium text-muted-text">Confirm password</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text/50" />
-                      <Input type="password" value={passwordForm.confirmPassword} onChange={e => setPasswordForm(p => ({ ...p, confirmPassword: e.target.value }))} className="h-10 pl-9 shadow-sm" />
+                      <Input type="password" value={passwordForm.confirmPassword} onChange={e => setPasswordForm(p => ({ ...p, confirmPassword: e.target.value }))} className="h-9 pl-9" />
                     </div>
                   </div>
                   {passwordForm.newPassword && passwordForm.newPassword !== passwordForm.confirmPassword && (
@@ -390,7 +390,7 @@ export default function ManagerSettingsPage() {
                     onClick={updatePasswordFlow}
                     variant="outline"
                     disabled={updating === 'password' || !passwordForm.newPassword || passwordForm.newPassword !== passwordForm.confirmPassword}
-                    className="h-9 px-4 gap-2 text-[13px] shadow-sm"
+                    className="h-9 px-4 gap-2 text-[13px]"
                   >
                     {updating === 'password' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : saveSuccess === 'password' ? <Check className="h-3.5 w-3.5 text-success" /> : <Lock className="h-3.5 w-3.5" />}
                     {saveSuccess === 'password' ? 'Updated!' : 'Update Password'}

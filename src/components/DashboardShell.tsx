@@ -41,11 +41,25 @@ import {
   Menu,
   X,
   Bell,
+  WifiOff,
+  RefreshCw,
+  AlertTriangle,
 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/app-ui/alert-dialog';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/app-ui/button';
 import NotificationBell from './NotificationBell';
 import { useAuthSync } from './AuthProvider';
+import { useOfflineSync } from './OfflineSyncProvider';
 import PlanBadge from './PlanBadge';
 
 interface DashboardShellProps {
@@ -61,7 +75,6 @@ const NAV_ITEMS = {
     { title: 'Templates', icon: FileText, href: '/dashboard/admin/templates' },
     { title: 'Audits', icon: CheckSquare, href: '/dashboard/admin/audits' },
     { title: 'Reports', icon: BarChart, href: '/dashboard/admin/reports' },
-    { title: 'Flashmob', icon: Video, href: '/dashboard/admin/flashmob' },
   ],
   manager: [
     { title: 'Overview', icon: LayoutDashboard, href: '/dashboard/manager' },
@@ -74,7 +87,6 @@ const NAV_ITEMS = {
   auditor: [
     { title: 'My audits', icon: CheckSquare, href: '/dashboard/auditor' },
     { title: 'History', icon: HistoryIcon, href: '/dashboard/auditor/history' },
-    { title: 'Flashmob', icon: Video, href: '/dashboard/auditor/flashmob' },
   ],
 };
 
@@ -87,9 +99,33 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [userState, setUserState] = useState<{ name: string; email: string; photoUrl?: string } | null>(null);
-  const [hasFlashmobAccess, setHasFlashmobAccess] = useState(false);
   const { isSynced, uid } = useAuthSync();
+  const { isOnline, summary, triggerSync } = useOfflineSync();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showLogoutWarning, setShowLogoutWarning] = useState(false);
+
+  // Set clean per-route browser tab titles inside the dashboard
+  useEffect(() => {
+    if (!pathname) return;
+    const segments = pathname.split('/').filter(Boolean); // ['dashboard', role, section?, ...]
+    const section = segments[2] || 'overview';
+    const titleMap: Record<string, string> = {
+      overview: 'Overview',
+      users: 'Users',
+      locations: 'Locations',
+      templates: 'Templates',
+      audits: 'Audits',
+      reports: 'Reports',
+      'corrective-actions': 'Corrective Actions',
+      calendar: 'Calendar',
+      auditors: 'Auditors',
+      history: 'Audit History',
+      settings: 'Settings',
+      flashmob: 'Flashmob',
+    };
+    const label = titleMap[section] || section.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    document.title = `${label} | Audiment`;
+  }, [pathname]);
 
   useEffect(() => {
     if (!isSynced || !uid) return;
@@ -105,7 +141,6 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
           return;
         }
         setUserState(prev => prev ? { ...prev, ...uData } : { name: uData.name, email: uData.email, photoUrl: uData.photoUrl });
-        if (role === 'auditor') setHasFlashmobAccess(uData.isFlashmobEnabled === true);
       }
     }, (err: any) => {
       if (err.name === 'AbortError') return;
@@ -115,15 +150,98 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
     return () => { if (unsubUser) unsubUser(); };
   }, [role, isSynced, uid]);
 
-  async function handleLogout() {
+  const hasPendingOfflineWork =
+    role === 'auditor' &&
+    (summary.pendingAuditsCount > 0 ||
+      summary.pendingPhotosCount > 0 ||
+      summary.draftWithChangesCount > 0);
+
+  async function performLogout() {
     await logoutUser();
     router.push('/login');
   }
 
-  const baseNav = NAV_ITEMS[role] ?? [];
-  const navItems = role === 'auditor'
-    ? baseNav.filter(item => item.href !== '/dashboard/auditor/flashmob' || hasFlashmobAccess)
-    : baseNav;
+  async function handleLogout() {
+    if (hasPendingOfflineWork) {
+      setShowLogoutWarning(true);
+      return;
+    }
+    await performLogout();
+  }
+
+  const showSyncBanner =
+    role === 'auditor' &&
+    (!isOnline ||
+      summary.isSyncing ||
+      summary.pendingAuditsCount > 0 ||
+      summary.pendingPhotosCount > 0 ||
+      summary.errorCount > 0);
+
+  const renderSyncBanner = () => {
+    if (!showSyncBanner) return null;
+
+    if (!isOnline) {
+      return (
+        <div className="border-b border-warning/30 bg-warning/10 px-4 py-2 text-xs flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-warning font-medium min-w-0">
+            <WifiOff className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">
+              You&apos;re offline — audit changes and photos are saved on this device
+              {summary.pendingAuditsCount > 0 || summary.pendingPhotosCount > 0
+                ? ` (${summary.pendingAuditsCount} audit${summary.pendingAuditsCount === 1 ? '' : 's'}, ${summary.pendingPhotosCount} photo${summary.pendingPhotosCount === 1 ? '' : 's'} queued)`
+                : ''}.
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    if (summary.errorCount > 0 && !summary.isSyncing) {
+      return (
+        <div className="border-b border-destructive/30 bg-destructive/10 px-4 py-2 text-xs flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-destructive font-medium min-w-0">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">
+              Sync paused: {summary.lastError || 'Some items could not be uploaded.'}
+            </span>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            className="h-7 px-2.5 text-[11px] border-destructive/30 text-destructive hover:bg-destructive/10 shrink-0"
+            onClick={() => triggerSync({ includeHardErrors: true })}
+          >
+            Retry sync
+          </Button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="border-b border-primary/20 bg-primary/5 px-4 py-2 text-xs flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-primary font-medium min-w-0">
+          <RefreshCw className={cn("h-3.5 w-3.5 shrink-0", summary.isSyncing && "animate-spin")} />
+          <span className="truncate">
+            {summary.isSyncing
+              ? `Syncing offline work (${summary.pendingAuditsCount} audit${summary.pendingAuditsCount === 1 ? '' : 's'}, ${summary.pendingPhotosCount} photo${summary.pendingPhotosCount === 1 ? '' : 's'})…`
+              : `${summary.pendingAuditsCount} audit${summary.pendingAuditsCount === 1 ? '' : 's'} & ${summary.pendingPhotosCount} photo${summary.pendingPhotosCount === 1 ? '' : 's'} waiting to sync`}
+          </span>
+        </div>
+        {!summary.isSyncing && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="h-7 px-2.5 text-[11px] border-primary/30 text-primary hover:bg-primary/10 shrink-0"
+            onClick={() => triggerSync({ includeHardErrors: true })}
+          >
+            Sync now
+          </Button>
+        )}
+      </div>
+    );
+  };
+
+  const navItems = NAV_ITEMS[role] ?? [];
 
   // Bottom nav items for mobile (limit to 5 total)
   const mobileNavItems = [...navItems.slice(0, 4), ...EXTRA_NAV_ITEMS];
@@ -133,36 +251,49 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
       {/* ── Desktop layout (sidebar) ─────────────────────── */}
       <div className="hidden md:flex h-screen w-full overflow-hidden">
         <SidebarProvider>
-          <Sidebar collapsible="none" className="border-r border-border/80 shrink-0">
-            <SidebarHeader className="h-20 flex flex-row items-center justify-center">
-              <span className="font-semibold tracking-tighter text-heading leading-none" style={{ fontSize: '22px' }}>
-                Audiment
-              </span>
+          <Sidebar collapsible="none" className="border-r border-border shrink-0 bg-sidebar">
+            <SidebarHeader className="h-16 px-5 py-0 flex flex-row items-center justify-center">
+              <Image
+                src="/logos/audiment.svg"
+                alt="Audiment"
+                width={112}
+                height={32}
+                className="h-[30px] w-auto -mt-[2px] dark:hidden"
+                priority
+              />
+              <Image
+                src="/logos/audiment-white.svg"
+                alt="Audiment"
+                width={112}
+                height={32}
+                className="h-[30px] w-auto -mt-[2px] hidden dark:block"
+                priority
+              />
             </SidebarHeader>
 
-            <SidebarContent className="px-3">
+            <SidebarContent className="px-3 pt-3">
               <SidebarMenu className="gap-0.5">
                 {navItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === item.href}
-                      className="h-10 text-muted-text hover:bg-accent hover:text-accent-foreground data-[active=true]:bg-primary/5 data-[active=true]:text-primary data-[active=true]:font-medium transition-all duration-150 px-3 rounded-lg active:scale-[0.985]"
+                      className="h-9 text-muted-foreground hover:bg-muted/80 hover:text-heading data-[active=true]:bg-muted data-[active=true]:text-heading data-[active=true]:font-medium transition-colors duration-100 px-2.5 rounded-md"
                     >
-                      <Link href={item.href} className="flex items-center gap-3 w-full">
+                      <Link href={item.href} className="flex items-center gap-2.5 w-full">
                         <item.icon className="h-4 w-4 shrink-0" />
-                        <span className="text-[13px] font-normal tracking-tight text-body">{item.title}</span>
+                        <span className="text-[13px] tracking-[-0.005em]">{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
-              <div className="mt-auto">
-                <NotificationBell variant="sidebar-card" userRole={role} />
+              <div className="mt-auto pt-2 pb-1">
+                <NotificationBell variant="sidebar-item" userRole={role} />
               </div>
             </SidebarContent>
 
-            <SidebarFooter className="border-t border-border/80 p-3 bg-muted/5 space-y-1.5">
+            <SidebarFooter className="border-t border-border/60 p-3 space-y-2">
               <div className="w-full flex items-center justify-center">
                 <PlanBadge />
               </div>
@@ -233,7 +364,8 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
             </SidebarFooter>
           </Sidebar>
 
-          <SidebarInset className="flex flex-col flex-1 h-screen overflow-hidden bg-background">
+          <SidebarInset className="flex flex-col flex-1 h-screen overflow-hidden bg-[#FAFAFA] dark:bg-background">
+            {renderSyncBanner()}
             <div className="flex-1 overflow-auto">
               <div className="mx-auto w-full max-w-[1440px] h-full">
                 {children}
@@ -309,6 +441,7 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
 
         {/* Scrollable content */}
         <main className="flex-1 overflow-y-auto pb-[calc(5rem+env(safe-area-inset-bottom,0px))]">
+          {renderSyncBanner()}
           {children}
         </main>
 
@@ -320,9 +453,9 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
             if (item.component) {
               const Comp = item.component;
               return (
-                <div key={item.title} className="flex flex-col items-center justify-center gap-1 flex-1 h-full rounded-xl transition-all duration-150 active:scale-95 text-muted-text/60">
-                  <div className="h-10 w-12 flex items-center justify-center">
-                    <Comp variant="sidebar-item" userRole={role} />
+                <div key={item.title} className="flex flex-col items-center justify-center gap-0.5 flex-1 h-full rounded-xl transition-all duration-150 active:scale-95 text-muted-text/60">
+                  <div className="h-8 w-8 flex items-center justify-center">
+                    <Comp variant="default" userRole={role} />
                   </div>
                   <span className="text-[10px] font-medium leading-none">{item.title}</span>
                 </div>
@@ -355,6 +488,41 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
           })}
         </nav>
       </div>
+
+      {/* Unsynced Offline Work Logout Guard */}
+      <AlertDialog open={showLogoutWarning} onOpenChange={setShowLogoutWarning}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2 text-heading">
+              <AlertTriangle className="h-5 w-5 text-warning" /> Unsynced Audit Work
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-body">
+              You have {summary.pendingAuditsCount} queued audit{summary.pendingAuditsCount === 1 ? '' : 's'} and {summary.pendingPhotosCount} queued photo{summary.pendingPhotosCount === 1 ? '' : 's'} saved on this device that haven&apos;t uploaded yet. Logging out now will delay syncing until you sign back in on this device.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="gap-2 sm:gap-0">
+            <AlertDialogCancel
+              onClick={() => {
+                if (isOnline) {
+                  triggerSync({ includeHardErrors: true });
+                }
+              }}
+              className="h-10 text-[13px]"
+            >
+              {isOnline ? 'Stay & Sync' : 'Stay Logged In'}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                setShowLogoutWarning(false);
+                performLogout();
+              }}
+              className="bg-destructive hover:bg-destructive/90 text-destructive-foreground h-10 text-[13px]"
+            >
+              Log Out Anyway
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

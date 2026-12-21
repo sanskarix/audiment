@@ -15,14 +15,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/app-ui/switch';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/app-ui/dropdown-menu';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/app-ui/alert-dialog';
-import { MoreHorizontal, Pencil, Trash2, Mail, UserPlus, Search, Filter } from 'lucide-react';
+import { MoreHorizontal, Pencil, Trash2, Mail, UserPlus, Search, Filter, Eye, EyeOff } from 'lucide-react';
 import { Card, CardContent } from '@/components/app-ui/card';
 import { cn } from '@/lib/utils';
 import React from 'react';
 import { useAuthSync } from '@/components/AuthProvider';
+import { DEPARTMENT_OPTIONS, getDepartmentLabel } from '@/lib/departments';
 
 // Memoized Form Components to prevent lag
 const UserFormFields = React.memo(({ formData, setFormData, activeManagers, isEdit = false, selectedUser = null, handleResetPassword = null }: any) => {
+  const [showTempPassword, setShowTempPassword] = useState(false);
   return (
     <div className="space-y-4 py-4 transition-opacity duration-150">
       <div className="flex flex-col gap-2">
@@ -51,14 +53,26 @@ const UserFormFields = React.memo(({ formData, setFormData, activeManagers, isEd
           </div>
           <div className="space-y-2">
             <Label htmlFor="password" className="text-body font-normal">Temporary Password</Label>
-            <Input 
-              type="password" 
-              value={formData.password} 
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })} 
-              required 
-              minLength={6} 
-              className="text-body" 
-            />
+            <div className="relative">
+              <Input 
+                type={showTempPassword ? 'text' : 'password'} 
+                value={formData.password} 
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })} 
+                required 
+                minLength={6} 
+                placeholder="At least 6 characters"
+                className="text-body pr-10" 
+              />
+              <button
+                type="button"
+                onClick={() => setShowTempPassword((v) => !v)}
+                aria-label={showTempPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-text hover:text-heading transition-colors cursor-pointer"
+              >
+                {showTempPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            <p className="text-[11px] text-muted-text">Minimum 6 characters. Users can change this later in Settings.</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="role" className="text-body font-normal">Role</Label>
@@ -71,6 +85,43 @@ const UserFormFields = React.memo(({ formData, setFormData, activeManagers, isEd
             </Select>
           </div>
         </>
+      )}
+
+      {(formData.role === 'MANAGER' || (isEdit && selectedUser?.role === 'MANAGER')) && (
+        <div className="space-y-2">
+          <Label className="text-body font-normal">
+            Departments <span className="text-muted-text text-xs">(optional)</span>
+          </Label>
+          <p className="text-[11px] text-muted-text leading-snug">
+            Auto-routes failed tasks from matching checklists. Leave empty if they handle all.
+          </p>
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {DEPARTMENT_OPTIONS.filter((opt) => opt.value !== 'custom').map((opt) => {
+              const current: string[] = Array.isArray(formData.departments) ? formData.departments : [];
+              const selected = current.includes(opt.value);
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => {
+                    const next = selected
+                      ? current.filter((d) => d !== opt.value)
+                      : [...current, opt.value];
+                    setFormData({ ...formData, departments: next });
+                  }}
+                  className={cn(
+                    'rounded-full px-2.5 py-1 text-[11px] font-medium border transition-colors',
+                    selected
+                      ? 'bg-primary text-primary-foreground border-primary'
+                      : 'bg-background text-muted-text border-border/60 hover:border-primary/40 hover:text-foreground'
+                  )}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       )}
 
       {(formData.role === 'AUDITOR' || (isEdit && selectedUser?.role === 'AUDITOR')) && (
@@ -88,19 +139,6 @@ const UserFormFields = React.memo(({ formData, setFormData, activeManagers, isEd
               </SelectContent>
             </Select>
           </div>
-          
-          {isEdit && (
-            <div className="flex items-center justify-between p-3 border rounded-lg bg-muted/10 mt-4">
-              <div className="space-y-0.5">
-                <Label className="text-[13px] font-medium">Flashmob Access</Label>
-                <p className="text-xs text-muted-text">Allow auditor to record flashmob videos</p>
-              </div>
-              <Switch
-                checked={formData.isFlashmobEnabled}
-                onCheckedChange={(checked) => setFormData({ ...formData, isFlashmobEnabled: checked })}
-              />
-            </div>
-          )}
         </>
       )}
 
@@ -148,11 +186,13 @@ export default function AdminUsersPage() {
     password: '',
     role: 'MANAGER',
     managerId: '',
+    departments: [] as string[],
   });
 
   const [editFormData, setEditFormData] = useState({
     name: '',
     managerId: '',
+    departments: [] as string[],
     isFlashmobEnabled: false,
   });
 
@@ -224,7 +264,7 @@ export default function AdminUsersPage() {
       if (!res.ok) throw new Error(data.error || 'Failed to create user');
       
       await fetchData();
-      setFormData({ name: '', email: '', password: '', role: 'MANAGER', managerId: '' });
+      setFormData({ name: '', email: '', password: '', role: 'MANAGER', managerId: '', departments: [] });
       setIsCreateOpen(false);
     } catch (err: any) {
       setError(err.message);
@@ -332,7 +372,7 @@ export default function AdminUsersPage() {
   return (
     <DashboardShell role="admin">
       <div className="dashboard-page-container">
-        <div className="page-header-section mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="page-header-section flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-col gap-2">
             <h1 className="page-heading">Users</h1>
             <p className="body-text text-muted-text">Manage users, roles and permissions.</p>
@@ -342,7 +382,7 @@ export default function AdminUsersPage() {
             <DialogTrigger asChild>
               <Button
                 size="default"
-                className="shadow-lg shadow-primary/20 font-medium h-11 px-5 text-[14px] gap-2"
+                className="h-9 px-4 font-medium text-[13px] gap-2"
               >
                 <UserPlus className="h-4 w-4" />
                 <span>Add User</span>
@@ -437,7 +477,23 @@ export default function AdminUsersPage() {
               ) : (
                 filteredUsers.map((user) => (
                   <TableRow key={user.id} className="standard-table-row group">
-                    <TableCell className="standard-table-cell font-medium text-heading">{user.name}</TableCell>
+                    <TableCell className="standard-table-cell font-normal text-heading">
+                      <div className="flex flex-col gap-1">
+                        <span>{user.name}</span>
+                        {user.role === 'MANAGER' && Array.isArray(user.departments) && user.departments.length > 0 && (
+                          <div className="flex flex-wrap gap-1">
+                            {user.departments.map((d: string) => (
+                              <span
+                                key={d}
+                                className="inline-flex items-center rounded-full bg-muted/50 px-2 py-0 text-[10px] font-medium text-muted-text"
+                              >
+                                {getDepartmentLabel(d)}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </TableCell>
                     <TableCell className="standard-table-cell text-muted-foreground">{user.email}</TableCell>
                     <TableCell className="standard-table-cell">
                       <Badge
@@ -475,6 +531,7 @@ export default function AdminUsersPage() {
                             setEditFormData({
                               name: user.name,
                               managerId: user.managerId || '',
+                              departments: Array.isArray(user.departments) ? user.departments : [],
                               isFlashmobEnabled: user.isFlashmobEnabled === true
                             });
                             setIsEditOpen(true);

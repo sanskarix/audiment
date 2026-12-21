@@ -93,6 +93,7 @@ export default function AuditorsPage() {
   const router = useRouter();
   const [auditors, setAuditors] = useState<Auditor[]>([]);
   const [teamAuditsCount, setTeamAuditsCount] = useState(0);
+  const [teamAvgCompliance, setTeamAvgCompliance] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -134,9 +135,16 @@ export default function AuditorsPage() {
         );
         const snap = await getDocs(auditsQuery);
         setTeamAuditsCount(snap.size);
+        const scores = snap.docs
+          .map(d => d.data())
+          .filter((a: any) => a.status === 'completed')
+          .map((a: any) => (typeof a.finalScore === 'number' ? a.finalScore : (typeof a.scorePercentage === 'number' ? a.scorePercentage : null)))
+          .filter((s: number | null): s is number => s !== null);
+        setTeamAvgCompliance(scores.length > 0 ? Math.round(scores.reduce((sum, s) => sum + s, 0) / scores.length) : null);
         setLoading(false);
       } else {
         setTeamAuditsCount(0);
+        setTeamAvgCompliance(null);
         setLoading(false);
       }
     } catch (err) {
@@ -229,15 +237,15 @@ export default function AuditorsPage() {
   return (
     <DashboardShell role="manager">
       <div className="dashboard-page-container">
-        <div className="page-header-section mb-6">
+        <div className="page-header-section">
           <div className="flex flex-col gap-2">
             <h1 className="page-heading">Auditors</h1>
             <p className="body-text">Manage and track the performance of your auditor team.</p>
           </div>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="h-11 px-5 gap-2 font-medium text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
-                <UserPlus className="h-4 w-4" /> add auditor
+              <Button className="h-9 px-4 gap-2 font-medium text-[13px]">
+                <UserPlus className="h-4 w-4" /> Add Auditor
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
@@ -285,39 +293,31 @@ export default function AuditorsPage() {
           </Dialog>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="section-heading">Team Size</p>
-              <Users className="h-4 w-4 text-primary/40 transition-colors" />
-            </div>
-            <div>
-              <div className="text-[32px] font-semibold tracking-tight text-heading tabular-nums leading-tight">{auditors.length}</div>
-              <p className="body-text mt-2 font-normal">Total auditors</p>
-            </div>
-          </Card>
+        <div className="metric-strip grid-cols-1 md:grid-cols-3">
+          <div className="metric-cell">
+            <span className="metric-label">Team size</span>
+            <span className="metric-value">{auditors.length}</span>
+            <span className="metric-note">Total auditors</span>
+          </div>
 
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="section-heading">Compliance</p>
-              <Clock className="h-4 w-4 text-success/40 transition-colors" />
-            </div>
-            <div>
-              <div className="text-[32px] font-semibold tracking-tight text-success tabular-nums leading-tight">100%</div>
-              <p className="body-text mt-2 font-normal">Overall team performance</p>
-            </div>
-          </Card>
+          <div className="metric-cell">
+            <span className="metric-label">Compliance</span>
+            <span className={cn(
+              'metric-value',
+              teamAvgCompliance === null ? 'text-muted-text' :
+              teamAvgCompliance >= 85 ? 'text-success' :
+              teamAvgCompliance >= 70 ? 'text-primary' : 'text-destructive'
+            )}>
+              {teamAvgCompliance === null ? '—' : `${teamAvgCompliance}%`}
+            </span>
+            <span className="metric-note">Average completed score</span>
+          </div>
 
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="section-heading">Missions</p>
-              <ClipboardList className="h-4 w-4 text-primary/40 transition-colors" />
-            </div>
-            <div>
-              <div className="text-[32px] font-semibold tracking-tight text-primary tabular-nums leading-tight">{teamAuditsCount}</div>
-              <p className="body-text mt-2 font-normal">Active assignments</p>
-            </div>
-          </Card>
+          <div className="metric-cell">
+            <span className="metric-label">Assignments</span>
+            <span className="metric-value">{teamAuditsCount}</span>
+            <span className="metric-note">Total team audits</span>
+          </div>
         </div>
 
         {successMessage && (
@@ -332,7 +332,7 @@ export default function AuditorsPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text group-focus-within:text-primary transition-colors" />
             <Input
               placeholder="Search auditors by name or email..."
-              className="pl-9 h-11 text-body font-normal bg-background border border-border/50 placeholder:text-muted-text/60"
+              className="pl-9 h-9 text-[13px] font-normal bg-background border border-border placeholder:text-muted-text/60"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -342,7 +342,7 @@ export default function AuditorsPage() {
               <Button
                 variant="ghost"
                 onClick={() => setStatusFilter('all')}
-                className="h-11 px-3 text-[11px] font-medium text-muted-text hover:text-destructive transition-colors group"
+                className="h-9 px-3 text-[12px] font-medium text-muted-text hover:text-destructive transition-colors group"
               >
                 <X className="h-3 w-3 mr-1.5 opacity-40 group-hover:opacity-100" />
                 Clear
@@ -351,7 +351,7 @@ export default function AuditorsPage() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className={cn(
-                  "h-11 px-4 gap-2 font-medium text-xs border-border/50",
+                  "h-9 px-3.5 gap-2 font-medium text-[13px] border-border",
                   statusFilter !== 'all' ? "text-primary border-primary/20 bg-primary/5" : "text-muted-text"
                 )}>
                   <Filter className="h-4 w-4" />

@@ -12,7 +12,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-sm ring-border/50 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 *:[img:first-child]:rounded-t-lg *:[img:last-child]:rounded-b-lg border border-border/50",
+        "group/card flex flex-col overflow-hidden rounded-[10px] bg-card text-card-foreground shadow-none has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 *:[img:first-child]:rounded-t-[10px] *:[img:last-child]:rounded-b-[10px] border border-border",
         className
       )}
       {...props}
@@ -37,7 +37,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("font-heading text-base font-medium tracking-tight text-heading", className)}
+      className={cn("font-heading text-[14px] font-medium tracking-[-0.01em] text-heading", className)}
       {...props}
     />
   )
@@ -47,7 +47,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-xs/relaxed font-normal text-muted-text", className)}
+      className={cn("text-[12px] leading-relaxed font-normal text-muted-foreground", className)}
       {...props}
     />
   )

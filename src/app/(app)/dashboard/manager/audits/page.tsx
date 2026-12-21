@@ -145,12 +145,11 @@ export default function ManagerAuditsPage() {
 
       if (managedLocationIds.length > 0) {
         const locSet = new Set(managedLocationIds);
-        const filtered = fetchedAudits.filter(a => 
+        fetchedAudits = fetchedAudits.filter(a =>
           locSet.has(a.locationId) || a.assignedManagerId === uid || a.managerId === uid
         );
-        if (filtered.length > 0) {
-          fetchedAudits = filtered;
-        }
+      } else {
+        fetchedAudits = fetchedAudits.filter(a => a.assignedManagerId === uid || a.managerId === uid);
       }
 
       const toDate = (val: any): Date => {
@@ -209,11 +208,33 @@ export default function ManagerAuditsPage() {
     fetchData();
   }, [uid, orgId, isSynced]);
 
+  const formatTimeValue = (date: Date | undefined, fallback: string) => {
+    if (!date) return fallback;
+    const h = String(date.getHours()).padStart(2, '0');
+    const m = String(date.getMinutes()).padStart(2, '0');
+    return `${h}:${m}`;
+  };
+
+  const applyTimeToDate = (date: Date | undefined, timeStr: string) => {
+    const [h, m] = timeStr.split(':').map(Number);
+    const next = date ? new Date(date) : new Date();
+    next.setHours(isNaN(h) ? 0 : h, isNaN(m) ? 0 : m, 0, 0);
+    return next;
+  };
+
   const handlePublish = async () => {
     const template = templates.find(t => t.id === formData.templateId);
     const location = locations.find(l => l.id === formData.locationId);
 
     if (!template || !location || !formData.scheduledDate || !formData.deadline || !orgId || !uid) return;
+    if (formData.deadline <= formData.scheduledDate) {
+      alert('Deadline must be after the scheduled start time.');
+      return;
+    }
+    if (formData.recurring !== 'none' && formData.repeatUntil && formData.repeatUntil < formData.scheduledDate) {
+      alert('Repeat-until date must be on or after the scheduled start date.');
+      return;
+    }
 
     setLoading(true);
     try {
@@ -221,6 +242,7 @@ export default function ManagerAuditsPage() {
         organizationId: orgId,
         templateId: formData.templateId,
         templateTitle: template.title,
+        templateCategory: template.category || 'general',
         locationId: formData.locationId,
         locationName: location.name,
         assignedManagerId: uid,
@@ -233,16 +255,17 @@ export default function ManagerAuditsPage() {
         createdAt: serverTimestamp()
       };
 
+      const hasRepeatUntil = formData.recurring !== 'none' && Boolean(formData.repeatUntil);
       let occurrences = 1;
-      if (formData.recurring !== 'none' && formData.scheduledDate && formData.repeatUntil) {
-        const diffTime = Math.abs(formData.repeatUntil.getTime() - formData.scheduledDate.getTime());
+      if (hasRepeatUntil && formData.scheduledDate && formData.repeatUntil) {
+        const diffTime = formData.repeatUntil.getTime() - formData.scheduledDate.getTime();
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
         if (formData.recurring === 'daily') occurrences = diffDays + 1;
         else if (formData.recurring === 'weekly') occurrences = Math.floor(diffDays / 7) + 1;
         else if (formData.recurring === 'monthly') occurrences = Math.floor(diffDays / 30) + 1;
 
-        occurrences = Math.min(occurrences, 30);
+        occurrences = Math.min(Math.max(occurrences, 1), 30);
       }
 
       let currentDate = new Date(formData.scheduledDate);
@@ -253,6 +276,7 @@ export default function ManagerAuditsPage() {
         const instanceData = { ...auditData };
         instanceData.scheduledDate = Timestamp.fromDate(new Date(currentDate));
         instanceData.deadline = Timestamp.fromDate(new Date(currentDate.getTime() + durationMs));
+        instanceData.nextInstanceGenerated = hasRepeatUntil || i < occurrences - 1;
 
         await addDoc(collection(db, 'audits'), instanceData);
 
@@ -308,7 +332,8 @@ export default function ManagerAuditsPage() {
       const auditRef = doc(db, 'audits', selectedAudit.id);
       await updateDoc(auditRef, {
         assignedAuditorId: selectedAuditor,
-        status: 'assigned'
+        assignedAuditorName: auditor.name || auditor.email || 'Auditor',
+        status: selectedAudit.status === 'in_progress' ? 'in_progress' : 'assigned'
       });
 
       await addDoc(collection(db, 'notifications'), {
@@ -350,6 +375,7 @@ export default function ManagerAuditsPage() {
         const auditRef = doc(db, 'audits', auditId);
         batch.push(updateDoc(auditRef, {
           assignedAuditorId: bulkAuditor,
+          assignedAuditorName: auditor.name || auditor.email || 'Auditor',
           status: 'assigned'
         }));
 
@@ -400,14 +426,14 @@ export default function ManagerAuditsPage() {
   return (
   <DashboardShell role="manager">
     <div className="dashboard-page-container">
-      <div className="page-header-section mb-6">
+      <div className="page-header-section">
         <div className="flex flex-col gap-2">
           <h1 className="page-heading">Audits</h1>
           <p className="body-text">Manage ongoing and upcoming audits for your locations.</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button size="default" className="shadow-lg shadow-primary/20 h-11 px-5 text-[14px] font-medium gap-2 active:scale-95 transition-all">
+            <Button size="default" className="h-9 px-4 text-[13px] font-medium gap-2">
               <Plus className="mr-2 h-4 w-4" /> New audit
             </Button>
           </DialogTrigger>
@@ -450,7 +476,7 @@ export default function ManagerAuditsPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
-                  <Label className="text-body font-normal">Scheduled date</Label>
+                  <Label className="text-body font-normal">Scheduled date &amp; time</Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button variant="outline" className={cn("h-10 text-[13px] w-full justify-start text-left font-normal text-body border-border/50 bg-muted/5", !formData.scheduledDate && "text-muted-text")}>
@@ -458,20 +484,46 @@ export default function ManagerAuditsPage() {
                         {formData.scheduledDate ? format(formData.scheduledDate, "PPP") : "Pick a date"}
                       </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 border-border/50 shadow-2xl" align="start">
+                    <PopoverContent className="w-auto p-0 border-border shadow-[0_4px_12px_rgba(0,0,0,0.06)]" align="start">
                       <Calendar mode="single" selected={formData.scheduledDate} onSelect={(date: any) => {
-                        updateFormField('scheduledDate', date);
-                        if (date && (!formData.deadline || date > formData.deadline)) {
-                          const newDeadline = new Date(date);
-                          newDeadline.setHours(23, 59, 59);
+                        if (!date) {
+                          updateFormField('scheduledDate', undefined);
+                          return;
+                        }
+                        const nextStart = new Date(date);
+                        if (formData.scheduledDate) {
+                          nextStart.setHours(formData.scheduledDate.getHours(), formData.scheduledDate.getMinutes(), 0, 0);
+                        } else {
+                          nextStart.setHours(9, 0, 0, 0);
+                        }
+                        updateFormField('scheduledDate', nextStart);
+                        if (!formData.deadline || nextStart >= formData.deadline) {
+                          const newDeadline = new Date(nextStart);
+                          newDeadline.setHours(21, 0, 0, 0);
+                          if (newDeadline <= nextStart) {
+                            newDeadline.setDate(newDeadline.getDate() + 1);
+                          }
                           updateFormField('deadline', newDeadline);
                         }
                       }} initialFocus />
                     </PopoverContent>
                   </Popover>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 text-muted-text shrink-0" />
+                    <Input
+                      type="time"
+                      aria-label="Scheduled start time"
+                      className="h-9 text-[13px] bg-muted/5 border-border/50 text-body"
+                      value={formatTimeValue(formData.scheduledDate, '09:00')}
+                      onChange={(e) => {
+                        if (!e.target.value) return;
+                        updateFormField('scheduledDate', applyTimeToDate(formData.scheduledDate, e.target.value));
+                      }}
+                    />
+                  </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <Label className="text-body font-normal">Deadline</Label>
+                  <Label className="text-body font-normal">Deadline date &amp; time</Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button variant="outline" className={cn("h-10 text-[13px] w-full justify-start text-left font-normal text-body border-border/50 bg-muted/5", !formData.deadline && "text-muted-text")}>
@@ -479,12 +531,47 @@ export default function ManagerAuditsPage() {
                         {formData.deadline ? format(formData.deadline, "PPP") : "Pick a date"}
                       </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 border-border/50 shadow-2xl" align="end">
-                      <Calendar mode="single" selected={formData.deadline} onSelect={(date) => updateFormField('deadline', date)} disabled={(date: any) => formData.scheduledDate ? date < formData.scheduledDate : false} initialFocus />
+                    <PopoverContent className="w-auto p-0 border-border shadow-[0_4px_12px_rgba(0,0,0,0.06)]" align="end">
+                      <Calendar mode="single" selected={formData.deadline} onSelect={(date: any) => {
+                        if (!date) {
+                          updateFormField('deadline', undefined);
+                          return;
+                        }
+                        const nextEnd = new Date(date);
+                        if (formData.deadline) {
+                          nextEnd.setHours(formData.deadline.getHours(), formData.deadline.getMinutes(), 0, 0);
+                        } else {
+                          nextEnd.setHours(21, 0, 0, 0);
+                        }
+                        updateFormField('deadline', nextEnd);
+                      }} disabled={(date: any) => {
+                        if (!formData.scheduledDate) return false;
+                        const minDay = new Date(formData.scheduledDate);
+                        minDay.setHours(0, 0, 0, 0);
+                        return date < minDay;
+                      }} initialFocus />
                     </PopoverContent>
                   </Popover>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 text-muted-text shrink-0" />
+                    <Input
+                      type="time"
+                      aria-label="Deadline time"
+                      className="h-9 text-[13px] bg-muted/5 border-border/50 text-body"
+                      value={formatTimeValue(formData.deadline, '21:00')}
+                      onChange={(e) => {
+                        if (!e.target.value) return;
+                        updateFormField('deadline', applyTimeToDate(formData.deadline, e.target.value));
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
+              {formData.scheduledDate && formData.deadline && formData.deadline <= formData.scheduledDate && (
+                <p className="text-xs text-destructive -mt-2">
+                  Deadline time must be after the scheduled start time.
+                </p>
+              )}
 
               <div className="flex flex-col gap-2">
                 <Label htmlFor="recurring" className="text-body font-normal">Frequency</Label>
@@ -512,7 +599,7 @@ export default function ManagerAuditsPage() {
                           {formData.repeatUntil ? format(formData.repeatUntil, "PPP") : "Pick a date"}
                         </Button>
                       </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0 border-border/50 shadow-2xl" align="start">
+                      <PopoverContent className="w-auto p-0 border-border shadow-[0_4px_12px_rgba(0,0,0,0.06)]" align="start">
                         <Calendar mode="single" selected={formData.repeatUntil} onSelect={(date) => updateFormField('repeatUntil', date)} disabled={(date: any) => formData.scheduledDate ? date < formData.scheduledDate : false} initialFocus />
                       </PopoverContent>
                     </Popover>
@@ -531,7 +618,14 @@ export default function ManagerAuditsPage() {
               <Button
                 className="h-10 text-[13px]"
                 onClick={handlePublish}
-                disabled={loading || !formData.templateId || !formData.locationId || !formData.scheduledDate || !formData.deadline}
+                disabled={
+                  loading ||
+                  !formData.templateId ||
+                  !formData.locationId ||
+                  !formData.scheduledDate ||
+                  !formData.deadline ||
+                  formData.deadline <= formData.scheduledDate
+                }
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
                 Publish audit
@@ -546,7 +640,7 @@ export default function ManagerAuditsPage() {
         <div className="relative flex-1 group max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-text group-focus-within:text-primary transition-colors" />
           <Input
-            placeholder="Search audits by template, location, manager or status..."
+            placeholder="Search audits by template, location, or status..."
             className="pl-9 h-11 text-body font-normal bg-background border border-border/50 placeholder:text-muted-text/60"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -557,7 +651,7 @@ export default function ManagerAuditsPage() {
             <Button
               variant="default"
               size="sm"
-              className="h-11 px-4 gap-2 font-medium text-xs bg-primary text-white shadow-lg shadow-primary/20 hover:scale-105 transition-all"
+              className="h-9 px-4 gap-2 font-medium text-[13px] bg-primary text-white"
               onClick={() => setBulkDialogOpen(true)}
             >
               <UserPlus className="h-4 w-4" /> Bulk assign ({selectedAuditIds.length})
@@ -659,22 +753,10 @@ export default function ManagerAuditsPage() {
                         }}
                       />
                     </TableCell>
-                    <TableCell className="standard-table-cell">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[13px] font-normal text-body">{a.templateTitle}</span>
-                        {a.recurring && a.recurring !== 'none' && (
-                          <div className="h-5 rounded-full bg-primary/10 text-primary px-2 flex items-center gap-1 w-fit text-[11px] font-normal capitalize shrink-0">
-                            <span>{a.recurring}</span>
-                          </div>
-                        )}
-                      </div>
-                      {a.isSurprise && (
-                        <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-warning font-medium">
-                          <span>Surprise</span>
-                        </div>
-                      )}
+                    <TableCell className="standard-table-cell whitespace-normal max-w-[230px]">
+                      <span className="text-[13px] font-normal text-heading">{a.templateTitle}</span>
                     </TableCell>
-                    <TableCell className="standard-table-cell">
+                    <TableCell className="standard-table-cell whitespace-normal max-w-[180px]">
                       <span className="text-[13px] font-normal text-body">{a.locationName}</span>
                     </TableCell>
                     <TableCell className="standard-table-cell">
@@ -702,7 +784,7 @@ export default function ManagerAuditsPage() {
                         }}>
                           <DialogTrigger asChild>
                             <Button variant="default" size="sm" className={cn(
-                              "h-8 text-xs font-medium shadow-sm transition-all",
+                              "h-8 text-[12px] font-medium",
                               a.assignedAuditorId ? "bg-muted hover:bg-muted/80 text-muted-foreground shadow-none" : ""
                             )} onClick={() => {
                               setSelectedAudit(a);

@@ -293,7 +293,7 @@ export default function LoginPage() {
 
       {/* Legal Footer at bottom matching signup */}
       <footer className="w-full text-center relative z-10 pt-6 pb-2">
-        <p className="text-[11px] text-[#737373] leading-relaxed max-w-xs mx-auto">
+        <p className="text-[11px] text-[#737373] leading-relaxed max-w-md mx-auto">
           By signing in, you agree to our{' '}
           <Link
             href="/terms-of-service"

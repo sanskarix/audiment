@@ -14,7 +14,7 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const { email, password, role, name, organizationId, managerId } = body;
+    const { email, password, role, name, organizationId, managerId, departments } = body;
 
     const missing = [];
     if (!email) missing.push('email');
@@ -79,6 +79,9 @@ export async function POST(req: Request) {
     if (role.toUpperCase() === 'AUDITOR') {
       userData.managerId = managerId || null;
     }
+    if (role.toUpperCase() === 'MANAGER' && Array.isArray(departments)) {
+      userData.departments = departments;
+    }
 
     await adminDb.collection('users').doc(uid).set(userData);
 
@@ -98,7 +101,7 @@ export async function PATCH(req: Request) {
 
   try {
     const body = await req.json();
-    const { uid, name, role, managerId, isFlashmobEnabled, isActive } = body;
+    const { uid, name, role, managerId, departments, isFlashmobEnabled, isActive } = body;
 
     if (!uid) {
       return NextResponse.json({ error: 'Missing user UID' }, { status: 400 });
@@ -118,14 +121,19 @@ export async function PATCH(req: Request) {
       await adminAuth.updateUser(uid, { displayName: name });
     }
 
-    // 2. Update custom claims if role is changing
+    // 2. Update custom claims if role is changing (preserve orgId and plan)
     if (role) {
-      // Fetch the current user's orgId from Firestore to preserve it in claims
-      const userDoc = await adminDb.collection('users').doc(uid).get();
-      const orgId = userDoc.data()?.organizationId ?? '';
+      const normalizedRole = role.toLowerCase();
+      if (!['admin', 'manager', 'auditor'].includes(normalizedRole)) {
+        return NextResponse.json({ error: 'Invalid role' }, { status: 400 });
+      }
+      const authUser = await adminAuth.getUser(uid);
+      const orgId = targetDoc.data()?.organizationId ?? caller.organizationId ?? '';
+      const existingPlan = (authUser.customClaims?.plan as string) || caller.plan || 'free';
       await adminAuth.setCustomUserClaims(uid, {
-        role: role.toLowerCase(),
+        role: normalizedRole,
         organizationId: orgId,
+        plan: existingPlan,
       });
     }
 
@@ -134,6 +142,7 @@ export async function PATCH(req: Request) {
     if (name) updateData.name = name;
     if (role) updateData.role = role.toUpperCase();
     if (managerId !== undefined) updateData.managerId = managerId;
+    if (Array.isArray(departments)) updateData.departments = departments;
     if (isFlashmobEnabled !== undefined) updateData.isFlashmobEnabled = isFlashmobEnabled;
     if (isActive !== undefined) {
       updateData.isActive = isActive;

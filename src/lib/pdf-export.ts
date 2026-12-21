@@ -50,19 +50,6 @@ function excludeReportHeaderBits(clone: HTMLElement): void {
   selectors.forEach(selector => {
     clone.querySelectorAll(selector).forEach(node => node.remove());
   });
-
-  const all = Array.from(clone.querySelectorAll('*')) as HTMLElement[];
-  all.forEach(el => {
-    const text = (el.textContent || '').trim().toLowerCase();
-    if (
-      text.includes('2 critical failures') ||
-      text === 'critical failures' ||
-      text.includes('critical failures')
-    ) {
-      const card = el.closest('div, section, article');
-      if (card) card.remove();
-    }
-  });
 }
 
 async function mountPrintContainer(clone: HTMLElement): Promise<HTMLElement> {

@@ -12,21 +12,20 @@ import { Switch } from '@/components/app-ui/switch';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/app-ui/accordion';
 import { Card } from '@/components/app-ui/card';
 import { cn } from '@/lib/utils';
-import { Plus, ArrowUp, ArrowDown, Trash2, ArrowLeft, Save, AlertCircle, Camera, FileText } from 'lucide-react';
+import { Plus, ArrowUp, ArrowDown, Trash2, ArrowLeft, Save, AlertCircle, Camera, FileText, HelpCircle, Clock } from 'lucide-react';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/app-ui/tooltip';
 import { Skeleton } from "@/components/app-ui/skeleton";
 import { Textarea } from '@/components/app-ui/textarea';
 import { useRouter } from 'next/navigation';
 import { useAuthSync } from '@/components/AuthProvider';
 
-const CATEGORY_OPTIONS = [
-  { value: 'hygiene', label: 'Hygiene' },
-  { value: 'sanitation', label: 'Sanitation' },
-  { value: 'safety', label: 'Safety' },
-  { value: 'operations', label: 'Operations' },
-  { value: 'inventory', label: 'Inventory' },
-  { value: 'general', label: 'General' },
-  { value: 'custom', label: 'Other' },
-];
+import { DEPARTMENT_OPTIONS } from '@/lib/departments';
+
+const CATEGORY_OPTIONS = DEPARTMENT_OPTIONS;
 
 type QuestionType = 'yes_no' | 'rating';
 type SeverityType = 'low' | 'medium' | 'critical';
@@ -37,6 +36,7 @@ interface QuestionDraft {
   questionType: QuestionType;
   severity: SeverityType;
   requiresPhoto: boolean;
+  criticalDeadlineHours?: number;
   order: number;
 }
 
@@ -81,6 +81,7 @@ export default function TemplateBuilder({ templateId }: TemplateBuilderProps) {
               questionType: qData.questionType,
               severity: qData.severity,
               requiresPhoto: qData.requiresPhoto,
+              criticalDeadlineHours: typeof qData.criticalDeadlineHours === 'number' ? qData.criticalDeadlineHours : 48,
               order: qData.order,
             });
           });
@@ -189,6 +190,9 @@ export default function TemplateBuilder({ templateId }: TemplateBuilderProps) {
           maxScore: q.questionType === 'yes_no' ? 1 : 10,
           severity: q.severity,
           requiresPhoto: q.requiresPhoto,
+          ...(q.severity === 'critical'
+            ? { criticalDeadlineHours: Number(q.criticalDeadlineHours) > 0 ? Number(q.criticalDeadlineHours) : 48 }
+            : {}),
           order: q.order,
         });
       });
@@ -226,44 +230,49 @@ export default function TemplateBuilder({ templateId }: TemplateBuilderProps) {
   return (
     <div className="flex flex-col gap-6">
 
-      {/* ── Sticky Top Bar ── */}
-      <div className="sticky top-0 z-50 -mx-6 -mt-8 px-6 py-4 bg-background/95 backdrop-blur-xl border-b border-border/50 flex items-center justify-between">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-4">
-            <button onClick={() => router.back()} className="text-muted-text hover:text-primary transition-colors flex items-center">
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-            <div className="h-5 w-[1px] bg-border/80"></div>
-            <h1 className="text-xl font-semibold text-heading">
+      {/* ── Header Row ── */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="h-8 w-8 shrink-0 flex items-center justify-center rounded-[8px] border border-border bg-background text-muted-foreground hover:text-heading hover:bg-muted/40 transition-colors cursor-pointer"
+            aria-label="Back"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+          </button>
+          <div className="min-w-0">
+            <h1 className="page-heading truncate">
               {templateId ? (title || 'Edit Template') : (title || 'New Template')}
             </h1>
+            <p className="body-text">Configure checklist details and inspection questions.</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 shrink-0">
           {error && (
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-destructive/5 border border-destructive/20 rounded-lg text-destructive text-sm font-normal animate-in slide-in-from-right">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-destructive/5 border border-destructive/20 rounded-[8px] text-destructive text-[12px]">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span>{error}</span>
             </div>
           )}
           <Button
-            variant="ghost"
+            variant="outline"
             onClick={() => router.back()}
-            className="h-11 px-4 font-medium text-muted-text hover:text-foreground"
+            className="h-9 px-3.5 font-medium text-[13px] border-border text-muted-foreground hover:text-heading"
           >
             Discard
           </Button>
           <Button
             onClick={saveTemplate}
             disabled={loading}
-            className="h-11 px-5 font-medium shadow-lg shadow-primary/20 gap-2 active:scale-95 transition-all"
+            className="h-9 px-4 font-medium text-[13px] gap-2"
           >
             {loading
-              ? <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-              : <Save className="h-4 w-4" />
+              ? <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              : <Save className="h-3.5 w-3.5" />
             }
-            {loading ? 'Saving...' : 'Save Template'}
+            {loading ? 'Saving…' : 'Save Template'}
           </Button>
         </div>
       </div>
@@ -474,7 +483,21 @@ export default function TemplateBuilder({ templateId }: TemplateBuilderProps) {
                       {/* Severity */}
                       <div className="md:col-span-4 flex flex-col gap-2">
                         <Label className="field-label">Severity</Label>
-                        <Select value={q.severity} onValueChange={val => updateQuestion(idx, 'severity', val)}>
+                        <Select
+                          value={q.severity}
+                          onValueChange={val => {
+                            const newQ = [...questions];
+                            newQ[idx] = {
+                              ...newQ[idx],
+                              severity: val as SeverityType,
+                              criticalDeadlineHours:
+                                val === 'critical'
+                                  ? (newQ[idx].criticalDeadlineHours || 48)
+                                  : newQ[idx].criticalDeadlineHours,
+                            };
+                            setQuestions(newQ);
+                          }}
+                        >
                           <SelectTrigger className="w-full text-body bg-background border-border/50">
                             <SelectValue />
                           </SelectTrigger>
@@ -503,6 +526,50 @@ export default function TemplateBuilder({ templateId }: TemplateBuilderProps) {
                           />
                         </div>
                       </div>
+
+                      {/* Task Deadline on Critical Failure */}
+                      {q.severity === 'critical' && (
+                        <div className="md:col-span-6 flex flex-col gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <Label className="field-label" htmlFor={`deadline-${idx}`}>
+                              Task Deadline on Failure
+                            </Label>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <button
+                                  type="button"
+                                  aria-label="What does task deadline on failure mean?"
+                                  className="inline-flex items-center text-muted-text hover:text-foreground transition-colors"
+                                >
+                                  <HelpCircle className="h-3.5 w-3.5" />
+                                </button>
+                              </TooltipTrigger>
+                              <TooltipContent side="top" className="max-w-[260px] text-xs leading-relaxed">
+                                If an auditor fails this critical question, a corrective action task is automatically created with a due date set this many hours after the audit is submitted.
+                              </TooltipContent>
+                            </Tooltip>
+                          </div>
+                          <Select
+                            value={String(q.criticalDeadlineHours || 48)}
+                            onValueChange={val => updateQuestion(idx, 'criticalDeadlineHours', Number(val))}
+                          >
+                            <SelectTrigger id={`deadline-${idx}`} className="w-full text-body bg-background border-border/50">
+                              <div className="flex items-center gap-2">
+                                <Clock className="h-3.5 w-3.5 text-muted-text shrink-0" />
+                                <SelectValue />
+                              </div>
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="6" className="text-body">6 hours</SelectItem>
+                              <SelectItem value="12" className="text-body">12 hours</SelectItem>
+                              <SelectItem value="24" className="text-body">24 hours</SelectItem>
+                              <SelectItem value="48" className="text-body">48 hours (default)</SelectItem>
+                              <SelectItem value="72" className="text-body">72 hours (3 days)</SelectItem>
+                              <SelectItem value="168" className="text-body">168 hours (7 days)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      )}
 
                       {/* Row actions */}
                       <div className="md:col-span-12 pt-3 flex justify-between items-center border-t border-border/50">

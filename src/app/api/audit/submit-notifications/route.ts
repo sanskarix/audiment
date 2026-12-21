@@ -45,6 +45,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
+    const callerOrgId = (decodedToken.organizationId as string) || (decodedToken.orgId as string);
+    if (callerOrgId && organizationId !== callerOrgId) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     // Only process if score is below the alert threshold
     if (scorePercentage >= 60) {
       return NextResponse.json({ success: true, notificationsSent: 0, message: 'Score above threshold, no alerts needed.' });
@@ -87,7 +92,9 @@ export async function POST(request: Request) {
       .limit(3)
       .get();
 
-    const recentScores = recentAuditsSnap.docs.map(d => d.data().scorePercentage as number);
+    const recentScores = recentAuditsSnap.docs
+      .filter(d => d.id !== auditId)
+      .map(d => d.data().scorePercentage as number);
     // Include the current submission's score as the most recent one
     const allScores = [scorePercentage, ...recentScores];
 

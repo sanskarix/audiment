@@ -274,10 +274,15 @@ export default function ManagerCorrectiveActionsPage() {
   };
 
   const getSeverityBadge = (severity: string) => {
-    switch (severity) {
-      case 'high': return <Badge className="bg-destructive/10 text-destructive border-none px-2.5 py-0.5 rounded-full text-[10px] font-semibold">High</Badge>;
-      case 'medium': return <Badge className="bg-amber-500/10 text-amber-600 border-none px-2.5 py-0.5 rounded-full text-[10px] font-semibold">Medium</Badge>;
-      default: return <Badge className="bg-primary/10 text-primary border-none px-2.5 py-0.5 rounded-full text-[10px] font-semibold">Low</Badge>;
+    switch ((severity || '').toLowerCase()) {
+      case 'critical':
+        return <Badge className="bg-destructive/10 text-destructive border-none px-2.5 py-0.5 rounded-full text-[10px] font-semibold">Critical</Badge>;
+      case 'high':
+        return <Badge className="bg-destructive/10 text-destructive border-none px-2.5 py-0.5 rounded-full text-[10px] font-semibold">High</Badge>;
+      case 'medium':
+        return <Badge className="bg-amber-500/10 text-amber-600 border-none px-2.5 py-0.5 rounded-full text-[10px] font-semibold">Medium</Badge>;
+      default:
+        return <Badge className="bg-primary/10 text-primary border-none px-2.5 py-0.5 rounded-full text-[10px] font-semibold">Low</Badge>;
     }
   };
 
@@ -309,7 +314,7 @@ export default function ManagerCorrectiveActionsPage() {
   return (
     <DashboardShell role="manager">
       <div className="dashboard-page-container">
-        <div className="page-header-section mb-6">
+        <div className="page-header-section">
           <div className="flex flex-col gap-2">
             <h1 className="page-heading">Corrective actions</h1>
             <p className="body-text">Track and resolve compliance issues across your assigned locations.</p>
@@ -329,7 +334,7 @@ export default function ManagerCorrectiveActionsPage() {
           <TabsContent value="active" className="focus-visible:outline-none">
             <div className="flex flex-col gap-4 max-w-5xl">
               {activeActions.length === 0 ? (
-                <div className="py-24 border-dashed border-2 border-border/40 flex flex-col items-center justify-center text-muted-text bg-muted/5 rounded-2xl">
+                <div className="py-20 border-dashed border border-border flex flex-col items-center justify-center text-muted-text bg-card rounded-[10px]">
                   <div className="bg-success/5 p-4 rounded-full mb-4">
                     <CheckCircle2 className="h-10 w-10 text-success opacity-40" />
                   </div>
@@ -343,7 +348,7 @@ export default function ManagerCorrectiveActionsPage() {
                   const isOverdue = deadline && deadline < now;
                   
                   return (
-                    <Card key={ca.id} className="p-0 border border-border/50 overflow-hidden hover:border-primary/30 shadow-sm hover:shadow-md transition-all group bg-background">
+                    <Card key={ca.id} className="p-0 overflow-hidden hover:border-border/90 transition-colors group bg-card">
                       <div className="flex flex-col md:flex-row md:items-stretch">
                         <div className="flex-1 p-5 space-y-4">
                           <div className="flex items-start justify-between gap-4">
@@ -358,7 +363,7 @@ export default function ManagerCorrectiveActionsPage() {
                                   </Badge>
                                 )}
                               </div>
-                              <h3 className="text-lg font-semibold text-heading leading-tight group-hover:text-primary transition-colors">
+                              <h3 className="text-[15px] font-medium text-heading leading-snug group-hover:text-primary transition-colors">
                                 {ca.questionText}
                               </h3>
                             </div>
@@ -388,7 +393,7 @@ export default function ManagerCorrectiveActionsPage() {
 
                         <div className="md:w-64 bg-muted/5 md:border-l border-t md:border-t-0 border-border/50 flex flex-col items-center justify-center p-5 gap-3">
                           <Button
-                            className="w-full h-11 shadow-lg shadow-primary/20 font-semibold text-sm active:scale-95 transition-all"
+                            className="w-full h-9 font-medium text-[13px]"
                             onClick={() => setSelectedCA(ca)}
                           >
                             Resolve issue
@@ -396,7 +401,7 @@ export default function ManagerCorrectiveActionsPage() {
                           {ca.status === 'open' && (
                             <Button
                               variant="outline"
-                              className="w-full h-11 border-border/50 text-muted-text hover:text-primary hover:bg-primary/5 text-[12px] font-medium"
+                              className="w-full h-9 border-border text-muted-text hover:text-primary hover:bg-primary/5 text-[12px] font-medium"
                               onClick={() => handleMarkOngoing(ca.id)}
                             >
                               Mark ongoing
@@ -414,12 +419,12 @@ export default function ManagerCorrectiveActionsPage() {
           <TabsContent value="history" className="focus-visible:outline-none">
              <div className="flex flex-col gap-4 max-w-5xl">
               {historyActions.length === 0 ? (
-                <div className="py-24 border-dashed border-2 border-border/40 flex flex-col items-center justify-center text-muted-text bg-muted/5 rounded-2xl">
-                  <p className="font-semibold text-heading opacity-40">No history found</p>
+                <div className="py-20 border-dashed border border-border flex flex-col items-center justify-center text-muted-text bg-card rounded-[10px]">
+                  <p className="font-medium text-heading opacity-60">No history found</p>
                 </div>
               ) : (
                 historyActions.map((ca) => (
-                  <Card key={ca.id} className="p-0 border border-border/50 overflow-hidden hover:border-success/20 shadow-sm transition-all bg-background group">
+                  <Card key={ca.id} className="p-0 overflow-hidden transition-colors bg-card group">
                      <div className="flex flex-col md:flex-row md:items-stretch">
                         <div className="flex-1 p-5 space-y-4">
                            <div className="flex items-start justify-between gap-4">
@@ -430,7 +435,7 @@ export default function ManagerCorrectiveActionsPage() {
                                     </Badge>
                                     <span className="text-[10px] text-muted-text/40 tabular-nums">ID: {ca.id.slice(0, 8)}</span>
                                  </div>
-                                 <h3 className="text-lg font-semibold text-heading leading-tight group-hover:text-success transition-colors">
+                                 <h3 className="text-[15px] font-medium text-heading leading-snug group-hover:text-success transition-colors">
                                     {ca.questionText}
                                  </h3>
                               </div>
@@ -448,17 +453,17 @@ export default function ManagerCorrectiveActionsPage() {
                            </div>
 
                            <div className="bg-muted/5 rounded-lg p-4 border border-border/20 space-y-2">
-                              <p className="text-[10px] font-bold text-muted-text/50 uppercase tracking-tight">Resolution note</p>
+                              <p className="text-[11px] font-medium text-muted-text">Resolution note</p>
                               <p className="text-sm text-body italic leading-relaxed">"{ca.resolutionNote || 'No notes provided.'}"</p>
                            </div>
                         </div>
 
                         {ca.resolutionPhotoUrls && ca.resolutionPhotoUrls.length > 0 && (
                           <div className="md:w-64 bg-muted/5 md:border-l border-t md:border-t-0 border-border/50 p-5 flex flex-col justify-center gap-2">
-                            <p className="text-[10px] font-bold text-muted-text/50 uppercase tracking-tight mb-1 text-center md:text-left">Proof of resolution</p>
+                            <p className="text-[11px] font-medium text-muted-text mb-1 text-center md:text-left">Proof of resolution</p>
                             <div className="flex flex-wrap gap-2 justify-center md:justify-start">
                                {ca.resolutionPhotoUrls.map((url, i) => (
-                                 <div key={i} className="h-16 w-16 md:h-12 md:w-12 rounded-lg border border-border shadow-sm overflow-hidden bg-muted group rotate-0 hover:scale-105 transition-transform relative">
+                                 <div key={i} className="h-16 w-16 md:h-12 md:w-12 rounded-lg border border-border overflow-hidden bg-muted relative">
                                    <Image src={url} alt="Proof" width={64} height={64} className="h-full w-full object-cover" />
                                  </div>
                                ))}
@@ -475,7 +480,7 @@ export default function ManagerCorrectiveActionsPage() {
       </div>
 
       <Dialog open={!!selectedCA} onOpenChange={(open) => !open && setSelectedCA(null)}>
-        <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden border-none shadow-2xl">
+        <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden border border-border">
           <DialogHeader className="p-6 pb-4">
             <DialogTitle className="font-semibold text-heading">Resolve issue</DialogTitle>
             <DialogDescription className="text-muted-text text-[13px]">
@@ -580,7 +585,7 @@ export default function ManagerCorrectiveActionsPage() {
           <DialogFooter className="p-6 pt-2 bg-muted/5 border-t border-border/50 gap-3">
             <Button variant="outline" onClick={() => setSelectedCA(null)} className="h-10 text-[13px] font-medium">Cancel</Button>
             <Button
-              className="h-10 text-[13px] font-semibold shadow-lg shadow-primary/20 px-6 active:scale-95 transition-all"
+              className="h-9 text-[13px] font-medium px-5"
               onClick={handleComplete}
               disabled={isResolving || !resolutionNote}
             >

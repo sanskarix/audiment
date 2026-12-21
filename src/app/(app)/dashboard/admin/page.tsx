@@ -48,18 +48,21 @@ import { startOfMonth } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { Skeleton } from "@/components/app-ui/skeleton";
 import { useAuthSync } from '@/components/AuthProvider';
+import { getDepartmentLabel, normalizeDepartment } from '@/lib/departments';
 
 interface DashboardStats {
   totalAuditsThisMonth: number;
   completionRate: number;
   openCorrectiveActions: number;
   locationScores: { name: string; score: number }[];
+  departmentScores: { name: string; score: number }[];
 }
 
 export default function AdminDashboardPage() {
   const { isSynced, orgId } = useAuthSync();
   const [audits, setAudits] = useState<any[]>([]);
   const [locations, setLocations] = useState<any[]>([]);
+  const [templates, setTemplates] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [trendAlerts, setTrendAlerts] = useState<any[]>([]);
@@ -84,6 +87,14 @@ export default function AdminDashboardPage() {
       setLocations(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     }, (err) => {
       console.error('[AdminDashboard] Locations error:', err);
+    });
+
+    // 1b. Subscribe to Templates (for department/category fallback on older audits)
+    const qTpl = query(collection(db, 'auditTemplates'), where('organizationId', '==', orgId));
+    const unsubscribeTemplates = onSnapshot(qTpl, (snap) => {
+      setTemplates(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    }, (err) => {
+      console.error('[AdminDashboard] Templates error:', err);
     });
 
     // 2. Subscribe to Audits
@@ -120,6 +131,7 @@ export default function AdminDashboardPage() {
 
     return () => {
       unsubscribeLocations();
+      unsubscribeTemplates();
       unsubscribeAudits();
       unsubscribeCA();
       unsubscribeTrend();
@@ -149,17 +161,31 @@ export default function AdminDashboardPage() {
     const locMap: Record<string, string> = {};
     locations.forEach(l => { locMap[l.id] = l.name; });
 
+    const tplCatMap: Record<string, string> = {};
+    templates.forEach(t => { if (t.id && t.category) tplCatMap[t.id] = t.category; });
+
     const locationStats: Record<string, { total: number; count: number }> = {};
+    const deptStats: Record<string, { total: number; count: number }> = {};
     
     audits.filter(a => a.status === 'completed').forEach(audit => {
-      const currentName = locMap[audit.locationId] || audit.locationName;
-      if (!currentName) return;
+      const score = audit.finalScore ?? audit.scorePercentage ?? 0;
 
-      if (!locationStats[currentName]) {
-        locationStats[currentName] = { total: 0, count: 0 };
+      const currentName = locMap[audit.locationId] || audit.locationName;
+      if (currentName) {
+        if (!locationStats[currentName]) {
+          locationStats[currentName] = { total: 0, count: 0 };
+        }
+        locationStats[currentName].total += score;
+        locationStats[currentName].count += 1;
       }
-      locationStats[currentName].total += audit.finalScore ?? audit.scorePercentage ?? 0;
-      locationStats[currentName].count += 1;
+
+      const rawDept = audit.templateCategory || tplCatMap[audit.templateId] || 'general';
+      const deptKey = normalizeDepartment(rawDept);
+      if (!deptStats[deptKey]) {
+        deptStats[deptKey] = { total: 0, count: 0 };
+      }
+      deptStats[deptKey].total += score;
+      deptStats[deptKey].count += 1;
     });
 
     const scores = Object.entries(locationStats).map(([name, data]) => ({
@@ -167,13 +193,19 @@ export default function AdminDashboardPage() {
       score: Math.round(data.total / data.count)
     })).sort((a, b) => b.score - a.score);
 
+    const departmentScores = Object.entries(deptStats).map(([key, data]) => ({
+      name: getDepartmentLabel(key),
+      score: Math.round(data.total / data.count)
+    })).sort((a, b) => a.score - b.score);
+
     return {
       totalAuditsThisMonth: total,
       completionRate: rate,
       openCorrectiveActions: openCA,
-      locationScores: scores
+      locationScores: scores,
+      departmentScores,
     };
-  }, [audits, locations, openCA]);
+  }, [audits, locations, templates, openCA]);
 
   const handleDismissAlert = async (id: string) => {
     try {
@@ -187,7 +219,7 @@ export default function AdminDashboardPage() {
     return (
       <DashboardShell role="admin">
         <div className="dashboard-page-container">
-          <div className="page-header-section mb-6">
+          <div className="page-header-section">
             <div className="flex flex-col gap-2">
               <Skeleton className="h-[32px] w-[250px]" />
               <Skeleton className="h-[18px] w-[350px]" />
@@ -207,7 +239,7 @@ export default function AdminDashboardPage() {
   return (
     <DashboardShell role="admin">
       <div className="dashboard-page-container">
-        <div className="page-header-section mb-6">
+        <div className="page-header-section">
           <div className="flex flex-col gap-2">
             <h1 className="page-heading">Overview</h1>
             <p className="body-text text-muted-text">View key metrics and statistics across your branches.</p>
@@ -261,94 +293,186 @@ export default function AdminDashboardPage() {
 
         {/* Stats Grid */}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="stat-label">Audits</p>
-              <ClipboardList className="h-4 w-4 text-primary/40 transition-colors" />
-            </div>
-            <div>
-              <div className="stat-number text-heading">{stats?.totalAuditsThisMonth}</div>
-              <p className="stat-sub">This month</p>
-            </div>
-          </Card>
+        <div className="metric-strip grid-cols-1 md:grid-cols-3">
+          <div className="metric-cell">
+            <span className="metric-label">Audits</span>
+            <span className="metric-value">{stats?.totalAuditsThisMonth}</span>
+            <span className="metric-note">Published this month</span>
+          </div>
 
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="stat-label">Completion rate</p>
-              <CheckCircle2 className="h-4 w-4 text-success/40 transition-colors" />
+          <div className="metric-cell">
+            <span className="metric-label">Completion rate</span>
+            <span className={cn(
+              "metric-value",
+              (stats?.totalAuditsThisMonth ?? 0) === 0 ? "text-muted-text" : "text-success"
+            )}>
+              {(stats?.totalAuditsThisMonth ?? 0) === 0 ? '—' : `${stats?.completionRate}%`}
+            </span>
+            <div className="flex items-center gap-3 mt-0.5">
+              <Progress value={stats?.completionRate} className="h-1 flex-1 bg-muted [&>[data-slot=progress-indicator]]:bg-success" />
+              <span className="metric-note shrink-0">Completed</span>
             </div>
-            <div>
-              <div className="stat-number text-success">{stats?.completionRate}%</div>
-              <p className="stat-sub">Completed</p>
-              <Progress value={stats?.completionRate} className="mt-4 h-1.5 bg-success/10" />
-            </div>
-          </Card>
+          </div>
 
-          <Link href="/dashboard/admin/corrective-actions" className="block group">
-            <Card className="standard-card p-6 h-full group-hover:bg-destructive/5 transition-colors cursor-pointer">
-              <div className="flex items-center justify-between mb-3">
-                <p className="stat-label">Actions</p>
-                <AlertCircle className="h-4 w-4 text-destructive/40 transition-colors" />
-              </div>
-              <div>
-                <div className="stat-number text-destructive">{stats?.openCorrectiveActions}</div>
-                <p className="stat-sub text-destructive/60 font-medium">Open issues</p>
-                <div className="mt-5 flex items-center gap-1.5 text-[11px] font-medium text-destructive bg-destructive/10 w-fit px-3 py-1.5 rounded-full">
-                  View <TrendingUp className="h-3 w-3" />
-                </div>
-              </div>
-            </Card>
+          <Link
+            href="/dashboard/admin/corrective-actions"
+            className="metric-cell hover:bg-muted/40 transition-colors cursor-pointer group"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="metric-label">Open actions</span>
+              <span className="text-[12px] font-medium text-muted-foreground group-hover:text-heading transition-colors">
+                View →
+              </span>
+            </div>
+            <span className={cn(
+              "metric-value",
+              (stats?.openCorrectiveActions ?? 0) > 0 ? "text-destructive" : "text-heading"
+            )}>
+              {stats?.openCorrectiveActions}
+            </span>
+            <span className="metric-note">
+              {(stats?.openCorrectiveActions ?? 0) > 0 ? "Require resolution" : "All clear"}
+            </span>
           </Link>
         </div>
 
         {/* Charts Section */}
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="standard-card p-6">
+            <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 className="card-section-title">Performance by Location</h3>
+                <p className="card-section-subtitle">Average compliance score by location</p>
+              </div>
+              <div className="flex items-center gap-3 text-[11px] text-muted-foreground shrink-0">
+                <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-success" />≥85%</span>
+                <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-primary" />70–84%</span>
+                <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-destructive" />&lt;70%</span>
+              </div>
+            </div>
+            <div className="h-[320px] w-full overflow-x-auto no-scrollbar">
+              {!isMounted ? (
+                <Skeleton className="h-full w-full rounded-lg" />
+              ) : (stats?.locationScores?.length ?? 0) === 0 ? (
+                <div className="h-full flex items-center justify-center text-sm text-muted-text text-center px-6">
+                  Complete an audit to see scores by location.
+                </div>
+              ) : (
+                <div
+                  className="h-full"
+                  style={{ minWidth: Math.max(100, (stats?.locationScores?.length || 0) * 92) > 480 ? `${(stats?.locationScores?.length || 0) * 92}px` : '100%' }}
+                >
+                  <ResponsiveContainer width="100%" height="100%" minHeight={320}>
+                    <BarChart
+                      data={[...(stats?.locationScores || [])].sort((a, b) => a.score - b.score)}
+                      margin={{ top: 16, right: 16, left: -12, bottom: 28 }}
+                      barSize={32}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.12} />
+                      <XAxis
+                        dataKey="name"
+                        interval={0}
+                        stroke="var(--muted-text)"
+                        fontSize={11}
+                        fontWeight={400}
+                        tickLine={false}
+                        axisLine={false}
+                        tick={{ dy: 8 }}
+                        tickFormatter={(val: string) => {
+                          if (!val) return '';
+                          const words = val.split(' - ')[0].trim().split(/\s+/);
+                          const label = words[0].length <= 3 && words[1] ? `${words[0]} ${words[1]}` : words[0];
+                          return label.length > 12 ? `${label.slice(0, 11)}…` : label;
+                        }}
+                      />
+                      <YAxis
+                        stroke="var(--muted-text)"
+                        fontSize={11}
+                        fontWeight={400}
+                        tickLine={false}
+                        axisLine={false}
+                        tickFormatter={(value) => `${value}%`}
+                        domain={[0, 100]}
+                      />
+                      <Tooltip
+                        cursor={{ fill: 'var(--muted)', opacity: 0.35 }}
+                        formatter={(value: any) => [`${value}%`, 'Avg. score']}
+                        labelFormatter={(label: any) => String(label)}
+                        contentStyle={{
+                          backgroundColor: 'var(--popover)',
+                          borderRadius: '8px',
+                          border: '1px solid var(--border)',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+                          fontSize: '12px',
+                          fontWeight: '400',
+                          color: 'var(--heading)'
+                        }}
+                      />
+                      <Bar dataKey="score" radius={[4, 4, 0, 0]} barSize={32}>
+                        {[...(stats?.locationScores || [])].sort((a, b) => a.score - b.score).map((entry, index) => (
+                          <Cell
+                            key={`cell-${index}`}
+                            fill={entry.score >= 85 ? 'oklch(0.6 0.18 150)' : entry.score >= 70 ? 'oklch(0.5 0.134 242.7)' : 'oklch(0.577 0.245 27.3)'}
+                          />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
+            </div>
+          </Card>
+
           <Card className="standard-card p-6">
             <div className="mb-6">
-              <h3 className="card-section-title">Performance</h3>
-              <p className="card-section-subtitle">Average compliance score by location</p>
+              <h3 className="card-section-title">Performance by Department</h3>
+              <p className="card-section-subtitle">Lowest-scoring areas shown first</p>
             </div>
-            <div className="h-[400px] w-full">
-              {isMounted ? (
-                <ResponsiveContainer width="100%" height="100%" minHeight={400}>
-                  <BarChart data={stats?.locationScores} margin={{ top: 20, right: 30, left: 0, bottom: 0 }} barSize={40}>
+            <div className="h-[340px] w-full">
+              {stats?.departmentScores.length === 0 ? (
+                <div className="h-full flex items-center justify-center text-sm text-muted-text">
+                  Complete an audit to see scores by department.
+                </div>
+              ) : isMounted ? (
+                <ResponsiveContainer width="100%" height="100%" minHeight={340}>
+                  <BarChart data={stats?.departmentScores} margin={{ top: 20, right: 20, left: 0, bottom: 0 }} barSize={36}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.1} />
                     <XAxis
                       dataKey="name"
                       stroke="var(--muted-text)"
                       fontSize={11}
-                      fontWeight={500}
+                      fontWeight={400}
                       tickLine={false}
                       axisLine={false}
-                      tick={{ dy: 10 }}
+                      tick={{ dy: 8 }}
                     />
                     <YAxis
                       stroke="var(--muted-text)"
                       fontSize={11}
-                      fontWeight={500}
+                      fontWeight={400}
                       tickLine={false}
                       axisLine={false}
                       tickFormatter={(value) => `${value}%`}
                       domain={[0, 100]}
                     />
                     <Tooltip
-                      cursor={{ fill: 'var(--muted)', opacity: 0.4 }}
+                      cursor={{ fill: 'var(--muted)', opacity: 0.35 }}
+                      formatter={(value: any) => [`${value}%`, 'Avg. score']}
                       contentStyle={{
-                        backgroundColor: 'var(--background)',
-                        borderRadius: '12px',
+                        backgroundColor: 'var(--popover)',
+                        borderRadius: '8px',
                         border: '1px solid var(--border)',
-                        boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
                         fontSize: '12px',
-                        fontWeight: '500',
+                        fontWeight: '400',
                         color: 'var(--heading)'
                       }}
                     />
-                    <Bar dataKey="score" radius={[6, 6, 0, 0]} barSize={40}>
-                      {stats?.locationScores.map((entry, index) => (
+                    <Bar dataKey="score" radius={[4, 4, 0, 0]} barSize={32}>
+                      {stats?.departmentScores.map((entry, index) => (
                         <Cell
-                          key={`cell-${index}`}
-                          fill={entry.score >= 90 ? 'oklch(0.6 0.18 150)' : entry.score >= 70 ? 'oklch(0.5 0.134 242.7)' : 'oklch(0.577 0.245 27.3)'}
+                          key={`dept-cell-${index}`}
+                          fill={entry.score >= 85 ? 'oklch(0.6 0.18 150)' : entry.score >= 70 ? 'oklch(0.5 0.134 242.7)' : 'oklch(0.577 0.245 27.3)'}
                         />
                       ))}
                     </Bar>

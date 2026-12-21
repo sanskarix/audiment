@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/website.css";
 import { cn } from "@/lib/utils";
 import Script from "next/script";
 import { WebsiteProviders } from "@/components/WebsiteProviders";
 import { GoogleAnalyticsTag } from "@/components/GoogleAnalyticsTag";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-
 const geistSans = Geist({
-  variable: "--font-geist-sans",
+  variable: "--font-sans",
   subsets: ["latin"],
   display: 'swap',
 });
@@ -115,7 +113,7 @@ export default function WebsiteRootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans")}
       suppressHydrationWarning
     >
       <head>

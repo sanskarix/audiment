@@ -123,6 +123,8 @@ export default function ManagerDashboardPage() {
       return;
     }
 
+    const managedLocationIdsRef = new Set<string>();
+
     async function fetchManagerData() {
       try {
         console.log('[ManagerDashboard] Fetching data for UID:', uid);
@@ -193,6 +195,8 @@ export default function ManagerDashboardPage() {
           managedLocationIds = allOrgLocsSnap.docs.map((d: any) => d.id);
         }
 
+        managedLocationIds.forEach(id => managedLocationIdsRef.add(id));
+
         // 2. Fetch Audits across organization
         const auditsQuery = query(
           collection(db, 'audits'),
@@ -204,12 +208,11 @@ export default function ManagerDashboardPage() {
         // Filter audits to those relevant to this manager (either assigned to manager or at a managed location)
         if (managedLocationIds.length > 0) {
           const locSet = new Set(managedLocationIds);
-          const filtered = allAudits.filter(a => 
+          allAudits = allAudits.filter(a =>
             locSet.has(a.locationId) || a.assignedManagerId === uid || a.managerId === uid
           );
-          if (filtered.length > 0) {
-            allAudits = filtered;
-          }
+        } else {
+          allAudits = allAudits.filter(a => a.assignedManagerId === uid || a.managerId === uid);
         }
 
         // 3. Fetch Auditors
@@ -254,7 +257,9 @@ export default function ManagerDashboardPage() {
           where('organizationId', '==', orgId!)
         );
         const caSnap = await getDocs(caQuery).catch(() => ({ docs: [] }));
-        const allCAs = caSnap.docs.map((d: any) => ({ id: d.id, ...d.data() }));
+        const allCAs = caSnap.docs
+          .map((d: any) => ({ id: d.id, ...d.data() }))
+          .filter((ca: any) => ca.status === 'open' || ca.status === 'in_progress');
         
         if (managedLocationIds.length > 0) {
           const locSet = new Set(managedLocationIds);
@@ -329,8 +334,11 @@ export default function ManagerDashboardPage() {
 
     const unsubscribeCA = onSnapshot(caQuery, (snap) => {
       const allOrgCAs = snap.docs.map(d => ({ id: d.id, ...d.data() } as any));
-      let filtered = allOrgCAs.filter(ca => ca.assignedManagerId === uid || ca.managerId === uid);
-      if (filtered.length === 0) filtered = allOrgCAs;
+      const filtered = allOrgCAs.filter(ca =>
+        ca.assignedManagerId === uid ||
+        ca.managerId === uid ||
+        (managedLocationIdsRef.size > 0 && managedLocationIdsRef.has(ca.locationId))
+      );
       setCorrectiveActions(filtered);
     }, (err: any) => {
       if (err.name === 'AbortError') return;
@@ -414,7 +422,7 @@ export default function ManagerDashboardPage() {
     return (
       <DashboardShell role="manager">
         <div className="dashboard-page-container">
-          <div className="page-header-section mb-6">
+          <div className="page-header-section">
             <Skeleton className="h-8 w-64" />
             <Skeleton className="h-4 w-96 mt-2" />
           </div>
@@ -442,109 +450,109 @@ export default function ManagerDashboardPage() {
         )}
 
         {/* Page Header */}
-        <div className="page-header-section mb-6">
+        <div className="page-header-section">
           <div className="flex flex-col gap-1">
             <h1 className="page-heading">Overview</h1>
             <p className="body-text text-muted-text">Manage quality and compliance across your branches.</p>
           </div>
         </div>
 
-        {/* Top Summary Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="standard-card p-6 bg-card">
-            <p className="stat-label">Locations</p>
-            <div className="stat-number-lg text-heading mt-3">
-              {stats?.assignedLocations}
-            </div>
-            <p className="stat-sub">Managed branches</p>
-          </Card>
+        {/* Ruled Metric Strip (ref: UI-STRIP-001) */}
+        <div className="metric-strip grid-cols-2 lg:grid-cols-4">
+          <div className="metric-cell">
+            <span className="metric-label">Locations</span>
+            <span className="metric-value">{stats?.assignedLocations}</span>
+            <span className="metric-note">Managed branches</span>
+          </div>
 
-          <Card className="standard-card p-6 bg-card">
-            <p className="stat-label">Pending Audits</p>
-            <div className="stat-number-lg text-heading mt-3">
-              {(stats as any)?.totalPending || 0}
-            </div>
-            <p className="stat-sub">Require attention</p>
-          </Card>
+          <div className="metric-cell">
+            <span className="metric-label">Pending audits</span>
+            <span className="metric-value">{(stats as any)?.totalPending || 0}</span>
+            <span className="metric-note">Awaiting completion</span>
+          </div>
 
-          <Card className="standard-card p-6 bg-card">
-            <p className="stat-label">Completed</p>
-            <div className="stat-number-lg text-success mt-3">
-              {(stats as any)?.completedThisMonth || 0}
-            </div>
-            <p className="stat-sub">Completed this month</p>
-          </Card>
+          <div className="metric-cell">
+            <span className="metric-label">Completed</span>
+            <span className="metric-value text-success">{(stats as any)?.completedThisMonth || 0}</span>
+            <span className="metric-note">This month</span>
+          </div>
 
-          <Card className="standard-card p-6 bg-card">
-            <p className="stat-label">Auditors</p>
-            <div className="stat-number-lg text-heading mt-3">
-              {stats?.activeAuditors}
-            </div>
-            <p className="stat-sub">Active team members</p>
-          </Card>
+          <div className="metric-cell">
+            <span className="metric-label">Auditors</span>
+            <span className="metric-value">{stats?.activeAuditors}</span>
+            <span className="metric-note">Active team members</span>
+          </div>
         </div>
 
-        {/* Corrective Actions Section */}
-        <div className="standard-card bg-card p-6">
-          <div className="flex items-center justify-between mb-5">
+        {/* Corrective Actions Section — clean scannable list */}
+        <div className="standard-card bg-card overflow-hidden">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-border/70">
             <div className="space-y-0.5">
               <h3 className="card-section-title">Corrective Actions</h3>
-              <p className="card-section-subtitle">Issues requiring immediate attention</p>
+              <p className="card-section-subtitle">
+                {correctiveActions.length === 0
+                  ? 'All locations are clear'
+                  : `${correctiveActions.length} open ${correctiveActions.length === 1 ? 'issue' : 'issues'} requiring attention`}
+              </p>
             </div>
-            <Link href="/dashboard/manager/corrective-actions" className="text-[11.5px] font-medium text-primary hover:opacity-80 transition-opacity">
-              View all
+            <Link href="/dashboard/manager/corrective-actions" className="text-[12px] font-medium text-muted-foreground hover:text-heading transition-colors shrink-0">
+              View all →
             </Link>
           </div>
 
           {correctiveActions.length === 0 ? (
-            <div className="text-center py-10 text-muted-text/40">
-              <p className="text-xs font-medium">No pending corrective actions.</p>
+            <div className="text-center py-10 text-muted-foreground">
+              <p className="text-[13px]">No pending corrective actions.</p>
             </div>
           ) : (
-            <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-none">
+            <div className="divide-y divide-border/70">
               {[...correctiveActions]
                 .sort((a, b) => {
                   const toDate = (val: any) => val?.toDate ? val.toDate().getTime() : new Date(val).getTime();
                   return toDate(a.deadline) - toDate(b.deadline);
                 })
-                .map(action => (
-                  <button
-                    key={action.id}
-                    onClick={() => setSelectedCA(action)}
-                    className="flex-shrink-0 w-72 p-4 rounded-xl border border-border/40 bg-muted/5 hover:border-border/80 transition-all text-left group active:scale-[0.98]"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
+                .slice(0, 4)
+                .map(action => {
+                  const sev = (action.severity || '').toLowerCase();
+                  const isCrit = sev === 'critical' || sev === 'high';
+                  const due = action.deadline?.toDate ? action.deadline.toDate() : new Date(action.deadline);
+                  const isOverdue = due < new Date();
+                  return (
+                    <button
+                      key={action.id}
+                      onClick={() => setSelectedCA(action)}
+                      className="w-full px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-muted/35 transition-colors text-left cursor-pointer"
+                    >
+                      <div className="flex items-start gap-3 min-w-0">
                         <span className={cn(
-                          "text-[10px] font-semibold uppercase tracking-[0.05em]",
-                          action.severity === 'high' ? "text-destructive" :
-                            action.severity === 'medium' ? "text-amber-500" :
-                            "text-primary"
+                          "mt-1.5 h-2 w-2 rounded-full shrink-0",
+                          isCrit ? "bg-destructive" : sev === 'medium' ? "bg-amber-500" : "bg-primary"
+                        )} />
+                        <div className="min-w-0 space-y-0.5">
+                          <p className="text-[13px] font-normal text-heading truncate">
+                            {action.questionText}
+                          </p>
+                          <p className="text-[12px] text-muted-foreground flex items-center gap-2 flex-wrap">
+                            <span className="truncate">{action.locationName}</span>
+                            <span className="text-border">·</span>
+                            <span className={cn("tabular-nums", isOverdue ? "text-destructive" : "text-muted-foreground")}>
+                              {isOverdue ? 'Overdue · ' : 'Due '}{format(due, 'MMM d')}
+                            </span>
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className={cn(
+                          "status-badge-sm capitalize",
+                          isCrit ? "badge-danger" : sev === 'medium' ? "badge-warning" : "badge-muted"
                         )}>
-                          {action.severity} severity
+                          {sev || 'low'}
                         </span>
-                        {action.status === 'in_progress' && (
-                          <span className="text-[10px] text-muted-text/50 font-medium">In Progress</span>
-                        )}
+                        <span className="text-[12px] text-muted-foreground hidden sm:inline">Resolve →</span>
                       </div>
-
-                      <p className="text-[13.5px] font-normal text-heading leading-snug line-clamp-2 min-h-[40px]">
-                        {action.questionText}
-                      </p>
-
-                      <div className="space-y-1.5 pt-1 text-[11px] text-muted-text/60">
-                        <div className="flex items-center gap-1.5">
-                          <MapPin className="h-3 w-3 opacity-60" />
-                          <span className="truncate">{action.locationName}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-destructive font-medium">
-                          <Clock className="h-3 w-3 opacity-80" />
-                          <span>Due {format(action.deadline.toDate ? action.deadline.toDate() : new Date(action.deadline), 'MMM d')}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </button>
-                ))}
+                    </button>
+                  );
+                })}
             </div>
           )}
         </div>
@@ -562,7 +570,13 @@ export default function ManagerDashboardPage() {
                 <p className="card-section-subtitle">Average compliance score across recent audits</p>
               </div>
               <div className="h-[280px] w-full">
-                {isMounted ? (
+                {!isMounted ? (
+                  <Skeleton className="h-full w-full rounded-xl" />
+                ) : (stats?.recentAuditScores?.length ?? 0) === 0 ? (
+                  <div className="h-full flex items-center justify-center text-sm text-muted-text text-center px-6">
+                    Complete an audit to see your performance trend.
+                  </div>
+                ) : (
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={stats?.recentAuditScores} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
                       <defs>
@@ -615,8 +629,6 @@ export default function ManagerDashboardPage() {
                       />
                     </AreaChart>
                   </ResponsiveContainer>
-                ) : (
-                  <Skeleton className="h-full w-full rounded-xl" />
                 )}
               </div>
             </Card>
@@ -667,13 +679,13 @@ export default function ManagerDashboardPage() {
                         {audit.status === 'completed' ? (
                           <span className={cn(
                             "text-[13.5px] font-semibold tabular-nums",
-                            audit.scorePercentage >= 90 ? "text-success" : audit.scorePercentage >= 70 ? "text-primary" : "text-destructive"
+                            audit.scorePercentage >= 85 ? "text-success" : audit.scorePercentage >= 70 ? "text-primary" : "text-destructive"
                           )}>
                             {audit.scorePercentage}%
                           </span>
                         ) : (
-                          <span className="text-[10px] font-medium uppercase tracking-[0.05em] text-muted-text/40">
-                            {audit.status}
+                          <span className="text-[11px] font-normal capitalize text-muted-text">
+                            {audit.status?.replace('_', ' ')}
                           </span>
                         )}
                       </div>
@@ -689,7 +701,7 @@ export default function ManagerDashboardPage() {
                       <div key={n.id} className="py-4 first:pt-0 last:pb-0">
                         <div className="flex items-center justify-between mb-1.5">
                           <div className="flex items-center gap-2">
-                            {!n.isRead && <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />}
+                            {!n.isRead && <div className="h-1.5 w-1.5 rounded-full bg-primary" />}
                             <p className="text-[13px] font-medium text-heading leading-tight">{n.title}</p>
                           </div>
                           <span className="text-[10px] text-muted-text/40 tabular-nums">
@@ -729,9 +741,9 @@ export default function ManagerDashboardPage() {
                       </div>
                     </div>
                     {aud.pending === 0 ? (
-                      <span className="text-[10px] font-medium text-success uppercase tracking-[0.05em]">Idle</span>
+                      <span className="text-[11px] font-normal text-success">Idle</span>
                     ) : (
-                      <span className="text-[10px] font-medium text-primary uppercase tracking-[0.05em]">{aud.pending} Active</span>
+                      <span className="text-[11px] font-normal text-primary">{aud.pending} active</span>
                     )}
                   </div>
                 ))}
@@ -804,10 +816,10 @@ export default function ManagerDashboardPage() {
                           </p>
                         </div>
                         <span className={cn(
-                          "text-[10px] font-medium uppercase tracking-[0.05em]",
-                          audit.status === 'in_progress' ? "text-primary" : "text-muted-text/50"
+                          "text-[11px] font-normal capitalize",
+                          audit.status === 'in_progress' ? "text-primary" : "text-muted-text"
                         )}>
-                          {audit.status}
+                          {audit.status?.replace('_', ' ')}
                         </span>
                       </div>
                     ))
@@ -893,7 +905,7 @@ export default function ManagerDashboardPage() {
             <Button
               onClick={handleResolve}
               disabled={isResolving || !resolutionNote}
-              className="h-10 px-4 font-medium text-[13px] bg-success hover:bg-success/90 text-white shadow-lg shadow-success/10 transition-all active:scale-95"
+              className="h-9 px-4 font-medium text-[13px] bg-success hover:bg-success/90 text-white"
             >
               {isResolving ? <Loader2 className="h-3 w-3 animate-spin mr-2" /> : <CheckCircle2 className="h-3 w-3 mr-2" />}
               Resolve

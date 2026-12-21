@@ -12,6 +12,7 @@ import {
   doc,
   getDoc,
   updateDoc,
+  deleteDoc,
   serverTimestamp,
   orderBy,
   limit,
@@ -72,15 +73,29 @@ export default function NotificationBell({ variant, userRole }: { variant?: 'def
   }, [uid, isSynced]);
 
   const markAsRead = async (id: string) => {
-    // Optimistic UI update
-    setNotifications(prev => prev.filter(n => n.id !== id));
+    // Optimistic UI update: keep item in dropdown history, remove from unread count & sidebar stack
+    setNotifications(prev =>
+      prev.map(n => (n.id === id ? { ...n, isRead: true } : n))
+    );
     setUnreadCount(prev => Math.max(0, prev - 1));
     
     try {
       await updateDoc(doc(db, 'notifications', id), { isRead: true });
     } catch (e) {
       console.error(e);
-      // Revert if failed? (Optional, but user asked for immediate removal)
+    }
+  };
+
+  const dismissNotification = async (id: string) => {
+    const target = notifications.find(n => n.id === id);
+    setNotifications(prev => prev.filter(n => n.id !== id));
+    if (target && !target.isRead) {
+      setUnreadCount(prev => Math.max(0, prev - 1));
+    }
+    try {
+      await deleteDoc(doc(db, 'notifications', id));
+    } catch (e) {
+      console.error(e);
     }
   };
 
@@ -190,11 +205,11 @@ export default function NotificationBell({ variant, userRole }: { variant?: 'def
   }
 
   const NotificationContent = () => (
-    <DropdownMenuContent align={variant === 'sidebar-item' ? 'start' : 'end'} side={variant === 'sidebar-item' ? 'right' : 'bottom'} className="w-85 md:w-96 p-0 shadow-2xl border-border/50 bg-background/95 backdrop-blur-xl z-[60]">
+    <DropdownMenuContent align={variant === 'sidebar-item' ? 'start' : 'end'} side={variant === 'sidebar-item' ? 'right' : 'bottom'} className="w-85 md:w-96 p-0 shadow-[0_6px_20px_rgba(0,0,0,0.08)] border border-border bg-popover z-[60]">
       <div className="flex items-center justify-between p-4 bg-muted/20">
         <div className="flex flex-col">
           <span className="font-medium text-sm tracking-tight text-heading">Notifications</span>
-          <span className="muted-label">{unreadCount} unread alerts</span>
+          <span className="muted-label">{unreadCount} unread {unreadCount === 1 ? 'alert' : 'alerts'}</span>
         </div>
         {unreadCount > 0 && (
           <Button variant="ghost" size="sm" onClick={markAllAsRead} className="h-7 text-[10px]  font-medium text-primary hover:text-primary hover:bg-primary/10 transition-colors">
@@ -235,14 +250,16 @@ export default function NotificationBell({ variant, userRole }: { variant?: 'def
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{n.message}</p>
                     <p className="text-xs text-muted-foreground mt-1">
-                      {n.createdAt ? formatDistanceToNow(n.createdAt.toDate(), { addSuffix: true }) : 'Just now'}
+                      {n.createdAt?.toDate ? formatDistanceToNow(n.createdAt.toDate(), { addSuffix: true }) : 'Just now'}
                     </p>
                   </div>
 
                   {/* Right: dismiss button */}
                   <button
-                    onClick={(e) => { e.stopPropagation(); markAsRead(n.id); }}
-                    className="flex-shrink-0 text-muted-foreground hover:text-foreground mt-0.5 p-1 hover:bg-muted rounded-md transition-colors"
+                    type="button"
+                    aria-label="Dismiss notification"
+                    onClick={(e) => { e.stopPropagation(); dismissNotification(n.id); }}
+                    className="flex-shrink-0 text-muted-foreground hover:text-foreground mt-0.5 p-1 hover:bg-muted rounded-md transition-colors cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -252,12 +269,6 @@ export default function NotificationBell({ variant, userRole }: { variant?: 'def
           </div>
         )}
       </ScrollArea>
-      <DropdownMenuSeparator className="m-0 bg-border/50" />
-      <div className="p-2 bg-muted/5">
-        <Button variant="ghost" className="w-full h-9 text-xs font-medium text-muted-text hover:text-heading hover:bg-muted/50 transition-colors">
-          View all notifications
-        </Button>
-      </div>
     </DropdownMenuContent>
   );
 
@@ -298,7 +309,7 @@ export default function NotificationBell({ variant, userRole }: { variant?: 'def
                   <button 
                     onClick={(e) => {
                       e.stopPropagation();
-                      markAsRead(n.id);
+                      dismissNotification(n.id);
                     }}
                     className="absolute top-2 right-2 p-1.5 rounded-full hover:bg-muted/50 text-muted-text/30 hover:text-destructive transition-colors z-20"
                   >
@@ -319,7 +330,7 @@ export default function NotificationBell({ variant, userRole }: { variant?: 'def
                     {n.message}
                   </p>
                   <span className="text-[9px] text-muted-text/30 mt-1.5 font-bold">
-                     {n.createdAt ? formatDistanceToNow(n.createdAt.toDate(), { addSuffix: true }) : 'Just now'}
+                     {n.createdAt?.toDate ? formatDistanceToNow(n.createdAt.toDate(), { addSuffix: true }) : 'Just now'}
                   </span>
                 </div>
               </motion.div>

@@ -107,14 +107,9 @@ export default function AuditorHistoryPage() {
 
     const fetchHistory = async () => {
       try {
-        const [auditsSnap, flashmobSnap] = await Promise.all([
-          getDocs(qAudits),
-          getDocs(qFlashmob)
-        ]);
-        
+        const auditsSnap = await getDocs(qAudits);
         auditsData = auditsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        flashmobData = flashmobSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        
+        flashmobData = [];
         updateHistory();
       } catch (err) {
         console.error('Error fetching history:', err);
@@ -142,7 +137,7 @@ export default function AuditorHistoryPage() {
     return (
       <DashboardShell role="auditor">
         <div className="dashboard-page-container">
-          <div className="page-header-section mb-6">
+          <div className="page-header-section">
             <Skeleton className="h-8 w-64" />
             <Skeleton className="h-4 w-96 mt-2" />
           </div>
@@ -166,7 +161,7 @@ export default function AuditorHistoryPage() {
   return (
     <DashboardShell role="auditor">
       <div className="dashboard-page-container px-6 md:px-10">
-        <div className="page-header-section mb-6">
+        <div className="page-header-section">
           <div className="flex flex-col gap-2">
             <h1 className="page-heading">Audit History</h1>
             <p className="body-text">View and review your completed audits.</p>
@@ -174,39 +169,35 @@ export default function AuditorHistoryPage() {
         </div>
 
         {/* Performance Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-4">
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="stat-label">Total Audits</p>
-              <FileCheck className="h-4 w-4 text-primary/40 transition-colors" />
-            </div>
-            <div>
-              <div className="stat-number text-heading">{history.length}</div>
-              <p className="stat-sub">Successfully finalized audits</p>
-            </div>
-          </Card>
+        <div className="metric-strip grid-cols-3 divide-y-0 divide-x divide-border">
+          <div className="px-3.5 py-3 flex flex-col gap-0.5 min-w-0">
+            <span className="text-[11px] font-medium text-muted-foreground">Audits</span>
+            <span className="text-[22px] font-semibold tracking-[-0.03em] tabular-nums leading-tight text-heading">{history.length}</span>
+          </div>
 
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="stat-label">Avg. Performance</p>
-              <Target className="h-4 w-4 text-success/40 transition-colors" />
-            </div>
-            <div>
-              <div className="stat-number text-success">{avgScore}%</div>
-              <p className="stat-sub">Overall average score</p>
-            </div>
-          </Card>
+          <div className="px-3.5 py-3 flex flex-col gap-0.5 min-w-0">
+            <span className="text-[11px] font-medium text-muted-foreground">Average</span>
+            <span className={cn(
+              'text-[22px] font-semibold tracking-[-0.03em] tabular-nums leading-tight',
+              history.length === 0 ? 'text-muted-text' :
+              avgScore >= 85 ? 'text-success' :
+              avgScore >= 70 ? 'text-primary' : 'text-destructive'
+            )}>
+              {history.length === 0 ? '—' : `${avgScore}%`}
+            </span>
+          </div>
 
-          <Card className="standard-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="stat-label">Personal Best</p>
-              <Trophy className="h-4 w-4 text-warning/40 transition-colors" />
-            </div>
-            <div>
-              <div className="stat-number text-warning">{highestScore}%</div>
-              <p className="stat-sub">Highest score achieved</p>
-            </div>
-          </Card>
+          <div className="px-3.5 py-3 flex flex-col gap-0.5 min-w-0">
+            <span className="text-[11px] font-medium text-muted-foreground">Best</span>
+            <span className={cn(
+              'text-[22px] font-semibold tracking-[-0.03em] tabular-nums leading-tight',
+              history.length === 0 ? 'text-muted-text' :
+              highestScore >= 85 ? 'text-success' :
+              highestScore >= 70 ? 'text-primary' : 'text-destructive'
+            )}>
+              {history.length === 0 ? '—' : `${highestScore}%`}
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -227,13 +218,60 @@ export default function AuditorHistoryPage() {
 
         {/* History Table Section */}
         <Card className="standard-card overflow-hidden">
-          <div className="p-6 border-b border-border/40">
+          <div className="px-4 md:px-6 py-4 border-b border-border/70">
             <div className="flex flex-col gap-1">
               <h3 className="card-section-title">Completed Audits</h3>
               <p className="card-section-subtitle">View all previously submitted reports</p>
             </div>
           </div>
           <CardContent className="p-0">
+            {/* Mobile stacked cards (avoids clipped horizontal table at 390px) */}
+            <div className="md:hidden divide-y divide-border/70">
+              {filteredHistory.length === 0 ? (
+                <div className="py-14 px-6 text-center text-[13px] text-muted-foreground">
+                  {searchQuery ? "No matching history found." : "No audit history yet."}
+                </div>
+              ) : (
+                filteredHistory.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.type === 'flashmob' ? `/dashboard/auditor/flashmob` : `/dashboard/auditor/audits/${item.id}`}
+                    className="flex items-start justify-between gap-3 px-4 py-3.5 hover:bg-muted/30 transition-colors"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <p className="text-[13px] font-normal text-heading leading-snug truncate">{item.templateTitle}</p>
+                      <p className="text-[12px] text-muted-foreground truncate flex items-center gap-1">
+                        <MapPin className="h-3 w-3 shrink-0 opacity-60" />
+                        <span className="truncate">{item.locationName}</span>
+                      </p>
+                      <p className="text-[11px] text-muted-foreground">
+                        {(item.completedAt || item.submittedAt) ? format((item.completedAt || item.submittedAt).toDate(), 'MMM d, yyyy') : 'N/A'}
+                      </p>
+                    </div>
+                    <div className="shrink-0 flex items-center gap-1.5 pt-0.5">
+                      {item.type === 'standard' ? (
+                        <Badge
+                          variant="secondary"
+                          className={cn(
+                            "h-6 px-2.5 rounded-full text-[11px] font-semibold tabular-nums border-none",
+                            (item.scorePercentage || 0) >= 85 ? "bg-success/10 text-success" :
+                              (item.scorePercentage || 0) >= 70 ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive"
+                          )}
+                        >
+                          {item.scorePercentage}%
+                        </Badge>
+                      ) : (
+                        <span className="text-muted-text/40 text-[12px]">–</span>
+                      )}
+                      <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+                    </div>
+                  </Link>
+                ))
+              )}
+            </div>
+
+            {/* Desktop table */}
+            <div className="hidden md:block">
             <Table>
               <TableHeader className="standard-table-header">
                 <TableRow className="hover:bg-transparent border-none">
@@ -262,7 +300,7 @@ export default function AuditorHistoryPage() {
                       <TableCell className="px-6 py-4">
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-heading text-[13px] leading-tight">{item.templateTitle}</span>
+                            <span className="font-normal text-heading text-[13px] leading-tight">{item.templateTitle}</span>
                             {item.type === 'flashmob' && (
                               <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 text-[10px] h-4 px-1.5 font-bold uppercase">Flashmob</Badge>
                             )}
@@ -277,10 +315,10 @@ export default function AuditorHistoryPage() {
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         <div className="flex flex-col gap-0.5">
-                          <p className="text-[13px] font-semibold text-heading">
+                          <p className="text-[13px] font-normal text-heading">
                             {(item.completedAt || item.submittedAt) ? format((item.completedAt || item.submittedAt).toDate(), 'MMM d, yyyy') : 'N/A'}
                           </p>
-                          <p className="text-[10px] font-medium text-success uppercase tracking-widest">Verified</p>
+                          <p className="text-[11px] font-normal text-success">Verified</p>
                         </div>
                       </TableCell>
                       <TableCell className="px-6 py-4 text-center">
@@ -288,9 +326,9 @@ export default function AuditorHistoryPage() {
                           <Badge
                             variant="secondary"
                             className={cn(
-                              "h-6 px-3 rounded-full text-[11px] font-semibold tabular-nums border-none shadow-sm",
-                              (item.scorePercentage || 0) >= 90 ? "bg-success/10 text-success" :
-                                (item.scorePercentage || 0) >= 70 ? "bg-primary/10 text-primary" : "bg-warning/10 text-warning"
+                              "h-6 px-3 rounded-full text-[11px] font-semibold tabular-nums border-none",
+                              (item.scorePercentage || 0) >= 85 ? "bg-success/10 text-success" :
+                                (item.scorePercentage || 0) >= 70 ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive"
                             )}
                           >
                             {item.scorePercentage}%
@@ -316,6 +354,7 @@ export default function AuditorHistoryPage() {
                 )}
               </TableBody>
             </Table>
+            </div>
           </CardContent>
         </Card>
       </div>

@@ -29,7 +29,8 @@ import {
   FileCheck,
   Search,
   Filter,
-  ChevronRight
+  ChevronRight,
+  RefreshCw,
 } from 'lucide-react';
 import { Input } from '@/components/app-ui/input';
 import { Skeleton } from "@/components/app-ui/skeleton";
@@ -37,12 +38,26 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { useAuthSync } from '@/components/AuthProvider';
+import { useOfflineSync } from '@/components/OfflineSyncProvider';
+import type { OfflineDraft } from '@/lib/offline-sync';
 export default function AuditorDashboardPage() {
   const { isSynced, uid, orgId } = useAuthSync();
+  const { summary } = useOfflineSync();
   const [audits, setAudits] = useState<any[]>([]);
   const [userData, setUserData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const draftByAuditId = new Map<string, OfflineDraft>(
+    summary.drafts.map((d) => [d.auditId, d])
+  );
+  const queuedPhotosByAuditId = summary.photos.reduce<Record<string, number>>(
+    (acc, photo) => {
+      acc[photo.auditId] = (acc[photo.auditId] || 0) + 1;
+      return acc;
+    },
+    {}
+  );
 
   const activeAudits = audits.filter(a => a.status === 'assigned' || a.status === 'in_progress');
 
@@ -121,36 +136,33 @@ export default function AuditorDashboardPage() {
   return (
     <DashboardShell role="auditor">
       <div className="dashboard-page-container px-4 md:px-10">
-        <div className="page-header-section mb-6">
+        <div className="page-header-section">
           <div className="flex flex-col gap-2">
             <h1 className="page-heading">Overview</h1>
             <p className="body-text">Manage your assigned audits and track your performance.</p>
           </div>
         </div>
 
-        {/* Top Summary Cards */}
-        <div className="grid grid-cols-2 gap-4 md:gap-8 mb-6 md:mb-8">
-          <Card className="standard-card p-4 md:p-6">
-            <div className="flex items-center justify-between mb-3 md:mb-4">
-              <p className="stat-label">Completed</p>
-              <FileCheck className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary/40 transition-colors" />
-            </div>
-            <div>
-              <div className="stat-number text-heading">{completedAudits.length}</div>
-              <p className="stat-sub">Finalized audits</p>
-            </div>
-          </Card>
+        {/* Ruled Metric Strip (ref: UI-STRIP-001) */}
+        <div className="metric-strip grid-cols-2 divide-y-0 divide-x divide-border mb-6">
+          <div className="metric-cell">
+            <span className="metric-label">Completed</span>
+            <span className="metric-value">{completedAudits.length}</span>
+            <span className="metric-note">Finalized audits</span>
+          </div>
 
-          <Card className="standard-card p-4 md:p-6">
-            <div className="flex items-center justify-between mb-3 md:mb-4">
-              <p className="stat-label">Avg. score</p>
-              <Target className="h-3.5 w-3.5 md:h-4 md:w-4 text-success/40 transition-colors" />
-            </div>
-            <div>
-              <div className="stat-number text-success">{avgScore}%</div>
-              <p className="stat-sub">Average score</p>
-            </div>
-          </Card>
+          <div className="metric-cell">
+            <span className="metric-label">Average score</span>
+            <span className={cn(
+              'metric-value',
+              completedAudits.length === 0 ? 'text-muted-text' :
+              avgScore >= 85 ? 'text-success' :
+              avgScore >= 70 ? 'text-primary' : 'text-destructive'
+            )}>
+              {completedAudits.length === 0 ? '—' : `${avgScore}%`}
+            </span>
+            <span className="metric-note">Completed average</span>
+          </div>
         </div>
 
         {/* Active Assignments Section */}
@@ -219,15 +231,43 @@ export default function AuditorDashboardPage() {
                 const deadline = parseDate(a.deadline);
                 const isFuture = scheduledDate ? scheduledDate > new Date() : false;
                 const isOverdue = deadline ? deadline < new Date() : false;
+                const localDraft = draftByAuditId.get(a.id);
+                const queuedPhotoCount = queuedPhotosByAuditId[a.id] || 0;
+                const isPendingSync =
+                  localDraft?.syncStatus === 'pending_sync' ||
+                  localDraft?.syncStatus === 'syncing';
+                const isSyncError = localDraft?.syncStatus === 'sync_error';
+                const hasLocalDraft = localDraft?.syncStatus === 'draft';
 
                 return (
-                  <Card key={a.id} className="standard-card border-border/40 hover:border-primary/20 hover:shadow-md transition-all duration-300 group overflow-hidden">
+                  <Card key={a.id} className="standard-card hover:border-foreground/20 transition-colors group overflow-hidden">
                     <div className="flex flex-col md:flex-row md:items-center justify-between p-4 md:p-5 gap-4">
                       {/* Left: Title and Location */}
                       <div className="flex-1 space-y-1.5 min-w-0">
-                        <h3 className="text-[14px] font-semibold text-heading leading-tight group-hover:text-primary transition-colors truncate">
-                          {a.templateTitle}
-                        </h3>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="text-[14px] font-semibold text-heading leading-tight group-hover:text-primary transition-colors truncate">
+                            {a.templateTitle}
+                          </h3>
+                          {isPendingSync && (
+                            <Badge variant="outline" className="text-[10px] font-semibold border-primary/30 bg-primary/5 text-primary gap-1 px-2 py-0">
+                              <RefreshCw className={cn("h-2.5 w-2.5", localDraft?.syncStatus === 'syncing' && "animate-spin")} />
+                              {localDraft?.syncStatus === 'syncing' ? 'Syncing…' : 'Waiting to sync'}
+                              {queuedPhotoCount > 0 ? ` · ${queuedPhotoCount} photo${queuedPhotoCount === 1 ? '' : 's'}` : ''}
+                            </Badge>
+                          )}
+                          {isSyncError && (
+                            <Badge variant="outline" className="text-[10px] font-semibold border-destructive/30 bg-destructive/10 text-destructive gap-1 px-2 py-0">
+                              <AlertCircle className="h-2.5 w-2.5" />
+                              Sync paused
+                            </Badge>
+                          )}
+                          {hasLocalDraft && (
+                            <Badge variant="outline" className="text-[10px] font-semibold border-warning/30 bg-warning/10 text-warning gap-1 px-2 py-0">
+                              <Clock className="h-2.5 w-2.5" />
+                              Saved on device
+                            </Badge>
+                          )}
+                        </div>
                         <div className="flex items-center gap-2 text-[12px] text-muted-text">
                           <MapPin className="h-3.5 w-3.5 opacity-40 shrink-0" />
                           <span className="truncate">{a.locationName}</span>
@@ -251,7 +291,7 @@ export default function AuditorDashboardPage() {
                               "text-[12px] font-semibold tabular-nums",
                               isOverdue ? "text-destructive" : "text-heading"
                             )}>
-                              {format(deadline, 'MMM d, yyyy')}
+                              {format(deadline, 'MMM d, h:mm a')}
                             </span>
                           </div>
                         ) : null}
@@ -265,9 +305,15 @@ export default function AuditorDashboardPage() {
                             <span className="text-[11px] font-medium text-muted-text">Locked</span>
                           </div>
                         ) : (
-                          <Button size="sm" className="h-9 px-5 font-semibold text-[13px] shadow-lg shadow-primary/10 active:scale-95 transition-all" asChild>
+                          <Button size="sm" className="h-9 px-4 font-medium text-[13px]" asChild>
                             <Link href={`/dashboard/auditor/audits/${a.id}`}>
-                              {a.status === 'in_progress' ? 'Resume' : 'Start audit'}
+                              {isPendingSync
+                                ? 'View sync status'
+                                : isSyncError
+                                  ? 'Retry sync'
+                                  : a.status === 'in_progress' || hasLocalDraft
+                                    ? 'Resume'
+                                    : 'Start audit'}
                               <ChevronRight className="ml-1.5 h-3.5 w-3.5" />
                             </Link>
                           </Button>

@@ -5,8 +5,13 @@ import { useAuthSync } from '@/components/AuthProvider';
 import UpgradeModal from '@/components/UpgradeModal';
 
 export default function PlanBadge() {
-  const { plan } = useAuthSync();
+  const { plan, isSynced } = useAuthSync();
   const [modalOpen, setModalOpen] = useState(false);
+
+  // Avoid flashing "Free Plan | Upgrade" for paid orgs before auth/plan sync completes
+  if (!isSynced) {
+    return <div className="h-6 w-full" aria-hidden="true" />;
+  }
 
   const isFree = !plan || plan.toLowerCase() === 'free';
 

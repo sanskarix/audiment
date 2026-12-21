@@ -1,6 +1,12 @@
 import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  type Firestore,
+} from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -11,10 +17,27 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = getApps().length > 0 
-  ? getApps()[0] 
+const app = getApps().length > 0
+  ? getApps()[0]
   : (firebaseConfig.apiKey ? initializeApp(firebaseConfig) : null);
 
+function createFirestoreClient(): Firestore {
+  if (!app) return null as any;
+  if (typeof window === 'undefined') {
+    return getFirestore(app);
+  }
+  try {
+    return initializeFirestore(app, {
+      localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager(),
+      }),
+    });
+  } catch {
+    // Fallback if Firestore was already initialized (e.g., HMR) or IndexedDB is unavailable
+    return getFirestore(app);
+  }
+}
+
 export const auth = app ? getAuth(app) : null as any;
-export const db = app ? getFirestore(app) : null as any;
+export const db = createFirestoreClient();
 export default app;

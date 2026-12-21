@@ -65,9 +65,11 @@ service cloud.firestore {
         (isManager() && resource.data.organizationId == myOrgId()) ||
         (isAuditor() && resource.data.organizationId == myOrgId())
       );
-      allow create: if isAdmin();
-      allow update: if isAdmin() || request.auth.uid == userId;
-      allow delete: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.organizationId == myOrgId();
+      allow update: if (isAdmin() && resource.data.organizationId == myOrgId() && request.resource.data.organizationId == myOrgId()) ||
+        (request.auth.uid == userId &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'organizationId', 'isActive', 'status', 'uid']));
+      allow delete: if isAdmin() && resource.data.organizationId == myOrgId();
     }
 
 
@@ -76,90 +78,100 @@ service cloud.firestore {
     // Manager + Auditor: read all locations (filtered on client by org)
 
     match /locations/{locationId} {
-      allow read: if isAuth() && (isAdmin() || isManager() || isAuditor());
-      allow create: if isAdmin();
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+      allow read: if isAuth() && resource.data.organizationId == myOrgId() && (isAdmin() || isManager() || isAuditor());
+      allow create: if isAdmin() && request.resource.data.organizationId == myOrgId();
+      allow update: if isAdmin() && resource.data.organizationId == myOrgId() && request.resource.data.organizationId == myOrgId();
+      allow delete: if isAdmin() && resource.data.organizationId == myOrgId();
     }
 
 
     // ─── AUDIT TEMPLATES COLLECTION ──────────────────────────────────────────
-    // Admin: full CRUD (including questions subcollection)
-    // Manager + Auditor: read (to list templates; filtered by org on client)
+    // Admin: full CRUD (including questions subcollection) scoped to org
+    // Manager + Auditor: read within own org
 
     match /auditTemplates/{templateId} {
-      allow read: if isAuth() && (isAdmin() || isManager() || isAuditor());
-      allow create: if isAdmin();
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+      allow read: if isAuth() && resource.data.organizationId == myOrgId() && (isAdmin() || isManager() || isAuditor());
+      allow create: if isAdmin() && request.resource.data.organizationId == myOrgId();
+      allow update: if isAdmin() && resource.data.organizationId == myOrgId() && request.resource.data.organizationId == myOrgId();
+      allow delete: if isAdmin() && resource.data.organizationId == myOrgId();
 
       match /questions/{questionId} {
-        allow read: if isAuth() && (isAdmin() || isManager() || isAuditor());
-        allow create: if isAdmin();
-        allow update: if isAdmin();
-        allow delete: if isAdmin();
+        allow read: if isAuth() && (isAdmin() || isManager() || isAuditor()) &&
+          get(/databases/$(database)/documents/auditTemplates/$(templateId)).data.organizationId == myOrgId();
+        allow create, update, delete: if isAdmin() &&
+          get(/databases/$(database)/documents/auditTemplates/$(templateId)).data.organizationId == myOrgId();
       }
     }
 
 
     // ─── AUDITS COLLECTION ───────────────────────────────────────────────────
-    // Admin: full access
-    // Manager: read all audits (filtered by org on client); create + update
-    // Auditor: read own assigned audits; update own assigned audit (progress/submit)
+    // Admin: full access within own org
+    // Manager: read/create/update within own org
+    // Auditor: read/update own assigned audits within own org
 
     match /audits/{auditId} {
-      allow read: if isAuth() && (
+      allow read: if isAuth() && resource.data.organizationId == myOrgId() && (
         isAdmin() ||
         isManager() ||
         (isAuditor() && (resource.data.assignedAuditorId == request.auth.uid || resource.data.auditorId == request.auth.uid))
       );
-      allow create: if isAdmin() || isManager();
-      allow update: if isAdmin() || isManager() ||
-        (isAuditor() && (resource.data.assignedAuditorId == request.auth.uid || resource.data.auditorId == request.auth.uid));
-      allow delete: if isAdmin();
+      allow create: if (isAdmin() || isManager()) && request.resource.data.organizationId == myOrgId();
+      allow update: if resource.data.organizationId == myOrgId() && request.resource.data.organizationId == myOrgId() && (
+        isAdmin() || isManager() ||
+        (isAuditor() && (resource.data.assignedAuditorId == request.auth.uid || resource.data.auditorId == request.auth.uid))
+      );
+      allow delete: if isAdmin() && resource.data.organizationId == myOrgId();
     }
 
 
     // ─── AUDIT RESPONSES COLLECTION ──────────────────────────────────────────
-    // Admin: full access
-    // Manager: read all responses (to view reports)
-    // Auditor: create + read + update own responses
+    // Admin: full access within own org
+    // Manager: read within own org (to view reports)
+    // Auditor: create + read + update own responses within own org
 
     match /auditResponses/{responseId} {
       allow read: if isAuth() && (
+        resource.data.organizationId == myOrgId() ||
+        (!('organizationId' in resource.data) &&
+          get(/databases/$(database)/documents/audits/$(resource.data.auditId)).data.organizationId == myOrgId())
+      ) && (
         isAdmin() ||
         isManager() ||
         (isAuditor() && resource.data.auditorId == request.auth.uid)
       );
-      allow create: if isAuth() && (
+      allow create: if isAuth() && request.resource.data.organizationId == myOrgId() && (
         isAdmin() ||
         isManager() ||
         (isAuditor() && request.resource.data.auditorId == request.auth.uid)
       );
-      allow update: if isAdmin() || isManager() ||
-        (isAuditor() && resource.data.auditorId == request.auth.uid);
-      allow delete: if isAdmin();
+      allow update: if resource.data.organizationId == myOrgId() && request.resource.data.organizationId == myOrgId() && (
+        isAdmin() || isManager() ||
+        (isAuditor() && resource.data.auditorId == request.auth.uid)
+      );
+      allow delete: if isAdmin() && resource.data.organizationId == myOrgId();
     }
 
 
     // ─── CORRECTIVE ACTIONS COLLECTION ───────────────────────────────────────
-    // Admin: full access
-    // Manager: read + create + update (managing actions from their branches)
+    // Admin: full access within own org
+    // Manager: read + create + update within own org
     // Auditor: read own submissions; create org-scoped (auto-generated from audit batch)
 
     match /correctiveActions/{actionId} {
-      allow read: if isAuth() && (
+      allow read: if isAuth() && resource.data.organizationId == myOrgId() && (
         isAdmin() ||
         isManager() ||
         (isAuditor() && resource.data.auditorId == request.auth.uid)
       );
-      allow create: if isAuth() && (
+      allow create: if isAuth() && request.resource.data.organizationId == myOrgId() && (
         isAdmin() ||
         isManager() ||
-        (isAuditor() && request.resource.data.organizationId == myOrgId())
+        isAuditor()
       );
-      allow update: if isAdmin() || isManager();
-      allow delete: if isAdmin();
+      allow update: if resource.data.organizationId == myOrgId() && request.resource.data.organizationId == myOrgId() && (
+        isAdmin() || isManager()
+      );
+      allow delete: if isAdmin() && resource.data.organizationId == myOrgId();
     }
 
 

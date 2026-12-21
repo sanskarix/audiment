@@ -47,27 +47,13 @@ export default function ManagerCalendarPage() {
         }
         
         if (locationIds.length === 0) {
-          const snap1 = await getDocs(query(
-            collection(db, 'locations'),
-            where('organizationId', '==', orgId!),
-            where('assignedManagerIds', 'array-contains', uid!)
-          )).catch(() => ({ docs: [] }));
-          const snap2 = await getDocs(query(
-            collection(db, 'locations'),
-            where('organizationId', '==', orgId!),
-            where('managerIds', 'array-contains', uid!)
-          )).catch(() => ({ docs: [] }));
-          const snap3 = await getDocs(query(
-            collection(db, 'locations'),
-            where('organizationId', '==', orgId!),
-            where('assignedManagerId', '==', uid!)
-          )).catch(() => ({ docs: [] }));
-          const snap4 = await getDocs(query(
-            collection(db, 'locations'),
-            where('organizationId', '==', orgId!),
-            where('managerId', '==', uid!)
-          )).catch(() => ({ docs: [] }));
-          
+          const [snap1, snap2, snap3, snap4] = await Promise.all([
+            getDocs(query(collection(db, 'locations'), where('organizationId', '==', orgId!), where('assignedManagerIds', 'array-contains', uid!))).catch(() => ({ docs: [] })),
+            getDocs(query(collection(db, 'locations'), where('organizationId', '==', orgId!), where('managerIds', 'array-contains', uid!))).catch(() => ({ docs: [] })),
+            getDocs(query(collection(db, 'locations'), where('organizationId', '==', orgId!), where('assignedManagerId', '==', uid!))).catch(() => ({ docs: [] })),
+            getDocs(query(collection(db, 'locations'), where('organizationId', '==', orgId!), where('managerId', '==', uid!))).catch(() => ({ docs: [] })),
+          ]);
+
           const foundIds = new Set<string>();
           snap1.docs.forEach((d: any) => foundIds.add(d.id));
           snap2.docs.forEach((d: any) => foundIds.add(d.id));
@@ -84,26 +70,22 @@ export default function ManagerCalendarPage() {
           }
         }
 
-        const usersSnap = await getDocs(query(collection(db, 'users'), where('organizationId', '==', orgId!)));
+        const [usersSnap, snap] = await Promise.all([
+          getDocs(query(collection(db, 'users'), where('organizationId', '==', orgId!))),
+          getDocs(query(collection(db, 'audits'), where('organizationId', '==', orgId!))),
+        ]);
         const usersMap = new Map();
         usersSnap.forEach(doc => usersMap.set(doc.id, doc.data().name || doc.data().email));
 
-        const auditsQuery = query(
-          collection(db, 'audits'),
-          where('organizationId', '==', orgId!)
-        );
-
-        const snap = await getDocs(auditsQuery);
         let allAudits = snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as any));
 
         if (locationIds.length > 0) {
           const locSet = new Set(locationIds);
-          const filtered = allAudits.filter(a => 
+          allAudits = allAudits.filter(a =>
             locSet.has(a.locationId) || a.assignedManagerId === uid || a.managerId === uid
           );
-          if (filtered.length > 0) {
-            allAudits = filtered;
-          }
+        } else {
+          allAudits = allAudits.filter(a => a.assignedManagerId === uid || a.managerId === uid);
         }
 
         const fetchedAudits = allAudits.map(data => {
@@ -152,18 +134,18 @@ export default function ManagerCalendarPage() {
   return (
     <DashboardShell role="manager">
       <div className="dashboard-page-container">
-        <div className="page-header-section mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="page-header-section flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <h1 className="page-heading">Calendar</h1>
             <p className="body-text">View and manage audit schedules for your locations.</p>
           </div>
 
-          <div className="flex items-center gap-2 bg-muted/20 p-1 rounded-lg border border-border/50 shadow-sm">
+          <div className="flex items-center gap-2 bg-card p-1 rounded-lg border border-border">
             <Button
               variant="outline"
               size="icon"
               onClick={prevMonth}
-              className="h-8 w-8 hover:bg-background transition-all active:scale-95 border-border/50"
+              className="h-8 w-8 hover:bg-background border-border"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
@@ -176,7 +158,7 @@ export default function ManagerCalendarPage() {
               variant="outline"
               size="icon"
               onClick={nextMonth}
-              className="h-8 w-8 hover:bg-background transition-all active:scale-95 border-border/50"
+              className="h-8 w-8 hover:bg-background border-border"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -210,7 +192,7 @@ export default function ManagerCalendarPage() {
                       <span className={cn(
                         "text-[11px] font-semibold h-7 w-7 flex items-center justify-center rounded-lg transition-all",
                         isToday(day)
-                          ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                          ? "bg-primary text-primary-foreground"
                           : !isCurrentMonth
                             ? "text-muted-text/30"
                             : "text-body group-hover:text-primary"
@@ -218,7 +200,7 @@ export default function ManagerCalendarPage() {
                         {format(day, dateFormat)}
                       </span>
                       {dayEvents.length > 0 && (
-                        <div className="text-[9px] font-bold text-primary/60 mr-1">
+                        <div className="text-[10px] font-medium text-muted-text mr-1">
                           {dayEvents.length} {dayEvents.length === 1 ? 'Audit' : 'Audits'}
                         </div>
                       )}
@@ -237,7 +219,7 @@ export default function ManagerCalendarPage() {
                             className={cn(
                               "text-[10px] p-2 rounded-lg border transition-all duration-150 cursor-pointer select-none bg-background",
                               isExpanded 
-                                ? "border-primary/40 shadow-sm z-10 translate-x-0.5" 
+                                ? "border-primary/50 z-10" 
                                 : "border-border/50 text-body hover:border-primary/20",
                               event.status === 'in_progress' && !isExpanded && "border-l-2 border-l-primary",
                               event.status === 'completed' && !isExpanded && "border-l-2 border-l-success"
@@ -276,7 +258,7 @@ export default function ManagerCalendarPage() {
                                 </div>
                                 <div className="flex items-center gap-1 mt-1">
                                   <div className={cn(
-                                    "text-[9px] px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider",
+                                    "text-[10px] px-1.5 py-0.5 rounded-[4px] font-medium capitalize",
                                     event.status === 'completed' ? "bg-success/10 text-success" :
                                     event.status === 'in_progress' ? "bg-primary/10 text-primary" :
                                     event.status === 'scheduled' ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" :

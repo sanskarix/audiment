@@ -17,6 +17,7 @@ import { Button } from '@/components/app-ui/button';
 import { Badge } from '@/components/app-ui/badge';
 import { Switch } from '@/components/app-ui/switch';
 import { Card } from '@/components/app-ui/card';
+import { getDepartmentLabel } from '@/lib/departments';
 import {
   MoreHorizontal,
   Plus,
@@ -95,17 +96,17 @@ export default function AdminTemplatesPage() {
     <DashboardShell role="admin">
       <div className="dashboard-page-container">
         {/* Header */}
-        <div className="page-header-section mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex flex-col gap-1.5">
+        <div className="page-header-section flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-col gap-1">
             <h1 className="page-heading">Audit Templates</h1>
-            <p className="body-text text-muted-text">
+            <p className="body-text">
               Configure SOP inspection checklists across your outlets.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/dashboard/admin/templates/new">
-              <Button size="default" className="shadow-lg shadow-primary/20 font-medium h-11 px-5 text-[14px] gap-2 active:scale-95 transition-all">
+              <Button size="default" className="h-9 px-4 font-medium text-[13px] gap-2">
                 <Plus className="mr-1 h-4 w-4" /> New Template
               </Button>
             </Link>
@@ -129,18 +130,18 @@ export default function AdminTemplatesPage() {
                 <TableRow>
                   <TableCell colSpan={5} className="standard-table-cell text-center py-16">
                     <div className="flex flex-col items-center justify-center max-w-md mx-auto text-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-1">
+                      <div className="w-11 h-11 rounded-[10px] bg-muted border border-border flex items-center justify-center text-muted-foreground mb-1">
                         <ClipboardCheck className="h-6 w-6" />
                       </div>
                       <h3 className="text-base font-semibold text-heading">
-                        No templates loaded yet
+                        No templates yet
                       </h3>
                       <p className="body-text text-muted-text text-[13px] leading-relaxed">
                         Create a custom checklist from scratch.
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <Link href="/dashboard/admin/templates/new">
-                          <Button className="h-10 px-5 text-[13px] gap-2 shadow-md shadow-primary/20">
+                          <Button className="h-9 px-4 text-[13px] font-medium gap-2">
                             <Plus className="h-4 w-4" />
                             <span>Create Template</span>
                           </Button>
@@ -152,16 +153,17 @@ export default function AdminTemplatesPage() {
               ) : (
                 templates.map((t) => (
                   <TableRow key={t.id} className="standard-table-row group">
-                    <TableCell className="standard-table-cell font-normal text-heading">
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium text-[14px] text-heading group-hover:text-primary transition-colors">
-                          {t.title}
-                        </span>
-                      </div>
+                    <TableCell className="standard-table-cell">
+                      <Link
+                        href={`/dashboard/admin/templates/${t.id}/edit`}
+                        className="font-normal text-[13px] text-heading hover:text-primary hover:underline underline-offset-4 transition-colors"
+                      >
+                        {t.title}
+                      </Link>
                     </TableCell>
                     <TableCell className="standard-table-cell">
-                      <Badge variant="secondary" className="status-badge-sm badge-muted capitalize">
-                        {t.category || 'general'}
+                      <Badge variant="secondary" className="status-badge-sm badge-muted">
+                        {getDepartmentLabel(t.category || 'general')}
                       </Badge>
                     </TableCell>
                     <TableCell className="standard-table-cell tabular-nums text-body font-normal">

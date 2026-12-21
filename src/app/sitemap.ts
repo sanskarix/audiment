@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://audiment.in/solutions/restaurant-audit-software', changeFrequency: 'monthly', priority: 0.9 },
     { url: 'https://audiment.in/solutions/retail-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/solutions/hotel-audit-software', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://audiment.in/solutions/mall-audit-software', changeFrequency: 'monthly', priority: 0.9 },
     { url: 'https://audiment.in/solutions/franchise-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/solutions/food-safety-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/solutions/qsr-audit-software', changeFrequency: 'monthly', priority: 0.8 },

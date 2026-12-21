@@ -102,14 +102,13 @@ export async function GET(request: Request) {
       }
     }
 
-    // 2. Check for Corrective Action Deadlines (6 hours before)
-    // Deadline is between (now) and (now + 6 hours)
-    const sixHoursLater = new Timestamp(now.seconds + (6 * 60 * 60), now.nanoseconds);
+    // 2. Check for Corrective Action Deadlines (24 hours before — matches daily Vercel Hobby cron)
+    const twentyFourHoursLater = new Timestamp(now.seconds + (24 * 60 * 60), now.nanoseconds);
     const caRef = adminDb.collection('correctiveActions');
     const caReminderQuery = caRef
       .where('status', 'in', ['open', 'in_progress'])
       .where('deadline', '>', now)
-      .where('deadline', '<=', sixHoursLater);
+      .where('deadline', '<=', twentyFourHoursLater);
     
     const caSnap = await caReminderQuery.get();
 
@@ -129,7 +128,7 @@ export async function GET(request: Request) {
           recipientRole: 'manager',
           type: 'corrective_action',
           title: 'Corrective Action Due Soon',
-          message: `${ca.questionText || 'Task'} at ${ca.locationName || 'location'} is due in less than 6 hours.`,
+          message: `${ca.questionText || 'Task'} at ${ca.locationName || 'location'} is due within 24 hours.`,
           relatedId: ca.auditId || doc.id,
           isRead: false,
           createdAt: FieldValue.serverTimestamp()

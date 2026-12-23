@@ -165,6 +165,12 @@ export default function WebsiteRootLayout({
                     booking_method: "cal_booking",
                     page_path: window.location.pathname
                   });
+                  if (typeof window.gtag === "function") {
+                    window.gtag("event", "booking_start", {
+                      booking_method: "cal_booking",
+                      page_path: window.location.pathname
+                    });
+                  }
                 }
               });
               Cal.ns.demo("on", {
@@ -176,6 +182,12 @@ export default function WebsiteRootLayout({
                     booking_method: "cal_booking",
                     page_path: window.location.pathname
                   });
+                  if (typeof window.gtag === "function") {
+                    window.gtag("event", "generate_lead", {
+                      booking_method: "cal_booking",
+                      page_path: window.location.pathname
+                    });
+                  }
                 }
               });
             }

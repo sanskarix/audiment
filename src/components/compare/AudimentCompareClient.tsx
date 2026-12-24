@@ -514,8 +514,7 @@ export function AudimentCompareClient() {
             Every audit platform claims to digitize inspections. But operational outcomes hinge on physical evidence integrity, presence verification, automated CAPA SLAs, and flat pricing. Explore detailed comparisons below.
           </p>
           <div className="actions">
-            <DotBtn id="aud-compare-hero-signup" label="Try for Free" variant="orange" href="/signup" />
-            <DotBtn id="aud-compare-hero-cta" label="Book a Discovery Call" calAttrs={cal} />
+            <DotBtn id="aud-compare-hero-signup" label="Try for Free" variant="orange" calAttrs={cal} />
           </div>
         </section>
 
@@ -882,11 +881,10 @@ export function AudimentCompareClient() {
         <section className="center-head" style={{ borderTop: 'none', padding: '110px 32px 120px' }}>
           <h2>Ready to see how Audiment works?</h2>
           <p style={{ marginTop: 14 }}>
-            Book a discovery call and we&apos;ll walk you through how Audiment fits your specific operations.
+            Audiment is free to try, and setup takes just a few minutes.
           </p>
           <div className="actions">
-            <DotBtn id="aud-compare-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-            <DotBtn id="aud-compare-bottom-cta" label="Book a Discovery Call" calAttrs={cal} />
+            <DotBtn id="aud-compare-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
           </div>
         </section>
       </main>

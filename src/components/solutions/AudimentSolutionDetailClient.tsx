@@ -207,8 +207,7 @@ export function AudimentSolutionDetailClient({
               </p>
 
               <div className="actions" style={{ justifyContent: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
-                <DotBtn id="aud-sol-hero-signup" label="Try for Free" variant="orange" href="/signup" />
-                <DotBtn id="aud-sol-hero-cta" label={heroCtaLabel || "Book a Discovery Call"} calAttrs={cal} />
+                <DotBtn id="aud-sol-hero-signup" label="Try for Free" variant="orange" calAttrs={cal} />
                 {sampleChecklist && sampleChecklist.length > 0 && (
                   <a className="button" href="#sample-checklist" style={{ textDecoration: 'none' }}>
                     View Sample Checklist
@@ -357,11 +356,10 @@ export function AudimentSolutionDetailClient({
             <div className="aud-article-cta-box" style={{ marginBottom: 80, padding: '72px 48px' }}>
               <h3>{bottomCtaTitle || `Ready to standardize audits across your ${industry.toLowerCase()} operations?`}</h3>
               <p style={{ marginTop: 12, marginBottom: 32 }}>
-                {bottomCtaSub || 'Book a discovery call to see how Audiment runs proof-based audits across every location.'}
+                {bottomCtaSub || 'Audiment is free to try, and setup takes just a few minutes.'}
               </p>
               <div className="cta-btn-center">
-                <DotBtn id="aud-sol-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-                <DotBtn id="aud-sol-bottom-cta" label={bottomCtaLabel || "Book a Discovery Call"} calAttrs={cal} />
+                <DotBtn id="aud-sol-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
               </div>
             </div>
 

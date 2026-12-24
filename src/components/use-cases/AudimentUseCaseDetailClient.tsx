@@ -143,8 +143,7 @@ export function AudimentUseCaseDetailClient({
           </h1>
           <p>{heroSubheadline}</p>
           <div className="actions">
-            <DotBtn id="aud-uc-hero-signup" label="Try for Free" variant="orange" href="/signup" />
-            <DotBtn id="aud-uc-hero-cta" label="Book a Discovery Call" calAttrs={cal} />
+            <DotBtn id="aud-uc-hero-signup" label="Try for Free" variant="orange" calAttrs={cal} />
             <a className="button" href="#capabilities" style={{ textDecoration: 'none' }}>
               Explore capabilities
             </a>
@@ -333,11 +332,10 @@ export function AudimentUseCaseDetailClient({
         <section className="center-head" style={{ borderTop: '1px solid var(--line)', padding: '110px 32px 120px' }}>
           <h2>See how this works for your operation</h2>
           <p style={{ marginTop: 14 }}>
-            Walk through a live demo with our team. We&apos;ll map your current workflow and show you exactly where Audiment fits.
+            Audiment is free to try, and setup takes just a few minutes.
           </p>
           <div className="actions">
-            <DotBtn id="aud-uc-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-            <DotBtn id="aud-uc-bottom-cta" label="Book a Discovery Call" calAttrs={cal} />
+            <DotBtn id="aud-uc-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
           </div>
         </section>
       </main>

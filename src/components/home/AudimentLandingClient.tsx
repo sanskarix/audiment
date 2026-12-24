@@ -191,7 +191,7 @@ const features = [
     category: 'Templates & Compliance',
     title: 'Standardized blueprints & global compliance templates',
     heading: 'Build once or load compliant checklists in one click.',
-    description: 'Create reusable audit templates with custom questions, scoring weights, and severity levels—or load HACCP, FDA, EHO, and FSSAI templates and deploy across every location instantly.',
+    description: 'Create reusable audit templates with custom questions, scoring weights, and severity levels – or load HACCP, FDA, EHO, and FSSAI templates and deploy across every location instantly.',
     imageUrl: '/images/templates.webp',
   },
   {
@@ -215,37 +215,37 @@ const useCases = [
 const comparisonRows = [
   {
     capability: 'Mandatory photo evidence',
-    paper: { sym: '—', label: 'None', red: true },
+    paper: { sym: ' – ', label: 'None', red: true },
     generic: { sym: '⚠️', label: 'Optional', amber: true },
     audiment: { sym: '✓', label: 'Required per question' },
   },
   {
     capability: 'Geo-tagged verification',
-    paper: { sym: '—', label: 'None', red: true },
-    generic: { sym: '—', label: 'None', red: true },
+    paper: { sym: ' – ', label: 'None', red: true },
+    generic: { sym: ' – ', label: 'None', red: true },
     audiment: { sym: '✓', label: 'GPS-verified' },
   },
   {
     capability: 'Auto corrective actions',
-    paper: { sym: '—', label: 'None', red: true },
-    generic: { sym: '—', label: 'None', red: true },
+    paper: { sym: ' – ', label: 'None', red: true },
+    generic: { sym: ' – ', label: 'None', red: true },
     audiment: { sym: '✓', label: '48-hour SLA' },
   },
   {
     capability: 'Trend detection & alerts',
-    paper: { sym: '—', label: 'None', red: true },
-    generic: { sym: '—', label: 'None', red: true },
+    paper: { sym: ' – ', label: 'None', red: true },
+    generic: { sym: ' – ', label: 'None', red: true },
     audiment: { sym: '✓', label: '3-audit pattern alerts' },
   },
   {
     capability: 'Global compliance templates',
-    paper: { sym: '—', label: 'None', red: true },
-    generic: { sym: '—', label: 'None', red: true },
+    paper: { sym: ' – ', label: 'None', red: true },
+    generic: { sym: ' – ', label: 'None', red: true },
     audiment: { sym: '✓', label: 'HACCP, FDA, FSSAI' },
   },
   {
     capability: 'PDF compliance reports',
-    paper: { sym: '—', label: 'None', red: true },
+    paper: { sym: ' – ', label: 'None', red: true },
     generic: { sym: '⚠️', label: 'Basic export', amber: true },
     audiment: { sym: '✓', label: 'High-fidelity export' },
   },
@@ -309,7 +309,7 @@ const AudProblemCard: React.FC<{ card: typeof audProblemCards[0] }> = ({ card })
 
 const faqs = [
   { q: 'What is audit management software?', a: 'Software that replaces paper checklists with digital audits. You create templates, assign them to locations, and track results – with photo evidence, scoring, and automatic follow-up tasks.' },
-  { q: 'How does Audiment pricing work?', a: 'Audiment offers starter access for 1 location and custom quotes tailored to your active locations and audit workflow—with no hidden per-seat penalties or ERP integration fees.' },
+  { q: 'How does Audiment pricing work?', a: 'Audiment offers starter access for 1 location and custom quotes tailored to your active locations and audit workflow – with no hidden per-seat penalties or ERP integration fees.' },
   { q: 'Do my auditors need to download an app?', a: 'No. Audiment is a lightweight browser-run tool – open the link, log in, and start auditing on any phone.' },
   { q: 'Does Audiment require an internet connection?', a: 'Yes. Auditing in Audiment requires active Wi-Fi or mobile data to stream live camera photos, capture GPS coordinates, and trigger corrective actions in real time. Offline sync is not supported.' },
   { q: 'Can managers see surprise audits before the auditor arrives?', a: "No. Surprise audits stay hidden on the manager's dashboard until the auditor starts the inspection." },
@@ -359,12 +359,12 @@ const StickyFeaturesSection: React.FC = () => {
     const io =
       typeof IntersectionObserver !== 'undefined' && sectionRef.current
         ? new IntersectionObserver(
-            ([entry]) => {
-              active = entry.isIntersecting;
-              if (active) handleScroll();
-            },
-            { rootMargin: '200px 0px 200px 0px' }
-          )
+          ([entry]) => {
+            active = entry.isIntersecting;
+            if (active) handleScroll();
+          },
+          { rootMargin: '200px 0px 200px 0px' }
+        )
         : null;
 
     if (io && sectionRef.current) io.observe(sectionRef.current);
@@ -505,8 +505,7 @@ export default function AudimentLandingClient() {
               run proof-based audits, track issues to resolution, and know what&apos;s actually happening on the ground.
             </p>
             <div className="actions">
-              <DotBtn id="aud-hero-primary" label="Try for Free" variant="orange" href="/signup" />
-              <DotBtn id="aud-hero-secondary" label="Book a Call" calAttrs={cal} />
+              <DotBtn id="aud-hero-primary" label="Try for Free" variant="orange" calAttrs={cal} />
             </div>
 
             {/* Dashboard Mockup Image Preview */}

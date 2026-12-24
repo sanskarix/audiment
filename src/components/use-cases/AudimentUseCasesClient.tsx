@@ -266,18 +266,13 @@ export function AudimentUseCasesClient() {
               <div className="aud-solutions-cta-content">
                 <h2>See Audiment in action</h2>
                 <p>
-                  Tell us your operational challenge. We&apos;ll show you exactly how Audiment solves it for your team.
+                  Audiment is free to try, and setup takes just a few minutes.
                 </p>
                 <div className="aud-solutions-cta-btn-wrap">
                   <DotBtn
                     id="aud-usecases-bottom-signup"
                     label="Try for Free"
                     variant="orange"
-                    href="/signup"
-                  />
-                  <DotBtn
-                    id="aud-usecases-cta-bottom"
-                    label="Book a Discovery Call"
                     calAttrs={cal}
                   />
                 </div>

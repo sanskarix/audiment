@@ -53,7 +53,7 @@ const features = [
     category: "Compliance",
     title: "Regulatory compliance templates",
     heading: "Pass your next inspection on the first attempt.",
-    description: "Pre-built food safety and operational templates load with one click—compliant with HACCP, FDA FSMA, and regional standards like FSSAI.",
+    description: "Pre-built food safety and operational templates load with one click – compliant with HACCP, FDA FSMA, and regional standards like FSSAI.",
     imageUrl: "/images/compliance.webp",
   },
   {

@@ -1286,15 +1286,15 @@ For example:
 
 → Continue
 
-**Fail — low priority**
+**Fail – low priority**
 
 → Record finding
 
-**Fail — significant**
+**Fail – significant**
 
 → Assign corrective action
 
-**Fail — critical**
+**Fail – critical**
 
 → Follow defined escalation procedure
 
@@ -1507,7 +1507,7 @@ That is why the information coming back from each inspection has to be structure
 ## The bottom line
 
 > **Answer Box:**
-> The best industry inspection checklist is specific to the environment, easy to use in the field, tied to clear requirements, and connected to evidence and follow-up. Restaurants, hotels, retail stores, and other industries can use the same checklist structure while changing the actual checks. For multi-location teams, consistency matters—but so does allowing legitimate local differences.
+> The best industry inspection checklist is specific to the environment, easy to use in the field, tied to clear requirements, and connected to evidence and follow-up. Restaurants, hotels, retail stores, and other industries can use the same checklist structure while changing the actual checks. For multi-location teams, consistency matters – but so does allowing legitimate local differences.
 
 A useful inspection process is:
 
@@ -1979,7 +1979,7 @@ That gives management information about the QMS before an external auditor arriv
 
 ISO's internal-audit guidance describes internal auditing as a feedback mechanism for management and emphasizes that audit programs should consider process importance, changes, and previous audit results. ([ISO][2])
 
-The internal audit should therefore exist because the organization needs it—not solely because certification is approaching.
+The internal audit should therefore exist because the organization needs it – not solely because certification is approaching.
 
 ## How should ISO 9001 audit findings be handled?
 
@@ -2198,9 +2198,9 @@ As of September 4, 2026, ISO 9001:2015 remains the published edition and ISO say
 
 <BlogCTA />
 
-[1]: https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/06/20/62085.html?utm_source=chatgpt.com "ISO 9001:2015 - Quality management systems — Requirements"
+[1]: https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/06/20/62085.html?utm_source=chatgpt.com "ISO 9001:2015 - Quality management systems – Requirements"
 [2]: https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-InternalAudit.pdf?utm_source=chatgpt.com "ISO 9001 Auditing Practices Group"
-[3]: https://committee.iso.org/standard/9001?utm_source=chatgpt.com "ISO 9001 - Quality management systems — Requirements"
+[3]: https://committee.iso.org/standard/9001?utm_source=chatgpt.com "ISO 9001 - Quality management systems – Requirements"
 [4]: https://www.iso.org/standard/19011?utm_source=chatgpt.com "ISO 19011:2026 - Guidelines for auditing management systems"
 [5]: https://committee.iso.org/home/tc176/iso-9001-auditing-practices-group.html?utm_source=chatgpt.com "ISO 9001 Auditing Practices Group"
 [6]: https://committee.iso.org/sites/tc176sc2/home/news/content-left-area/news-and-updates/news-1.html?utm_source=chatgpt.com "ISO 9001 revision update"
@@ -5500,7 +5500,7 @@ But the inspector should not use N/A simply because a question is inconvenient.
 
 Where appropriate, require a short reason:
 
-> **N/A — No excavation activity on this site during the inspection period.**
+> **N/A – No excavation activity on this site during the inspection period.**
 
 That gives the reviewer context.
 
@@ -6050,13 +6050,13 @@ A manager cannot manually inspect every number with equal attention.
 
 A model can help surface:
 
-**Location 42 — unusually sharp score decline**
+**Location 42 – unusually sharp score decline**
 
-**Location 118 — repeated failure pattern**
+**Location 118 – repeated failure pattern**
 
-**Region C — sudden increase in one finding category**
+**Region C – sudden increase in one finding category**
 
-**Store 207 — result differs materially from comparable locations**
+**Store 207 – result differs materially from comparable locations**
 
 Those signals can help a quality or operations team decide where to look.
 
@@ -6468,7 +6468,7 @@ The value comes from bringing data capture closer to the observation.
 
 For example, instead of writing:
 
-> "Damaged display — Store 42"
+> "Damaged display – Store 42"
 
 and entering it into a system later, the auditor can record the observation while looking at the display and attach relevant evidence immediately.
 
@@ -8234,7 +8234,7 @@ There are audit-management platforms, quality management systems, inspection pla
 
 They do not solve the same problem.
 
-**The right quality audit software is the platform that fits the quality process you actually need to run—not the one with the longest feature list.**
+**The right quality audit software is the platform that fits the quality process you actually need to run – not the one with the longest feature list.**
 
 This guide explains what to evaluate, how AI and analytics fit into quality auditing, and how to compare different types of platforms.
 

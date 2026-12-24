@@ -118,8 +118,7 @@ export function AudimentSeoContentClient({
               </p>
 
               <div className="actions" style={{ justifyContent: 'flex-start', gap: 16 }}>
-                <DotBtn id="aud-seo-hero-signup" label="Try for Free" variant="orange" href="/signup" />
-                <DotBtn id="aud-seo-hero-cta" label="Book a Discovery Call" calAttrs={cal} />
+                <DotBtn id="aud-seo-hero-signup" label="Try for Free" variant="orange" calAttrs={cal} />
                 <a className="button" href="#content-sections" style={{ textDecoration: 'none' }}>
                   Read overview
                 </a>
@@ -165,11 +164,10 @@ export function AudimentSeoContentClient({
             <div className="aud-article-cta-box" style={{ marginBottom: 80, padding: '72px 48px' }}>
               <h3>Ready to eliminate operational issues across your locations?</h3>
               <p style={{ marginTop: 12, marginBottom: 32 }}>
-                Book a discovery call to see how Audiment runs proof-based audits across every site.
+                Audiment is free to try, and setup takes just a few minutes.
               </p>
               <div className="cta-btn-center">
-                <DotBtn id="aud-seo-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-                <DotBtn id="aud-seo-bottom-cta" label="Book a Discovery Call" calAttrs={cal} />
+                <DotBtn id="aud-seo-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
               </div>
             </div>
 

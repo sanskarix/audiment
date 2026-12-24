@@ -227,11 +227,10 @@ export function AudimentDocDetailClient({
                 <div className="aud-article-cta-box">
                   <h3>Ready to digitize your audit process?</h3>
                   <p>
-                    See how multi-location teams use proof-based audits and corrective actions to stay on top of quality and compliance.
+                    Audiment is free to try, and setup takes just a few minutes.
                   </p>
                   <div className="cta-btn-center">
-                    <DotBtn id="aud-doc-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-                    <DotBtn id="aud-article-bottom-cta" label="Book a Discovery Call" calAttrs={cal} />
+                    <DotBtn id="aud-doc-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
                   </div>
                 </div>
               </div>

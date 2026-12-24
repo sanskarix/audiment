@@ -61,11 +61,8 @@ export function InteractiveChecklistClient({ spec }: { spec: ChecklistTemplateSp
               <p className="aud-sol-detail-hero-sub">{spec.heroSubheadline}</p>
 
               <div className="actions" style={{ justifyContent: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
-                <Link id="aud-chk-hero-signup" className="button button--orange" href="/signup">
-                  Run Live in Audiment (Free)
-                </Link>
-                <a className="button" href="javascript:void(0);" id="aud-chk-hero-cta" {...cal}>
-                  Book a 15-Min Walkthrough
+                <a className="button button--orange" href="javascript:void(0);" id="aud-chk-hero-signup" {...cal}>
+                  Try for Free
                 </a>
                 <a className="button" href="#interactive-template" style={{ textDecoration: 'none' }}>
                   Preview Checklist
@@ -193,18 +190,15 @@ export function InteractiveChecklistClient({ spec }: { spec: ChecklistTemplateSp
             >
               <div>
                 <h3 style={{ margin: 0, fontSize: 20, color: 'var(--ink)' }}>
-                  Deploy this checklist across all branches in minutes
+                  Run this checklist in Audiment
                 </h3>
                 <p style={{ margin: '6px 0 0', fontSize: 14, color: 'var(--muted)' }}>
-                  100% browser-run (no app install) • Live camera lock • GPS verification • Custom multi-site quotes.
+                  Audiment is free to try, and setup takes just a few minutes.
                 </p>
               </div>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <Link className="button button--orange" href="/signup">
-                  Try Free (1 Location)
-                </Link>
-                <a className="button" href="javascript:void(0);" {...cal}>
-                  Get Multi-Site Quote
+                <a className="button button--orange" href="javascript:void(0);" {...cal}>
+                  Try for Free
                 </a>
               </div>
             </div>

@@ -169,8 +169,7 @@ export function AudimentCompareDetailClient({
             {heroSubtext || `Evaluating ${competitor}? Here's a practical comparison focused on operational outcomes, rollout realities, and how each platform handles accountability.`}
           </p>
           <div className="actions">
-            <DotBtn id="aud-comp-hero-signup" label="Try for Free" variant="orange" href="/signup" />
-            <DotBtn id="aud-comp-hero-cta" label="Book a Comparison Call" calAttrs={cal} />
+            <DotBtn id="aud-comp-hero-signup" label="Try for Free" variant="orange" calAttrs={cal} />
             {quickVerdict && (
               <a className="button" href="#verdict" style={{ textDecoration: 'none' }}>
                 Quick verdict
@@ -814,11 +813,10 @@ export function AudimentCompareDetailClient({
         <section className="center-head" style={{ borderTop: '1px solid var(--line)', padding: '110px 32px 120px' }}>
           <h2>See how they compare in your workflow</h2>
           <p style={{ marginTop: 14 }}>
-            Walk through a live demo with our team. We&apos;ll map your existing audit process and show you exactly where the operational differences show up.
+            Audiment is free to try, and setup takes just a few minutes.
           </p>
           <div className="actions">
-            <DotBtn id="aud-comp-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-            <DotBtn id="aud-comp-bottom-cta" label="Book a Comparison Call" calAttrs={cal} />
+            <DotBtn id="aud-comp-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
           </div>
         </section>
       </main>

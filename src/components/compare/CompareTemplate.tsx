@@ -73,7 +73,7 @@ export default function CompareTemplate({
     {
       question: 'How does Audiment pricing compare?',
       answer:
-        'Audiment offers 1-location starter access for evaluation (supporting up to 3 auditor logins, 25 audits/month, and live proof-verification features). For multi-location operations, plans are custom-quoted to your active branch count and scope—with unlimited frontline logins, zero per-seat fees, and no integration setup costs.',
+        'Audiment offers 1-location starter access for evaluation (supporting up to 3 auditor logins, 25 audits/month, and live proof-verification features). For multi-location operations, plans are custom-quoted to your active branch count and scope – with unlimited frontline logins, zero per-seat fees, and no integration setup costs.',
     },
     {
       question: 'How does the migration process work?',

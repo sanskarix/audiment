@@ -136,7 +136,7 @@ export function AudimentAboutClient() {
               <div className="aud-solution-card">
                 <div className="aud-solution-icon"><SVG d={I.wifi} size={20} /></div>
                 <h3>Browser-run audits:</h3>
-                <p>No app store downloads or IT rollouts—auditors open a link and capture live proof in any browser.</p>
+                <p>No app store downloads or IT rollouts – auditors open a link and capture live proof in any browser.</p>
               </div>
 
               <div className="aud-solution-card">

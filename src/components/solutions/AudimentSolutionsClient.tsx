@@ -247,8 +247,7 @@ export function AudimentSolutionsClient() {
               </p>
 
               <div className="actions" style={{ justifyContent: 'center', marginTop: 36, marginBottom: 0 }}>
-                <DotBtn id="aud-solutions-hero-signup" label="Try for Free" variant="orange" href="/signup" />
-                <DotBtn id="aud-solutions-hero-cta" label="Book a call" calAttrs={cal} />
+                <DotBtn id="aud-solutions-hero-signup" label="Try for Free" variant="orange" calAttrs={cal} />
                 <a className="button" href="#solutions-list" style={{ textDecoration: 'none' }}>
                   Explore 7 solutions
                 </a>
@@ -419,7 +418,7 @@ export function AudimentSolutionsClient() {
             },
             {
               question: 'Do branch staff or auditors need to install a native mobile app?',
-              answer: 'No. Audiment is a lightweight browser-run tool—auditors open a link in any mobile browser over Wi-Fi or mobile data with zero App Store installs.',
+              answer: 'No. Audiment is a lightweight browser-run tool – auditors open a link in any mobile browser over Wi-Fi or mobile data with zero App Store installs.',
             },
             {
               question: 'How does Audiment pricing scale as we add outlets?',
@@ -433,11 +432,10 @@ export function AudimentSolutionsClient() {
         <section className="center-head" style={{ borderTop: 'none', padding: '110px 32px 120px' }}>
           <h2>Not sure which solution fits your operations?</h2>
           <p style={{ marginTop: 14 }}>
-            Tell us what you audit today. We&apos;ll walk you through how Audiment maps to your operating model.
+            Audiment is free to try, and setup takes just a few minutes.
           </p>
           <div className="actions">
-            <DotBtn id="aud-solutions-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-            <DotBtn id="aud-solutions-bottom-cta" label="Book a Discovery Call" calAttrs={cal} />
+            <DotBtn id="aud-solutions-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
           </div>
         </section>
       </main>

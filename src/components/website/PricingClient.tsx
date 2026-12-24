@@ -130,10 +130,10 @@ const comparisonCategories: TableCategory[] = [
   {
     category: 'Capacity & Operational Limits',
     rows: [
-      { label: 'Physical locations', free: { sym: '—', label: '1 location', dim: true }, paid: { sym: '✓', label: 'Custom to active branches' } },
-      { label: 'Auditors & user logins', free: { sym: '—', label: 'Up to 3 users', dim: true }, paid: { sym: '✓', label: 'Unlimited (Zero seat fee)' } },
-      { label: 'Monthly audits allowance', free: { sym: '—', label: '25 audits / month', dim: true }, paid: { sym: '✓', label: 'Unlimited' } },
-      { label: 'Audit templates', free: { sym: '—', label: '3 templates', dim: true }, paid: { sym: '✓', label: 'Unlimited' } },
+      { label: 'Physical locations', free: { sym: ' – ', label: '1 location', dim: true }, paid: { sym: '✓', label: 'Custom to active branches' } },
+      { label: 'Auditors & user logins', free: { sym: ' – ', label: 'Up to 3 users', dim: true }, paid: { sym: '✓', label: 'Unlimited (Zero seat fee)' } },
+      { label: 'Monthly audits allowance', free: { sym: ' – ', label: '25 audits / month', dim: true }, paid: { sym: '✓', label: 'Unlimited' } },
+      { label: 'Audit templates', free: { sym: ' – ', label: '3 templates', dim: true }, paid: { sym: '✓', label: 'Unlimited' } },
       { label: 'Photo & video storage', free: { sym: '✓', label: 'Standard' }, paid: { sym: '✓', label: 'Unlimited high-res media' } },
     ],
   },
@@ -144,33 +144,33 @@ const comparisonCategories: TableCategory[] = [
       { label: 'Internet connectivity required', free: { sym: '✓', label: 'Real-time cloud sync' }, paid: { sym: '✓', label: 'Real-time cloud sync' } },
       { label: 'Live in-app photo & video proof', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
       { label: 'GPS submission verification', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
-      { label: 'Unannounced surprise audit mode', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included (hidden until arrival)' } },
+      { label: 'Unannounced surprise audit mode', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included (hidden until arrival)' } },
     ],
   },
   {
     category: 'Accountability & Corrective Actions (CAPA)',
     rows: [
       { label: 'Issue & corrective action logging', free: { sym: '✓', label: 'Manual creation' }, paid: { sym: '✓', label: 'Automated 48h SLA workflows' } },
-      { label: 'Proactive 6-hour cron alerts', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Proactive 6-hour cron alerts', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
       { label: 'Mandatory photo proof of fix', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
     ],
   },
   {
     category: 'Multi-Location Intelligence',
     rows: [
-      { label: 'Centralized multi-store overview', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
-      { label: 'Cross-branch benchmark scoring', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
-      { label: '3-consecutive low-score trend alerts', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
-      { label: 'Branch manager role scoping (RBAC)', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included (Admin / Manager / Auditor)' } },
+      { label: 'Centralized multi-store overview', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Cross-branch benchmark scoring', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: '3-consecutive low-score trend alerts', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Branch manager role scoping (RBAC)', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included (Admin / Manager / Auditor)' } },
     ],
   },
   {
     category: 'Compliance, Export & Support',
     rows: [
-      { label: 'Pre-built templates (HACCP, FDA, EHO, FSSAI)', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
-      { label: 'One-click branded PDF compliance reports', free: { sym: '—', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'Pre-built templates (HACCP, FDA, EHO, FSSAI)', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
+      { label: 'One-click branded PDF compliance reports', free: { sym: ' – ', label: 'Not included', dim: true }, paid: { sym: '✓', label: 'Included' } },
       { label: 'Standalone browser deployment (zero IT/ERP setup)', free: { sym: '✓', label: 'Included' }, paid: { sym: '✓', label: 'Included' } },
-      { label: 'Onboarding & technical support', free: { sym: '—', label: 'Self-serve', dim: true }, paid: { sym: '✓', label: 'Dedicated onboarding & priority support' } },
+      { label: 'Onboarding & technical support', free: { sym: ' – ', label: 'Self-serve', dim: true }, paid: { sym: '✓', label: 'Dedicated onboarding & priority support' } },
     ],
   },
 ];
@@ -210,7 +210,7 @@ const faqs = [
   },
   {
     q: 'How are multi-location plans billed?',
-    a: 'Every multi-location rollout is quoted custom around your active site count and audit scope—rather than charging a penalty for every store manager login.',
+    a: 'Every multi-location rollout is quoted custom around your active site count and audit scope – rather than charging a penalty for every store manager login.',
   },
   {
     q: 'Does Audiment charge per user or per location?',
@@ -283,7 +283,7 @@ export default function PricingClient() {
                   </div>
 
                   <div className="aud-pricing-cta-wrap">
-                    <DotBtn id="pricing-free-cta" label="Try for Free" href="/signup" />
+                    <DotBtn id="pricing-free-cta" label="Try for Free" calAttrs={calQuote} />
                   </div>
                 </div>
 
@@ -306,7 +306,7 @@ export default function PricingClient() {
                   <h2 className="aud-pricing-title">Paid</h2>
 
                   <p className="aud-pricing-desc">
-                    Custom multi-unit rollout scoped to your locations—no per-seat bloat.
+                    Custom multi-unit rollout scoped to your locations – no per-seat bloat.
                   </p>
 
                   <div className="aud-pricing-price-wrap">
@@ -315,7 +315,7 @@ export default function PricingClient() {
                   </div>
 
                   <div className="aud-pricing-cta-wrap">
-                    <DotBtn id="pricing-pro-cta" label="Get a quote" variant="orange" calAttrs={calQuote} />
+                    <DotBtn id="pricing-pro-cta" label="Try for Free" variant="orange" calAttrs={calQuote} />
                   </div>
                 </div>
 
@@ -471,29 +471,22 @@ export default function PricingClient() {
                 <i>branches?</i>
               </h2>
               <p className="prefooter-cta-subtext">
-                Book a 20-minute operational walkthrough with our team.
+                Audiment is free to try, and setup takes just a few minutes.
               </p>
             </div>
 
-            <div className="prefooter-cta-right" style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-              <Link
+            <div className="prefooter-cta-right">
+              <a
                 className="prefooter-cta-button"
-                href="/signup"
+                href="javascript:void(0);"
                 id="pricing-bottom-free"
+                {...calQuote}
               >
                 <span>Try for Free</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
-              </Link>
-              <a
-                className="prefooter-cta-button prefooter-cta-button--secondary"
-                href="javascript:void(0);"
-                id="pricing-bottom-quote"
-                {...calQuote}
-              >
-                <span>Get a quote</span>
               </a>
             </div>
           </div>

@@ -186,7 +186,7 @@ export default function DashboardShell({ role, children }: DashboardShellProps) 
           <div className="flex items-center gap-2 text-warning font-medium min-w-0">
             <WifiOff className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">
-              You&apos;re offline — audit changes and photos are saved on this device
+              You&apos;re offline – audit changes and photos are saved on this device
               {summary.pendingAuditsCount > 0 || summary.pendingPhotosCount > 0
                 ? ` (${summary.pendingAuditsCount} audit${summary.pendingAuditsCount === 1 ? '' : 's'}, ${summary.pendingPhotosCount} photo${summary.pendingPhotosCount === 1 ? '' : 's'} queued)`
                 : ''}.

@@ -143,7 +143,7 @@ export default function AuditReportDocument({
 
   const completedDate = audit.completedAt?.toDate
     ? format(audit.completedAt.toDate(), 'MMM d, yyyy')
-    : '—';
+    : ' – ';
 
   return (
     <div className="dashboard-page-container">
@@ -186,7 +186,7 @@ export default function AuditReportDocument({
               {audit.templateTitle}
             </h1>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-muted-foreground">
-              <span>{audit.locationName || '—'}</span>
+              <span>{audit.locationName || ' – '}</span>
               <span className="text-border">·</span>
               <span className="tabular-nums">{completedDate}</span>
               <span className="text-border">·</span>
@@ -288,7 +288,7 @@ export default function AuditReportDocument({
                         <div className="min-w-0 flex-1 space-y-1">
                           <p className={cn(
                             'text-[13.5px] leading-snug',
-                            resp.questionText === '—' ? 'text-muted-foreground italic' : 'text-heading font-normal'
+                            resp.questionText === ' – ' ? 'text-muted-foreground italic' : 'text-heading font-normal'
                           )}>
                             {resp.questionText}
                           </p>
@@ -337,7 +337,7 @@ export default function AuditReportDocument({
                           {formatSeverity(resp.severity)}
                         </span>
                         {unanswered ? (
-                          <span className="text-[13px] text-muted-foreground w-10 text-right">—</span>
+                          <span className="text-[13px] text-muted-foreground w-10 text-right"> – </span>
                         ) : isRating ? (
                           <span className={cn('text-[13px] font-medium tabular-nums w-10 text-right', passed ? 'text-success' : 'text-destructive')}>
                             {resp.score ?? 0}/10

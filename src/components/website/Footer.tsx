@@ -25,15 +25,16 @@ export const Footer: React.FC<FooterProps> = ({ service = 'demo', hideCta = fals
                 Ready to see what&apos;s actually happening at your <span className="aud-text-orange">branches?</span>
               </h2>
               <p className="prefooter-cta-subtext">
-                Book a 20-minute operational walkthrough with our team.
+                Audiment is free to try, and setup takes just a few minutes.
               </p>
             </div>
 
-            <div className="prefooter-cta-right" style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-              <Link
+            <div className="prefooter-cta-right">
+              <a
                 className="prefooter-cta-button"
-                href="/signup"
+                href="javascript:void(0);"
                 id="prefooter-signup-cta"
+                {...calAttrs}
               >
                 <span>Try for Free</span>
                 <svg
@@ -50,13 +51,6 @@ export const Footer: React.FC<FooterProps> = ({ service = 'demo', hideCta = fals
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
-              </Link>
-              <a
-                className="prefooter-cta-button prefooter-cta-button--secondary"
-                href="javascript:void(0);"
-                {...calAttrs}
-              >
-                <span>Book a Demo</span>
               </a>
             </div>
           </div>

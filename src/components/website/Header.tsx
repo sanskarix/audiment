@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CalServiceType } from '@/lib/cal';
+import { getCalAttributes, CalServiceType } from '@/lib/cal';
 
 export interface HeaderProps {
   activeNav?: 'features' | 'solutions' | 'use-cases' | 'about' | 'blog' | 'docs' | 'pricing';
@@ -14,7 +14,9 @@ export interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeNav,
   ctaId = 'aud-nav-cta',
+  service = 'general',
 }) => {
+  const calAttrs = getCalAttributes(service);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -104,14 +106,15 @@ export const Header: React.FC<HeaderProps> = ({
             Login
           </Link>
           <div className="mobile-only-cta">
-            <Link
+            <a
               className="button button--orange"
-              href="/signup"
+              href="javascript:void(0);"
               onClick={closeMenu}
               id={`${ctaId}-mobile`}
+              {...calAttrs}
             >
               Try for Free
-            </Link>
+            </a>
           </div>
         </nav>
 
@@ -128,13 +131,14 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="line horizontal bottom" />
             <span className="line vertical left" />
             <span className="line vertical right" />
-            <Link
+            <a
               className="button button--orange"
-              href="/signup"
+              href="javascript:void(0);"
               id={ctaId}
+              {...calAttrs}
             >
               Try for Free
-            </Link>
+            </a>
           </div>
           <button
             type="button"

@@ -218,48 +218,18 @@ export function AudimentBlogPostClient({
                       borderRadius: '4px',
                     }}
                   >
-                    <span
-                      style={{
-                        display: 'block',
-                        fontSize: '10.5px',
-                        fontWeight: 700,
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
-                        color: 'var(--orange)',
-                        marginBottom: '6px',
-                      }}
-                    >
-                      Run Audits in Browser
-                    </span>
                     <p
                       style={{
                         margin: '0 0 12px',
                         fontSize: '13.5px',
-                        lineHeight: 1.45,
+                        lineHeight: 1.5,
                         color: 'var(--ink)',
                         fontWeight: 500,
                       }}
                     >
-                      Enforce live photo proof, GPS check-in &amp; 48h CAPAs — free for 1 location.
+                      Audiment is free to try, and setup takes just a few minutes.
                     </p>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <DotBtn id="aud-article-sidebar-signup" label="Try for Free" variant="orange" href="/signup" />
-                      <a
-                        href="javascript:void(0);"
-                        id="aud-article-sidebar-cal"
-                        {...cal}
-                        style={{
-                          fontSize: '12.5px',
-                          fontWeight: 600,
-                          color: 'var(--muted)',
-                          textDecoration: 'underline',
-                          textAlign: 'center',
-                          padding: '4px 0',
-                        }}
-                      >
-                        Or book a 15-min walkthrough →
-                      </a>
-                    </div>
+                    <DotBtn id="aud-article-sidebar-signup" label="Try for Free" variant="orange" calAttrs={cal} />
                   </div>
                 </aside>
               ) : (
@@ -374,13 +344,12 @@ export function AudimentBlogPostClient({
 
                 {/* Bottom CTA Box */}
                 <div className="aud-article-cta-box">
-                  <h3>Run this workflow live in your mobile browser</h3>
+                  <h3>Ready to digitize your audit process?</h3>
                   <p>
-                    Start free for 1 location with mandatory live photo proof, GPS check-ins, and 48-hour CAPA tracking — or request a custom multi-site quote.
+                    Audiment is free to try, and setup takes just a few minutes.
                   </p>
                   <div className="cta-btn-center">
-                    <DotBtn id="aud-article-bottom-signup" label="Try for Free" variant="orange" href="/signup" />
-                    <DotBtn id="aud-article-bottom-cta" label="Book a Discovery Call" calAttrs={cal} />
+                    <DotBtn id="aud-article-bottom-signup" label="Try for Free" variant="orange" calAttrs={cal} />
                   </div>
                 </div>
               </div>

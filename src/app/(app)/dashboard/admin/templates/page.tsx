@@ -167,7 +167,7 @@ export default function AdminTemplatesPage() {
                       </Badge>
                     </TableCell>
                     <TableCell className="standard-table-cell tabular-nums text-body font-normal">
-                      {t.createdAt?.toDate ? t.createdAt.toDate().toLocaleDateString() : '—'}
+                      {t.createdAt?.toDate ? t.createdAt.toDate().toLocaleDateString() : ' – '}
                     </TableCell>
                     <TableCell className="standard-table-cell">
                       <div className="flex items-center">

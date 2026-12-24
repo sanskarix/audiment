@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Scheduling Software — Recurring & Surprise Checks',
+  title: 'Audit Scheduling Software – Recurring & Surprise Checks',
   description: 'Automate recurring inspections and surprise sweeps with browser-run audit scheduling software enforcing active windows, GPS, and 48h CAPAs.',
   path: '/audit-scheduling-software',
   keywords: [

@@ -110,17 +110,17 @@ export default function ManagerReportsPage() {
       try {
         // Robust Fetch for Location IDs
         let locationIds: string[] = [];
-        
+
         // Strategy 1: Check User Document
         const userRef = doc(db, 'users', uid!);
         const userSnap = await getDoc(userRef);
         const userData = userSnap.data();
-        
+
         if (userData?.assignedLocationIds || userData?.assignedLocations) {
           locationIds = userData?.assignedLocationIds || userData?.assignedLocations || [];
           console.log('Manager Reports - Found locations in user doc:', locationIds);
         }
-        
+
         // Strategy 2: Fallback to Locations Collection Query
         if (locationIds.length === 0) {
           const snap1 = await getDocs(query(
@@ -143,7 +143,7 @@ export default function ManagerReportsPage() {
             where('organizationId', '==', orgId!),
             where('managerId', '==', uid!)
           )).catch(() => ({ docs: [] }));
-          
+
           const foundIds = new Set<string>();
           snap1.docs.forEach((d: any) => foundIds.add(d.id));
           snap2.docs.forEach((d: any) => foundIds.add(d.id));
@@ -162,17 +162,17 @@ export default function ManagerReportsPage() {
         }
 
         if (locationIds.length === 0) {
-           setReports([]);
-           setLocations([]);
-           setLoading(false);
-           return;
+          setReports([]);
+          setLocations([]);
+          setLoading(false);
+          return;
         }
 
         const locationsCollSnap = await getDocs(query(
           collection(db, 'locations'),
           where('organizationId', '==', orgId!)
         ));
-        
+
         const locationSet = new Set(locationIds);
         const locs = locationsCollSnap.docs
           .filter(d => locationSet.has(d.id))
@@ -326,7 +326,7 @@ export default function ManagerReportsPage() {
                         if (scoreVal === null) {
                           return (
                             <Link href={`/dashboard/manager/reports/${report.id}`} className="block">
-                              <span className="text-[13px] font-medium text-muted-foreground tabular-nums">—</span>
+                              <span className="text-[13px] font-medium text-muted-foreground tabular-nums"> – </span>
                             </Link>
                           );
                         }

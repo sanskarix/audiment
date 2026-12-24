@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Convenience Store Audit Software — LTOs & Hygiene Proof',
+  title: 'Convenience Store Audit Software – LTOs & Hygiene Proof',
   description: 'Audit c-store foodservice, LTO promotions, coolers, and forecourts in any browser with convenience store audit software + live photo proof.',
   path: '/convenience-store-audit-software',
   keywords: [

@@ -47,17 +47,17 @@ export function getPostHubLinks(post: Pick<BlogPost, 'slug' | 'title' | 'categor
   } else if (/restaurant|kitchen|food-safety|food safety|cold-chain|cold-storage|freezer/.test(hay)) {
     primarySolution = /\bfood safety\b|cold-chain|cold-storage|freezer|hygiene/.test(hay) && !/restaurant/.test(hay)
       ? {
-          label: 'Industry Solution',
-          title: 'Food Safety Audit Software',
-          href: '/solutions/food-safety-audit-software',
-          description: 'Enforce hygiene, temperature checks, and non-conformance alerts everywhere.',
-        }
+        label: 'Industry Solution',
+        title: 'Food Safety Audit Software',
+        href: '/solutions/food-safety-audit-software',
+        description: 'Enforce hygiene, temperature checks, and non-conformance alerts everywhere.',
+      }
       : {
-          label: 'Industry Solution',
-          title: 'Restaurant Audit Software',
-          href: '/solutions/restaurant-audit-software',
-          description: 'Verify opening, hygiene, and brand standards across every kitchen.',
-        };
+        label: 'Industry Solution',
+        title: 'Restaurant Audit Software',
+        href: '/solutions/restaurant-audit-software',
+        description: 'Verify opening, hygiene, and brand standards across every kitchen.',
+      };
   } else if (/clinic|hospital|healthcare|nabh|medical-device|pharmaceutical|gxp/.test(hay)) {
     primarySolution = {
       label: 'Healthcare Solution',
@@ -176,7 +176,7 @@ export function getPostHubLinks(post: Pick<BlogPost, 'slug' | 'title' | 'categor
       label: 'Operational Guide',
       title: 'Stopping Operational Drift',
       href: '/operational-drift',
-      description: 'Why branch standards erode silently at scale—and how verified audits stop it.',
+      description: 'Why branch standards erode silently at scale – and how verified audits stop it.',
     };
   } else if (/accountab|manager|hidden|blind|skip/.test(hay)) {
     thirdLink = {

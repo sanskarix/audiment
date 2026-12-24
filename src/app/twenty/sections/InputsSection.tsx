@@ -86,7 +86,7 @@ export function InputsSection() {
             </label>
             <Input
               disabled
-              defaultValue="Audit Completed — Locked for Edits"
+              defaultValue="Audit Completed – Locked for Edits"
             />
           </div>
 

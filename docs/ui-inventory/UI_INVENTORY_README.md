@@ -1,4 +1,4 @@
-# Audiment UI Inventory — Readme & System Index
+# Audiment UI Inventory – Readme & System Index
 
 **Objective**: Comprehensive, interactive visual reference inventory of all existing UI implementations across the Audiment application.  
 **Governing Rule**: **Document first, decide later.** No UI has been simplified, consolidated, or redesigned.

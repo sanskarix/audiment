@@ -64,7 +64,7 @@ export default function CompareDevicemagic() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Charges per device or per user per month. Onboarding shift supervisors and store managers across 30+ locations creates steep per-seat software costs."
         },
         {

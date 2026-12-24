@@ -1,6 +1,6 @@
 # AEO & Invisible SEO Strategy
 
-Audiment uses an **Invisible SEO** strategy—delivering sleek human UX while embedding rich structured metadata for Search Engines and AI Answer Engines (Perplexity, ChatGPT, Claude, Gemini).
+Audiment uses an **Invisible SEO** strategy – delivering sleek human UX while embedding rich structured metadata for Search Engines and AI Answer Engines (Perplexity, ChatGPT, Claude, Gemini).
 
 ---
 

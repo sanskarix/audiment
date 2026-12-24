@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Checklist Software — Mobile Browser Proof & CAPA',
+  title: 'Audit Checklist Software – Mobile Browser Proof & CAPA',
   description: 'Replace paper checklists with audit checklist software built for mobile browsers: live photo proof blocking gallery uploads, GPS checks, and 48h SLAs.',
   path: '/use-cases/audit-checklist-software',
 })
@@ -49,11 +49,11 @@ export default function AuditChecklistSoftware() {
         }
       ]}
       faqs={[
-          {
-            question: "What is Audiment's pricing structure?",
-            answer:
-              "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to your active branch count—with zero per-user licensing fees."
-          },
+        {
+          question: "What is Audiment's pricing structure?",
+          answer:
+            "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to your active branch count – with zero per-user licensing fees."
+        },
         {
           question: "How do we import our existing Excel sheets or PDFs?",
           answer: "Our onboarding team routinely digitizes legacy spreadsheets and paper checklists into smart Audiment templates, usually within 48 hours of kickoff."

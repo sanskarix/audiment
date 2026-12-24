@@ -64,7 +64,7 @@ export default function CompareFluix() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Charges per user per month (typically $30 to $50+/user/month), making it costly to provide logins to shift supervisors and store leads across dozens of locations."
         },
         {

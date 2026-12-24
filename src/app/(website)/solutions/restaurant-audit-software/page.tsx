@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Restaurant Audit Software — Photo Proof & CAPA',
+  title: 'Restaurant Audit Software – Photo Proof & CAPA',
   description: 'Run kitchen, food safety, and shift inspections in any mobile browser with live camera proof, GPS verification, and 48-hour corrective actions.',
   path: '/solutions/restaurant-audit-software',
   keywords: [
@@ -43,14 +43,14 @@ export default function RestaurantAuditSoftware() {
       <SolutionPageTemplate
         industry="Restaurants"
         heroH1="Restaurant Audit Software – Live Photo Proof Across Kitchens"
-        heroSubheadline="Restaurant audit software from Audiment keeps every kitchen opening, food safety check, and shift standard uniform across multi-unit chains—running lightweight in any mobile browser with live camera proof, GPS verification, and 48-hour corrective actions."
+        heroSubheadline="Restaurant audit software from Audiment keeps every kitchen opening, food safety check, and shift standard uniform across multi-unit chains – running lightweight in any mobile browser with live camera proof, GPS verification, and 48-hour corrective actions."
         heroCtaLabel="Book a 15-Minute Kitchen Walkthrough"
         heroTrustNote="✓ 100% browser-run (zero app download)  •  ✓ Live camera proof (no gallery uploads)  •  ✓ Custom multi-unit pilot pricing"
         painPoints={[
           {
             title: "The 'Everything Looks Fine on Paper' Trap (Pencil-Whipping)",
             description:
-              "When checklists live on paper clipboards or unverified digital forms, shift leaders check boxes from memory between rushes. Prep tables sit unmeasured, sanitization logs are filled in at 3 PM, and walk-in coolers warm up—yet binder sheets show 100% compliance until a customer complaint or health inspection hits."
+              "When checklists live on paper clipboards or unverified digital forms, shift leaders check boxes from memory between rushes. Prep tables sit unmeasured, sanitization logs are filled in at 3 PM, and walk-in coolers warm up – yet binder sheets show 100% compliance until a customer complaint or health inspection hits."
           },
           {
             title: "The WhatsApp Group Avalanche & Reused Photos",
@@ -154,7 +154,7 @@ export default function RestaurantAuditSoftware() {
           {
             question: "Does using Audiment make our restaurants automatically compliant or certified?",
             answer:
-              "No. Audiment provides the inspection workflow to standardize procedures, capture live photo proof, track corrective actions, and maintain exportable audit histories supporting HACCP, FDA, Ecosure, Steritech, EHO, or FSSAI prep—while compliance still depends on physical execution in the kitchen."
+              "No. Audiment provides the inspection workflow to standardize procedures, capture live photo proof, track corrective actions, and maintain exportable audit histories supporting HACCP, FDA, Ecosure, Steritech, EHO, or FSSAI prep – while compliance still depends on physical execution in the kitchen."
           },
           {
             question: "How does Audiment prevent fake audits and 'pencil-whipping'?",
@@ -173,7 +173,7 @@ export default function RestaurantAuditSoftware() {
           }
         ]}
         bottomCtaTitle="See Your Kitchen Procedures Running in Audiment"
-        bottomCtaSub="Book a 15-minute multi-kitchen walkthrough. Send us your existing paper checklist or Excel sheet—we will build your live blueprint inside Audiment and show you verified on-site execution, 48-hour CAPA SLAs, and head-office risk dashboards. Zero sales pressure."
+        bottomCtaSub="Book a 15-minute multi-kitchen walkthrough. Send us your existing paper checklist or Excel sheet – we will build your live blueprint inside Audiment and show you verified on-site execution, 48-hour CAPA SLAs, and head-office risk dashboards. Zero sales pressure."
         bottomCtaLabel="Book a 15-Minute Walkthrough"
         relatedBlogLink="/blog/restaurant-audit-guide"
         breadcrumbLabel="Restaurant Audit Software"

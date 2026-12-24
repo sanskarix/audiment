@@ -1,9 +1,9 @@
-# Audiment UI Variant Decision System — Architecture & Documentation
+# Audiment UI Variant Decision System – Architecture & Documentation
 
 **Location**: `docs/ui-inventory/decisions/`  
 **Data File**: [`docs/ui-inventory/decisions/variant_decisions.json`](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/decisions/variant_decisions.json)  
 **API Endpoint**: `/api/ui-lab/decisions` (`src/app/api/ui-lab/decisions/route.ts`)  
-**Scope**: Decision recording and review only — **zero production UI changes**.
+**Scope**: Decision recording and review only – **zero production UI changes**.
 
 ---
 

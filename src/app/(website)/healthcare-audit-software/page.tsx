@@ -2,7 +2,7 @@ import SeoContentPage from '@/components/seo/SeoContentPage'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Healthcare Audit Software — Clinics & Hospitals',
+  title: 'Healthcare Audit Software – Clinics & Hospitals',
   description: 'Standardize infection control, facility safety, and clinical readiness across hospitals and clinics in any browser with live photo proof and 48h CAPAs.',
   path: '/healthcare-audit-software',
   keywords: ['healthcare audit software', 'hospital audit software', 'hospital inspection software', 'clinic inspection checklist app', 'clinical quality control'],

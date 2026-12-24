@@ -55,7 +55,7 @@ export default function CompareLumiform() {
         {
           area: "Pricing Economics & Frontline Staffing Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations – with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Charges per user per month. For a 30-location restaurant chain with 3 managers per store (90 users), Lumiform's professional tier costs €1,440 to €2,610 monthly (€17k–€31k/yr), forcing brands to ration licenses to traveling district managers only.",
         },

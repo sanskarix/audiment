@@ -64,7 +64,7 @@ export default function CompareCheckbuster() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Charges primarily per user/month, making it cost-prohibitive to give individual accounts to shift leaders, assistant managers, and store staff across 20+ locations."
         },
         {
@@ -89,7 +89,7 @@ export default function CompareCheckbuster() {
         },
         {
           title: "Zero per-seat frontline penalties",
-          text: "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—allowing you to empower your entire frontline team with individual logins without per-seat software fees."
+          text: "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations – allowing you to empower your entire frontline team with individual logins without per-seat software fees."
         }
       ]}
       whoShouldChooseCompetitor={[

@@ -97,7 +97,7 @@ export default function CompareChecklistApps() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+            "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor:
             "Generic checklist apps and task management tools (ClickUp, Asana) charge $10 to $30 per user per month. In a 50-store chain with 4 staff per store, seat fees cost $24,000 to $72,000/yr, forcing companies to ration access and return to paper.",
         },

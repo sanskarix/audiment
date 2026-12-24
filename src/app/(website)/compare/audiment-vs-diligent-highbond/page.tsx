@@ -84,7 +84,7 @@ export default function CompareDiligentHighbond() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Enterprise contracts typically starting at $25,000 to $80,000+ per year based on modules, analytics robots, and executive user seats.",
         },

@@ -78,9 +78,9 @@ export default function AdminDashboardPage() {
       setLoading(false);
       return;
     }
-    
+
     setLoading(true);
-    
+
     // 1. Subscribe to Locations
     const qLoc = query(collection(db, 'locations'), where('organizationId', '==', orgId));
     const unsubscribeLocations = onSnapshot(qLoc, (snap) => {
@@ -142,7 +142,7 @@ export default function AdminDashboardPage() {
   const stats: DashboardStats = useMemo(() => {
     const now = new Date();
     const monthStart = startOfMonth(now);
-    
+
     const thisMonthAudits = audits.filter(a => {
       const auditDate = a.scheduledDate || a.createdAt || a.completedAt;
       if (!auditDate) return false;
@@ -166,7 +166,7 @@ export default function AdminDashboardPage() {
 
     const locationStats: Record<string, { total: number; count: number }> = {};
     const deptStats: Record<string, { total: number; count: number }> = {};
-    
+
     audits.filter(a => a.status === 'completed').forEach(audit => {
       const score = audit.finalScore ?? audit.scorePercentage ?? 0;
 
@@ -306,7 +306,7 @@ export default function AdminDashboardPage() {
               "metric-value",
               (stats?.totalAuditsThisMonth ?? 0) === 0 ? "text-muted-text" : "text-success"
             )}>
-              {(stats?.totalAuditsThisMonth ?? 0) === 0 ? '—' : `${stats?.completionRate}%`}
+              {(stats?.totalAuditsThisMonth ?? 0) === 0 ? ' – ' : `${stats?.completionRate}%`}
             </span>
             <div className="flex items-center gap-3 mt-0.5">
               <Progress value={stats?.completionRate} className="h-1 flex-1 bg-muted [&>[data-slot=progress-indicator]]:bg-success" />

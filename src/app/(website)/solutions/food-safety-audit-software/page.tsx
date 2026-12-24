@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Food Safety Audit Software — HACCP, FDA & Hygiene',
+  title: 'Food Safety Audit Software – HACCP, FDA & Hygiene',
   description: 'Standardize HACCP, FDA, EHO, and FSSAI checks across every kitchen with browser-based food safety audit software, live photos, and 48h CAPAs.',
   path: '/solutions/food-safety-audit-software',
   keywords: [
@@ -38,7 +38,7 @@ export default function FoodSafetyAuditSoftware() {
       <SolutionPageTemplate
         industry="Food Safety"
         heroH1="Food Safety Audit Software – Verified Kitchen Compliance"
-        heroSubheadline="Food safety audit software from Audiment eliminates end-of-shift pencil-whipping across commercial kitchens—standardizing cold-chain temperature logs, sanitizer checks, FIFO storage, and allergen controls in any mobile browser with live photo proof and 48-hour CAPAs."
+        heroSubheadline="Food safety audit software from Audiment eliminates end-of-shift pencil-whipping across commercial kitchens – standardizing cold-chain temperature logs, sanitizer checks, FIFO storage, and allergen controls in any mobile browser with live photo proof and 48-hour CAPAs."
         painPoints={[
           {
             title: "Retrospective 'Pencil-Whipping' of Temperature Logs",
@@ -143,7 +143,7 @@ export default function FoodSafetyAuditSoftware() {
           {
             question: "How does Audiment pricing work for multi-unit kitchens?",
             answer:
-              "Audiment provides 1-location starter access for evaluation and custom quotes scoped to your active kitchens—with zero per-seat fees or integration charges."
+              "Audiment provides 1-location starter access for evaluation and custom quotes scoped to your active kitchens – with zero per-seat fees or integration charges."
           },
           {
             question: "Does Audiment certify a facility or guarantee regulatory compliance?",
@@ -173,7 +173,7 @@ export default function FoodSafetyAuditSoftware() {
           {
             question: "Can we create separate checklists for daily shift checks versus monthly comprehensive audits?",
             answer:
-              "Yes. Blueprint creators can design multiple audit templates—such as a 10-minute shift opening checklist, mid-day holding temperature log, shift handover sanitation check, and an extensive monthly quality audit. Audits can be scheduled as recurring daily or monthly assignments across specific locations."
+              "Yes. Blueprint creators can design multiple audit templates – such as a 10-minute shift opening checklist, mid-day holding temperature log, shift handover sanitation check, and an extensive monthly quality audit. Audits can be scheduled as recurring daily or monthly assignments across specific locations."
           }
         ]}
         relatedBlogLink="/blog/food-safety-compliance-software-restaurants"

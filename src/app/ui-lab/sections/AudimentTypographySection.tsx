@@ -58,11 +58,11 @@ export function AudimentTypographySection() {
             <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Body & Subtext Hierarchy</div>
             <div className="space-y-3">
               <div>
-                <p className="text-sm text-foreground">Standard Body Text (14px Regular) — Used for descriptive audit content.</p>
+                <p className="text-sm text-foreground">Standard Body Text (14px Regular) – Used for descriptive audit content.</p>
                 <p className="text-[11px] text-muted-foreground font-mono">text-sm text-foreground</p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Secondary Helper Text (12px Muted) — Used for timestamps and metadata.</p>
+                <p className="text-xs text-muted-foreground">Secondary Helper Text (12px Muted) – Used for timestamps and metadata.</p>
                 <p className="text-[11px] text-muted-foreground font-mono">text-xs text-muted-foreground</p>
               </div>
               <div>

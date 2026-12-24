@@ -65,7 +65,7 @@ export default function CompareAuditboard() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Enterprise annual SaaS contracts typically starting at $25,000 to $100,000+ per year based on licensed corporate internal auditor seats."
         },
         {
@@ -118,7 +118,7 @@ export default function CompareAuditboard() {
         },
         {
           question: "How do Audiment and AuditBoard compare on pricing?",
-          answer: "AuditBoard requires enterprise annual contracts typically starting at $25,000 to $100,000+ per year. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches—with unlimited frontline auditors and zero per-seat taxes."
+          answer: "AuditBoard requires enterprise annual contracts typically starting at $25,000 to $100,000+ per year. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches – with unlimited frontline auditors and zero per-seat taxes."
         },
         {
           question: "How does Audiment prevent audit cheating in stores?",

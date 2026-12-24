@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Inspection App — Zero-Download Browser Field Tool',
+  title: 'Inspection App – Zero-Download Browser Field Tool',
   description: 'Run mobile inspections without App Store installs. Lightweight browser inspection app with live camera proof, GPS verification, and 48-hour CAPAs.',
   path: '/inspection-app',
   keywords: [
@@ -20,7 +20,7 @@ export default function InspectionAppPage() {
       path="/inspection-app"
       title="Inspection App"
       heroH1="Inspection App – Zero-Install Mobile Checks With Live Proof"
-      heroSubheadline="Inspection app workflows in Audiment run directly in any smartphone browser with zero App Store downloads—giving operations teams live camera enforcement, GPS verification, and automated 48-hour corrective actions."
+      heroSubheadline="Inspection app workflows in Audiment run directly in any smartphone browser with zero App Store downloads – giving operations teams live camera enforcement, GPS verification, and automated 48-hour corrective actions."
       primaryKeyword="inspection app"
       operationalScenario={{
         title: "Why traditional mobile apps stall across franchise and store teams",
@@ -59,7 +59,7 @@ export default function InspectionAppPage() {
         {
           question: "Do field teams download an App Store or Google Play binary?",
           answer:
-            "No. Audiment is a full browser-run lightweight tool—inspectors open it on Safari or Chrome on any smartphone without installing or updating native binaries."
+            "No. Audiment is a full browser-run lightweight tool – inspectors open it on Safari or Chrome on any smartphone without installing or updating native binaries."
         },
         {
           question: "Does it require active internet on-site?",
@@ -69,7 +69,7 @@ export default function InspectionAppPage() {
         {
           question: "How does pricing work for multi-unit rollouts?",
           answer:
-            "Audiment includes 1-location starter access for testing and custom multi-unit quotes built around active sites—no per-user licensing surcharges."
+            "Audiment includes 1-location starter access for testing and custom multi-unit quotes built around active sites – no per-user licensing surcharges."
         },
         {
           question: "Can we inspect without ERP or POS integrations?",

@@ -64,7 +64,7 @@ function StructuredData() {
             "name": "How does Audiment pricing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Audiment offers starter access for 1 location and custom pricing for multi-location networks tailored to your active branches and audit volume—with no per-seat penalties or integration fees."
+              "text": "Audiment offers starter access for 1 location and custom pricing for multi-location networks tailored to your active branches and audit volume – with no per-seat penalties or integration fees."
             }
           },
           {
@@ -162,7 +162,7 @@ function StructuredData() {
           {
             "@type": "HowToStep",
             "name": "Audit on-site",
-            "text": "The auditor walks the floor and completes the checklist directly in any mobile browser—no app download needed.",
+            "text": "The auditor walks the floor and completes the checklist directly in any mobile browser – no app download needed.",
             "url": "https://audiment.in#how-it-works"
           },
           {

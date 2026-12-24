@@ -40,11 +40,11 @@ export default function HiddenOperationalIssuesPage() {
         path="/hidden-operational-issues"
         categoryTag="Operational Visibility"
         heroH1="Hidden Operational Issues in Multi-Location Operations"
-        heroSubheadline="Most multi-unit failures don't happen suddenly—they stay buried in disconnected spreadsheets, chat threads, and optimistic branch self-reports until an escalation forces attention."
+        heroSubheadline="Most multi-unit failures don't happen suddenly – they stay buried in disconnected spreadsheets, chat threads, and optimistic branch self-reports until an escalation forces attention."
         sections={[
           {
             title: '1. Why Multi-Location Failures Stay Invisible to Leadership',
-            content: `Leadership teams rarely lack data—they lack trustworthy ground-truth signals. Across distributed restaurant, retail, and hospitality networks, three blind spots hide real branch conditions:
+            content: `Leadership teams rarely lack data – they lack trustworthy ground-truth signals. Across distributed restaurant, retail, and hospitality networks, three blind spots hide real branch conditions:
 
 • Delayed reporting cycles: Monthly area manager visits compiled into weekend Excel decks mean HQ learns about hygiene or merchandising breakdowns 3 to 4 weeks after they began.
 • Chat-buried exceptions: Broken freezers, missing signage, and safety hazards get snapped into local WhatsApp groups and vanish under hundreds of daily messages with no status tracking.
@@ -70,7 +70,7 @@ export default function HiddenOperationalIssuesPage() {
             title: '4. Turning Visibility Into Verified Closure',
             content: `Spotting a hidden issue only creates value when the fix is verified. In Audiment, critical inspection failures automatically create assigned Corrective Action tasks with a 48-hour SLA deadline and automated reminders.
 
-Store managers cannot close an issue with a single click—they must submit fresh photographic proof of the completed repair for corporate or regional review, turning invisible recurring problems into a measurable, auditable resolution trail.`,
+Store managers cannot close an issue with a single click – they must submit fresh photographic proof of the completed repair for corporate or regional review, turning invisible recurring problems into a measurable, auditable resolution trail.`,
           },
         ]}
         faqs={[

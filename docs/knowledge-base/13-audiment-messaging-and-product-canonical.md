@@ -24,7 +24,7 @@ Write in a **grounded, practical, operational, founder-native voice**. Never use
 | :--- | :--- |
 | Operational clarity / operational visibility | *"Know what's actually happening at every branch."* |
 | Streamline compliance | *"Run audits without faking or delay."* |
-| Systemic bottlenecks | *"See which outlets keep failing—and why."* |
+| Systemic bottlenecks | *"See which outlets keep failing – and why."* |
 | Seamlessly / Empower / Leverage | Direct action verbs: *build, inspect, track, verify, resolve, flag*. |
 | Enterprise control infrastructure | *"Audit management system built for multi-location teams."* |
 | Pencil-whipping (as main hero headline) | Use as secondary narrative explaining why fake checklists happen; keep primary positioning on audit management. |
@@ -33,7 +33,7 @@ Write in a **grounded, practical, operational, founder-native voice**. Never use
 
 ## 3. Verified Product Capabilities (Exact Specs Only)
 
-Use these exact technical facts — never exaggerate or invent features:
+Use these exact technical facts – never exaggerate or invent features:
 
 1. **Proof-Based Auditing & Live Camera Capture:**
    - Per-question `requiresPhoto` toggle in the Template Builder.
@@ -53,7 +53,7 @@ Use these exact technical facts — never exaggerate or invent features:
    - Question types: `yes_no` (`1.0` / `0.0`) and `rating_10` (`rating / 10`).
    - Severity weights: `low = 1`, `medium = 2`, `critical = 5`.
    - Score $S = \left(\frac{\sum N_i \cdot W_i}{\sum W_i}\right) \times 100$.
-   - Grades: `excellent` ($\ge 90$), `good` ($75\text{–}89$), `needs_improvement` ($60\text{–}74$), `fail` ($< 60$), and **`critical_fail`** (overrides percentage grade whenever any critical question fails — e.g., a 92% audit with one failed critical food-safety item is graded `critical_fail`).
+   - Grades: `excellent` ($\ge 90$), `good` ($75\text{–}89$), `needs_improvement` ($60\text{–}74$), `fail` ($< 60$), and **`critical_fail`** (overrides percentage grade whenever any critical question fails – e.g., a 92% audit with one failed critical food-safety item is graded `critical_fail`).
 6. **Surprise Audits, Scheduling & Audit Lock Guard:**
    - Recurring schedules (`daily`, `weekly`, `monthly`) with batch publish (up to 30 instances).
    - Surprise Audit toggle (`isSurprise = true`) and Audit Lock Guard blocking early access before `scheduledDate`.
@@ -64,7 +64,7 @@ Use these exact technical facts — never exaggerate or invent features:
 8. **RBAC, Multi-Tenancy & Offline Fieldwork:**
    - Strict multi-tenant isolation (`organizationId` scoped on every document + server-verified Firebase Auth JWT claims for `Admin`, `Manager`, `Auditor`).
    - Offline fieldwork capability with automatic sync when connectivity returns (highlighted in blogs for basements, hospital OTs, remote resort villas, and cold rooms).
-   - 100% BYOD on standard mobile browsers/smartphones — zero proprietary tablets or hardware purchases required.
+   - 100% BYOD on standard mobile browsers/smartphones – zero proprietary tablets or hardware purchases required.
 
 ---
 
@@ -121,7 +121,7 @@ When publishing repurposed content on LinkedIn, Medium, Substack, Quora, Reddit,
 ## 6. Natural Mention Templates (By Platform)
 
 - **LinkedIn Thought Leadership (Problem-First):**
-  - Open with an operational failure pattern (e.g., *"Why 95% compliance scores in spreadsheets still lead to Swiggy de-listings"* or *"How gallery photo uploads quietly turn daily kitchen checks into theatre"*), share the concrete threshold/framework from the KB, and add a single grounded mention: *"This is why we built Audiment around live camera-only proof, GPS check-ins, and 48-hour photo-verified CAPAs—so operations teams know what's actually happening at every outlet without living in WhatsApp groups."*
+  - Open with an operational failure pattern (e.g., *"Why 95% compliance scores in spreadsheets still lead to Swiggy de-listings"* or *"How gallery photo uploads quietly turn daily kitchen checks into theatre"*), share the concrete threshold/framework from the KB, and add a single grounded mention: *"This is why we built Audiment around live camera-only proof, GPS check-ins, and 48-hour photo-verified CAPAs – so operations teams know what's actually happening at every outlet without living in WhatsApp groups."*
 - **Quora / Reddit / Community Answers (Direct Utility First):**
   - Answer the question completely using KB checklists, statutory docs, or scoring math first. Cite the relevant pillar blog (`https://audiment.in/blog/...`) as a deeper reference, and mention Audiment only where tool mechanics matter (e.g., flat per-location pricing vs per-seat fees when inviting store staff or franchisees).
 - **Medium / Substack / Guest Posts (Deep Playbook):**

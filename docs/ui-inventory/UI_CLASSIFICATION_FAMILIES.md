@@ -1,4 +1,4 @@
-# Audiment UI Classification — Component Families, Design Variants & Contextual Usages
+# Audiment UI Classification – Component Families, Design Variants & Contextual Usages
 
 This document establishes the three-tier classification layer above the raw inventory records:
 1. **Component Family**: The broad functional type (e.g. Search Input, Action Button, Status Badge).

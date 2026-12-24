@@ -13,7 +13,7 @@
 
 Audiment is an enterprise-grade, high-trust compliance and audit management platform engineered specifically for multi-location businesses (QSR chains, franchise networks, retail outlets, hospitality, and healthcare). 
 
-Multi-outlet founders and operations heads cannot physically inspect every branch daily. Traditional audit workflows suffer from **pencil-whipping**—field staff completing checklists without visiting branches, uploading old photos via WhatsApp, or falsifying compliance. Audiment replaces unreliable manual checks with a trusted digital system that guarantees ground-truth operational accountability.
+Multi-outlet founders and operations heads cannot physically inspect every branch daily. Traditional audit workflows suffer from **pencil-whipping** – field staff completing checklists without visiting branches, uploading old photos via WhatsApp, or falsifying compliance. Audiment replaces unreliable manual checks with a trusted digital system that guarantees ground-truth operational accountability.
 
 ### 1.2 Tagline & Positioning
 * **Tagline:** Audit smarter. Manage better.
@@ -453,7 +453,7 @@ Never use the following abstract SaaS jargon in Audiment UI or documentation:
 | :--- | :--- |
 | *Operational clarity / visibility* | "Know what's actually happening at every branch." |
 | *Streamline compliance* | "Run audits without faking or delay." |
-| *Systemic bottlenecks* | "See which outlets keep failing—and why." |
+| *Systemic bottlenecks* | "See which outlets keep failing – and why." |
 | *Seamless / Empower / Leverage* | Use plain, direct verbs (build, inspect, track, resolve). |
 | *Enterprise-grade control system* | "Audit management built for multi-outlet teams." |
 

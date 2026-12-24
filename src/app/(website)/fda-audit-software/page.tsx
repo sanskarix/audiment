@@ -57,7 +57,7 @@ export default function Page() {
           },
           {
             title: 'How Audiment enforces FDA and FSMA compliance',
-            content: 'Audiment combines proof-based mobile checklists with automated Corrective and Preventive Action (CAPA) tracking and executive rollup dashboards. Critical safety checkpoints require in-app camera evidence and GPS location verification, eliminating pencil-whipping. Any deviation—such as hot holding below 135°F or cold storage above 41°F—automatically generates an SLA-tracked corrective action assigned directly to the shift manager with mandatory remediation photo proof.',
+            content: 'Audiment combines proof-based mobile checklists with automated Corrective and Preventive Action (CAPA) tracking and executive rollup dashboards. Critical safety checkpoints require in-app camera evidence and GPS location verification, eliminating pencil-whipping. Any deviation – such as hot holding below 135°F or cold storage above 41°F – automatically generates an SLA-tracked corrective action assigned directly to the shift manager with mandatory remediation photo proof.',
           },
           {
             title: 'Operational outcome for multi-location food brands',

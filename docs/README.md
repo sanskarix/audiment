@@ -1,6 +1,6 @@
 # Audiment Documentation Hub
 
-Welcome to the official documentation for **Audiment**—an enterprise-grade, high-trust compliance and audit management platform engineered for multi-location businesses.
+Welcome to the official documentation for **Audiment** – an enterprise-grade, high-trust compliance and audit management platform engineered for multi-location businesses.
 
 > **Narrative Anchor:** *"You can't be everywhere."*  
 > Audiment replaces unreliable manual checks and "pencil-whipping" with ground-truth operational accountability through timestamped photo proof, Flash Verification (video presence audits), automated 48-hour CAPA workflows, and trend detection.

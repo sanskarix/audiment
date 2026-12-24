@@ -125,7 +125,7 @@ export default function CompareSafetyCulture() {
         },
         {
           question: "Why does Audiment restrict photo gallery uploads while SafetyCulture allows them?",
-          answer: "Allowing gallery uploads enables 'couch-auditing'—auditors uploading screenshots, stock images, or photos taken weeks prior. Audiment restricts uploads to the live in-app camera with automatic timestamps and geo-coordinates, ensuring photos represent the actual condition of the store at that exact moment."
+          answer: "Allowing gallery uploads enables 'couch-auditing' – auditors uploading screenshots, stock images, or photos taken weeks prior. Audiment restricts uploads to the live in-app camera with automatic timestamps and geo-coordinates, ensuring photos represent the actual condition of the store at that exact moment."
         },
         {
           question: "Can we migrate our existing SafetyCulture checklists to Audiment?",

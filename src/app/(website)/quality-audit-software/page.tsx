@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Quality Audit Software — Defect Proof & 48h CAPAs',
+  title: 'Quality Audit Software – Defect Proof & 48h CAPAs',
   description: 'Run standardized QA inspections in any browser with quality audit software enforcing live photo proof, weighted scoring, and 48h CAPAs.',
   path: '/quality-audit-software',
   keywords: [
@@ -59,7 +59,7 @@ export default function QualityAuditSoftwarePage() {
           {
             title: 'Slow Defect Closure & Repeat Audit Findings',
             description:
-              'When failed QA checks stay in static spreadsheets, managers close tickets verbally without uploading proof—causing the exact same error next month.',
+              'When failed QA checks stay in static spreadsheets, managers close tickets verbally without uploading proof – causing the exact same error next month.',
           },
         ]}
         features={[
@@ -71,7 +71,7 @@ export default function QualityAuditSoftwarePage() {
           {
             title: 'Live Camera Defect Documentation',
             description:
-              'Capture live photos of gauges, packaging seals, and line setups directly in the mobile browser—blocking old gallery images and stamping server time + GPS.',
+              'Capture live photos of gauges, packaging seals, and line setups directly in the mobile browser – blocking old gallery images and stamping server time + GPS.',
           },
           {
             title: 'Closed-Loop CAPA & 3-Audit Drift Alerts',

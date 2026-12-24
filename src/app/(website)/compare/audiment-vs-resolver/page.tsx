@@ -84,7 +84,7 @@ export default function CompareResolver() {
         {
           area: "Pricing Structure & Frontline Scalability",
           audiment:
-            "Provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline logins and zero per-seat fees.",
+            "Provides 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline logins and zero per-seat fees.",
           competitor:
             "Charges enterprise annual licensing ($15,000 to $40,000+/year) based on named investigator seats, incident volumes, and corporate modules.",
         },
@@ -96,7 +96,7 @@ export default function CompareResolver() {
         },
         {
           title: "Rigorous 48-hour store-level CAPA SLAs",
-          text: "Store-level defects—like broken reach-in thermometers or blocked emergency exits—require immediate fixes. Audiment triggers automated 48-hour SLAs with mandatory photo proof to guarantee store managers correct issues promptly.",
+          text: "Store-level defects – like broken reach-in thermometers or blocked emergency exits – require immediate fixes. Audiment triggers automated 48-hour SLAs with mandatory photo proof to guarantee store managers correct issues promptly.",
         },
         {
           title: "No seat tax on frontline store teams",

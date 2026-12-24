@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     const missedAuditsQuery = auditsRef
       .where('status', 'in', ['published', 'assigned', 'in_progress'])
       .where('deadline', '<', now);
-    
+
     const missedAuditsSnap = await missedAuditsQuery.get();
     summary.auditsProcessed = missedAuditsSnap.size;
 
@@ -102,14 +102,14 @@ export async function GET(request: Request) {
       }
     }
 
-    // 2. Check for Corrective Action Deadlines (24 hours before — matches daily Vercel Hobby cron)
+    // 2. Check for Corrective Action Deadlines (24 hours before – matches daily Vercel Hobby cron)
     const twentyFourHoursLater = new Timestamp(now.seconds + (24 * 60 * 60), now.nanoseconds);
     const caRef = adminDb.collection('correctiveActions');
     const caReminderQuery = caRef
       .where('status', 'in', ['open', 'in_progress'])
       .where('deadline', '>', now)
       .where('deadline', '<=', twentyFourHoursLater);
-    
+
     const caSnap = await caReminderQuery.get();
 
     for (const doc of caSnap.docs) {

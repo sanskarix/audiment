@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Compliance Software — Global Field Proof',
+  title: 'Audit Compliance Software – Global Field Proof',
   description: 'Run consistent brand, hygiene, and safety audits in any browser with audit compliance software built for live camera proof, GPS verification, and CAPAs.',
   path: '/audit-compliance-software',
   keywords: [
@@ -30,7 +30,7 @@ export default function AuditComplianceSoftware() {
       features={[
         {
           title: "Global Standard & Custom Blueprints",
-          description: "Deploy standardized checklists for Codex HACCP, FDA FSMA, UK EHO, Ecosure/Steritech internal prep, ISO 9001 floor checks, or custom brand SOPs in seconds—zero version drift."
+          description: "Deploy standardized checklists for Codex HACCP, FDA FSMA, UK EHO, Ecosure/Steritech internal prep, ISO 9001 floor checks, or custom brand SOPs in seconds – zero version drift."
         },
         {
           title: "Hardware-Level Anti-Cheat Guardrails",
@@ -59,7 +59,7 @@ export default function AuditComplianceSoftware() {
         {
           question: "How is Audiment priced for multi-site teams?",
           answer:
-            "Audiment offers 1-location starter access for evaluation and custom quotes tailored to your active branch footprint—without per-seat pricing penalties."
+            "Audiment offers 1-location starter access for evaluation and custom quotes tailored to your active branch footprint – without per-seat pricing penalties."
         },
         {
           question: "Which regulatory frameworks can we standardize on Audiment?",
@@ -74,7 +74,7 @@ export default function AuditComplianceSoftware() {
         {
           question: "Do we need IT integrations before launching?",
           answer:
-            "No. Audiment is a lightweight standalone browser tool with zero POS or ERP integrations required—built to complement your stack alongside one-click PDF exports."
+            "No. Audiment is a lightweight standalone browser tool with zero POS or ERP integrations required – built to complement your stack alongside one-click PDF exports."
         },
         {
           question: "Does using Audiment replace legal or regulatory certification?",

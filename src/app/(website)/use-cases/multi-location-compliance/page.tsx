@@ -13,7 +13,7 @@ export default function MultiLocationCompliance() {
       path="/use-cases/multi-location-compliance"
       title="Multi-Location Compliance Software"
       heroH1="Multi-Location Compliance Software – Verified Standards Across Branches"
-      heroSubheadline="Multi-location compliance runs automatically when every branch submits live camera evidence and GPS checks in a mobile browser—giving head office real-time visibility without store-by-store guessing."
+      heroSubheadline="Multi-location compliance runs automatically when every branch submits live camera evidence and GPS checks in a mobile browser – giving head office real-time visibility without store-by-store guessing."
       primaryKeyword="multi-location compliance"
       operationalScenario={{
         title: "What changes when compliance is verified, not assumed",
@@ -49,11 +49,11 @@ export default function MultiLocationCompliance() {
         }
       ]}
       faqs={[
-          {
-            question: "What is Audiment's pricing structure?",
-            answer:
-              "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active locations—with zero per-seat license fees."
-          },
+        {
+          question: "What is Audiment's pricing structure?",
+          answer:
+            "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active locations – with zero per-seat license fees."
+        },
         {
           question: "How does Audiment verify that audits were actually completed on-site?",
           answer: "Photos must be taken live on-site – gallery uploads are disabled. GPS location is checked against the registered branch address. If the auditor isn't at the location, the system flags it."

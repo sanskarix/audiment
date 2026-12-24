@@ -85,7 +85,7 @@ export default function CompareMastercontrol() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Enterprise life sciences software pricing based on licensed cleanroom seats, plant sites, and validated modules ($30,000 to $100,000+/year), plus heavy software validation fees.",
         },

@@ -1,4 +1,4 @@
-# Audiment UI Inventory — Final Completeness Verification & Coverage Report (Phase 8)
+# Audiment UI Inventory – Final Completeness Verification & Coverage Report (Phase 8)
 
 **Date**: 2026-10-13  
 **Status**: 100% Complete (All 8 Phases Finished)  
@@ -82,11 +82,11 @@ Every item has been catalogued with stable sequential identifiers, cross-referen
 ## 6. Durable Artifacts Index
 
 All documentation is committed and accessible under [`docs/ui-inventory/`](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory):
-- [UI_INVENTORY_README.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_INVENTORY_README.md) — Master guide & navigation.
-- [UI_SCOPE_REPORT.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_SCOPE_REPORT.md) — Architectural scope & methodology.
-- [UI_ROUTE_INVENTORY.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_ROUTE_INVENTORY.md) — 69 application routes ledger.
-- [UI_COMPONENT_INVENTORY.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_COMPONENT_INVENTORY.md) — 433 catalogued component entries.
-- [UI_COMPONENT_SPECS.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_COMPONENT_SPECS.md) — Visual specifications for all 333 in-app implementations.
-- [UI_DESIGN_TOKENS.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_DESIGN_TOKENS.md) — OKLCH palettes, radius scales, spacing scales, and utility classes.
-- [UI_DUPLICATE_CANDIDATES.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_DUPLICATE_CANDIDATES.md) — 50 duplicate library pairs & portal pattern discrepancies.
-- [UI_INSPECTION_LEDGER.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_INSPECTION_LEDGER.md) — Status accounting for all 266 source files (0 pending).
+- [UI_INVENTORY_README.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_INVENTORY_README.md) – Master guide & navigation.
+- [UI_SCOPE_REPORT.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_SCOPE_REPORT.md) – Architectural scope & methodology.
+- [UI_ROUTE_INVENTORY.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_ROUTE_INVENTORY.md) – 69 application routes ledger.
+- [UI_COMPONENT_INVENTORY.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_COMPONENT_INVENTORY.md) – 433 catalogued component entries.
+- [UI_COMPONENT_SPECS.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_COMPONENT_SPECS.md) – Visual specifications for all 333 in-app implementations.
+- [UI_DESIGN_TOKENS.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_DESIGN_TOKENS.md) – OKLCH palettes, radius scales, spacing scales, and utility classes.
+- [UI_DUPLICATE_CANDIDATES.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_DUPLICATE_CANDIDATES.md) – 50 duplicate library pairs & portal pattern discrepancies.
+- [UI_INSPECTION_LEDGER.md](file:///Users/sanskar/Documents/Asellus/Audiment/docs/ui-inventory/UI_INSPECTION_LEDGER.md) – Status accounting for all 266 source files (0 pending).

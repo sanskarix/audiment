@@ -69,7 +69,7 @@ export default function CompareFulcrum() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations – with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Charges per user per month ($35 to $60+/user/month). For a 30-store retail brand with 3 managers per store (90 users), Fulcrum costs $3,150 to $5,400 monthly for spatial survey software.",
         },

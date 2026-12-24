@@ -75,7 +75,7 @@ export default function QSRAuditSoftware() {
           {
             title: "Automated 48-Hour CAPA for Critical Safety Lapses",
             description:
-              "Failing any critical severity item—such as an undercooked protein probe or an uncalibrated holding cabinet—automatically generates a Corrective Action task in the store manager's queue with a 48-hour SLA and photo-verified resolution requirement."
+              "Failing any critical severity item – such as an undercooked protein probe or an uncalibrated holding cabinet – automatically generates a Corrective Action task in the store manager's queue with a 48-hour SLA and photo-verified resolution requirement."
           },
           {
             title: "Regional Dashboards & Automated 3-Strike Trend Detection",
@@ -142,7 +142,7 @@ export default function QSRAuditSoftware() {
           {
             question: "How does Audiment pricing work for multi-location operations?",
             answer:
-              "Audiment offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits per month, and live proof verification). For multi-location QSR chains, plans are custom-quoted around your active store count—with unlimited frontline users and zero per-seat or integration fees."
+              "Audiment offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits per month, and live proof verification). For multi-location QSR chains, plans are custom-quoted around your active store count – with unlimited frontline users and zero per-seat or integration fees."
           },
           {
             question: "Why do paper checklists and spreadsheets fail when a QSR chain reaches 30–50 outlets?",
@@ -167,7 +167,7 @@ export default function QSRAuditSoftware() {
           {
             question: "How does Audiment handle corrective actions when an audit fails?",
             answer:
-              "When an inspection reveals a critical failure—such as a broken holding cabinet or an unstocked handwash station—the platform automatically generates a Corrective Action task in the location manager's queue with an enforceable 48-hour SLA. The manager receives automated reminders and must submit notes along with fresh photo proof before the task can be marked resolved."
+              "When an inspection reveals a critical failure – such as a broken holding cabinet or an unstocked handwash station – the platform automatically generates a Corrective Action task in the location manager's queue with an enforceable 48-hour SLA. The manager receives automated reminders and must submit notes along with fresh photo proof before the task can be marked resolved."
           },
           {
             question: "Can we run audits without an internet connection in basement or remote kitchens?",

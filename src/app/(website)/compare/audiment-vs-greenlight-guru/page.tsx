@@ -65,7 +65,7 @@ export default function CompareGreenlightGuru() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Specialized MedTech pricing typically starting at $15,000 to $50,000+ per year based on medical device engineering seats and compliance modules."
         },
         {
@@ -114,7 +114,7 @@ export default function CompareGreenlightGuru() {
         },
         {
           question: "How do Audiment and Greenlight Guru compare on pricing?",
-          answer: "Greenlight Guru charges specialized MedTech eQMS subscriptions typically starting at $15,000+ per year. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches—with unlimited frontline auditors and zero per-seat taxes."
+          answer: "Greenlight Guru charges specialized MedTech eQMS subscriptions typically starting at $15,000+ per year. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches – with unlimited frontline auditors and zero per-seat taxes."
         },
         {
           question: "How does Audiment prevent audit cheating in stores?",

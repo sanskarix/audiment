@@ -1,4 +1,4 @@
-# Audiment — Platform Training Guide
+# Audiment – Platform Training Guide
 
 > This is the complete, role-by-role training reference for Audiment. It covers every page, every UI element, and every workflow available in the platform, derived directly from the codebase.
 
@@ -14,7 +14,7 @@
 4. [Auditor Dashboard](#auditor-dashboard)
 5. [Notifications](#notifications)
 6. [Screenshots Directory & Folder Structure](#screenshots-directory--folder-structure)
-7. [AI Video Generator — Step-to-Screenshot Mapping Index](#ai-video-generator--step-to-screenshot-mapping-index)
+7. [AI Video Generator – Step-to-Screenshot Mapping Index](#ai-video-generator--step-to-screenshot-mapping-index)
 8. [Step-by-Step Workflow Tutorials](#step-by-step-workflow-tutorials)
 
 
@@ -48,10 +48,10 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **Page heading:** "Overview" with the subtext "View key metrics and statistics across your branches."
 - **Trend Alert Banners** (if any exist): Yellow warning banners at the top showing locations that have scored below threshold on 3 consecutive audits. Each banner has a "View Reports" link and a dismiss (x) button.
 - **KPI Cards (3 across):**
-  - **Audits** — Total audit count for the current calendar month
-  - **Completion Rate** — Percentage of audits completed this month, with a thin progress bar
-  - **Actions** — Count of currently open corrective actions; this card is clickable and links to the CAPA page
-- **Location Performance Bar Chart** — A bar chart showing each location's average audit score across all completed audits. Bars are color-coded: green (>= 90%), blue (>= 70%), red (< 70%).
+  - **Audits** – Total audit count for the current calendar month
+  - **Completion Rate** – Percentage of audits completed this month, with a thin progress bar
+  - **Actions** – Count of currently open corrective actions; this card is clickable and links to the CAPA page
+- **Location Performance Bar Chart** – A bar chart showing each location's average audit score across all completed audits. Bars are color-coded: green (>= 90%), blue (>= 70%), red (< 70%).
 
 **How it updates:** All four data sets (locations, audits, corrective actions, trend alerts) update in real time using Firebase listeners.
 
@@ -72,12 +72,12 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **Page heading:** "Audits" with the subtext "Manage audits and schedules."
 - **"New Audit" button** (top right): Opens the audit creation dialog.
 - **Search bar**: Searches across template title, location name, status, and assigned manager name.
-- **Filter dropdowns** (4 filters): Status, Location, Manager — any combination can be active simultaneously.
+- **Filter dropdowns** (4 filters): Status, Location, Manager – any combination can be active simultaneously.
 - **Audits table** with columns: Template Title, Location, Manager, Scheduled Date, Deadline, Status, Actions (Edit icon).
 - **Status badges:** Scheduled (gray), Pending (orange), In Progress (blue), Deadline Hit (red), Completed (green), Missed (red).
 - **Sort order:** Incomplete audits first by scheduledDate ascending. Completed audits last by completedAt descending.
 
-**New Audit Dialog — Fields:**
+**New Audit Dialog – Fields:**
 
 | Field | Options | Notes |
 |---|---|---|
@@ -109,7 +109,7 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **"New Template" button**: Opens the Template Builder.
 - **Table of all active templates** with columns: Title, Number of Questions, Created Date, Actions.
 
-**Template Builder — Per-Question Fields:**
+**Template Builder – Per-Question Fields:**
 
 | Field | Options | Notes |
 |---|---|---|
@@ -139,7 +139,7 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **"Add Location" button**: Opens the location creation dialog.
 - **Locations table** with columns: Name, City, Managers, Status (Active/Inactive toggle), Actions (Edit).
 
-**Add Location Dialog — Fields:**
+**Add Location Dialog – Fields:**
 
 | Field | Notes |
 |---|---|
@@ -174,7 +174,7 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **Filter dropdown**: Filter by Role (Manager / Auditor), Location, Status (Active / Inactive).
 - **Users table** with columns: Name, Email, Role, Status (Active toggle), Actions (Edit, Delete, Send Password Reset).
 
-**Add User Dialog — Fields:**
+**Add User Dialog – Fields:**
 
 | Field | Options / Notes |
 |---|---|
@@ -184,7 +184,7 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 | Role | Manager or Auditor |
 | Assigned Manager | Dropdown (Auditor role only); links the auditor to a manager |
 
-**Edit User Dialog — Fields:**
+**Edit User Dialog – Fields:**
 
 | Field | Notes |
 |---|---|
@@ -209,9 +209,9 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **Page heading:** "Actions" with the subtext "Track and resolve issues."
 - **Pending count badge** (top right): Live count of all non-resolved CAPAs, animates with a pulse.
 - **Summary KPI cards (3 across):**
-  - **Overdue** — Count of CAPAs where deadline < now
-  - **Critical** — Count of CAPAs with severity = critical
-  - **Upcoming** — "48h" label (CAPAs auto-created with 48-hour deadlines)
+  - **Overdue** – Count of CAPAs where deadline < now
+  - **Critical** – Count of CAPAs with severity = critical
+  - **Upcoming** – "48h" label (CAPAs auto-created with 48-hour deadlines)
 - **Search bar**: Searches by location name, issue description, or manager name.
 - **Status filter dropdown**: All / Open / In Progress / Resolved / Overdue.
 - **CAPAs table** with columns: Location, Issue (the failed question text), Severity, Deadline (turns red if overdue), Status, Actions (Edit, Review).
@@ -221,8 +221,8 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 **Edit CAPA (Reassign):** Opens a dialog to change the Assigned Manager and Deadline for any CAPA.
 
 **Review CAPA (Resolve/Reject):** When a manager marks a CAPA as completed, the "Review" button appears. The admin can:
-- **Resolve** — sets status to resolved
-- **Reject** — sends the CAPA back to in_progress
+- **Resolve** – sets status to resolved
+- **Reject** – sends the CAPA back to in_progress
 - The dialog also shows the manager's resolution note and any evidence photos. Clicking a photo opens a full-screen lightbox.
 
 
@@ -267,11 +267,11 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **"Dispatch Flashmob" button**: Opens the dispatch dialog.
 - **Success banner**: Appears after a successful dispatch with the auditor's name.
 - **Two tabs:**
-  - **Active Requests** — All published flashmob requests sorted by publishedAt descending. Each row shows: Auditor name, Location, Deadline. Has a "Cancel" button.
-  - **History** — All completed flashmob audits sorted by submittedAt descending. Each row shows: Auditor, Location, Submitted date. Has a link to the full report and a delete button.
+  - **Active Requests** – All published flashmob requests sorted by publishedAt descending. Each row shows: Auditor name, Location, Deadline. Has a "Cancel" button.
+  - **History** – All completed flashmob audits sorted by submittedAt descending. Each row shows: Auditor, Location, Submitted date. Has a link to the full report and a delete button.
 - **Search bar** on History tab: Filters by location name or auditor name.
 
-**Dispatch Dialog — Fields:**
+**Dispatch Dialog – Fields:**
 
 | Field | Options | Notes |
 |---|---|---|
@@ -388,12 +388,12 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 **Single Assign Dialog:**
 - Shows the audit template name and location.
 - Dropdown of active auditors who report to this manager.
-- "Assign" button — sets assignedAuditorId, changes status to assigned, sends an audit_assigned notification to the auditor.
+- "Assign" button – sets assignedAuditorId, changes status to assigned, sends an audit_assigned notification to the auditor.
 
 **Bulk Assign Dialog:**
 - Shows how many audits are selected.
 - Single auditor dropdown.
-- "Bulk Assign" button — assigns all selected audits simultaneously, sends one notification per audit.
+- "Bulk Assign" button – assigns all selected audits simultaneously, sends one notification per audit.
 
 
 ---
@@ -430,14 +430,14 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **Page heading:** "Auditors" with the subtext "Manage and track the performance of your auditor team."
 - **"Add Auditor" button**: Opens a lightweight add dialog (Name + Email only; creates a Firestore record).
 - **KPI Cards (3 across):**
-  - **Team Size** — Total auditor count
-  - **Compliance** — Overall team performance
-  - **Missions** — Total audit count across all team auditors
+  - **Team Size** – Total auditor count
+  - **Compliance** – Overall team performance
+  - **Missions** – Total audit count across all team auditors
 - **Search bar**: Searches by name or email.
 - **Filter dropdown**: All / Active Only / Inactive Only.
 - **Auditors table** with columns: Name, Email, Status (Active toggle), Actions (three-dot menu).
 - **Row is clickable**: Takes you to the individual auditor profile page.
-- **Actions menu**: "Send Reset Link" — sends a Firebase password reset email to the auditor.
+- **Actions menu**: "Send Reset Link" – sends a Firebase password reset email to the auditor.
 - **Active toggle**: Enables/disables the auditor directly from the table.
 
 **Individual Auditor Profile Page (`/dashboard/manager/auditors/[id]`):**
@@ -461,8 +461,8 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 **What you see:**
 - **Page heading:** "Actions"
 - **Two tabs:**
-  - **Open Issues** — CAPAs with status open or in_progress
-  - **Resolved** — CAPAs with status completed or resolved
+  - **Open Issues** – CAPAs with status open or in_progress
+  - **Resolved** – CAPAs with status completed or resolved
 - **CAPA cards** (each card shows): Location name, Failed question text, Severity badge, Deadline, Status, "Resolve" button.
 - Real-time listener: New CAPAs appear instantly without page refresh.
 
@@ -470,7 +470,7 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **Issue Details**: Shows the original question, location, and severity.
 - **Resolution Note**: Free-text area to describe what was done.
 - **Evidence Photo section**:
-  - "Start Camera" button — opens an in-browser live camera feed using the device's rear camera.
+  - "Start Camera" button – opens an in-browser live camera feed using the device's rear camera.
   - Camera view shows the live feed; "Capture" takes a photo and shows a preview.
   - "Retake" allows recapturing.
   - File picker alternative for photos from device gallery.
@@ -496,8 +496,8 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 - **Reports table**: All completed audits for managed locations, sorted by most recent first. Columns: Template, Location, Auditor, Score %, Completed Date, link to full report.
 
 **Detailed Report Page (`/dashboard/manager/reports/[auditId]`):**
-- **Back arrow** (top left) — returns to reports list.
-- **"Export PDF" button** (top right) — generates and downloads the report as a PDF named `{Location}-{Template}-{date}.pdf`.
+- **Back arrow** (top left) – returns to reports list.
+- **"Export PDF" button** (top right) – generates and downloads the report as a PDF named `{Location}-{Template}-{date}.pdf`.
 - **Critical Failure banner**: Red alert box showing count of critical failures if any exist.
 - **Report hero section**: Template title, Location name, Auditor name, Completed date, GPS coordinates.
 - **Score ring**: Circular score display with color coding (green/blue/red).
@@ -536,8 +536,8 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 **What you see:**
 - **Page heading:** "Overview" with the subtext "Manage your assigned audits and track your performance."
 - **KPI Cards (2 across):**
-  - **Completed** — Total finalized audits count
-  - **Avg. Score** — Average score % across all completed audits
+  - **Completed** – Total finalized audits count
+  - **Avg. Score** – Average score % across all completed audits
 - **"Active Audits" section heading** with badge showing count of required audits.
 - **Search bar**: Filter active audits by template name or location name.
 - **Filter button** (desktop only).
@@ -567,7 +567,7 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 
 **What you see (Header):**
 - **"Back" button**: If there are unsaved changes, clicking this opens the Unsaved Progress dialog.
-- **"Question X of N"** — Current question position.
+- **"Question X of N"** – Current question position.
 - **"Save" button**: Saves current progress mid-audit without submitting.
 - **Progress bar**: Animated bar filling from left to right as questions are answered.
 
@@ -575,7 +575,7 @@ Audiment has three user roles. Each role has a different dashboard and a scoped 
 A dialog immediately appears when the audit page loads:
 - Title: "Location Required"
 - Message: "To begin and verify this audit accurately, you must allow location access."
-- Button: "Enable Location" — triggers the browser's native geolocation permission prompt.
+- Button: "Enable Location" – triggers the browser's native geolocation permission prompt.
 
 **Question Area (main content):**
 - **Severity badge**: CRITICAL (red), MEDIUM (gray), or LOW (gray).
@@ -585,7 +585,7 @@ A dialog immediately appears when the audit page loads:
   - **Yes/No** (yes_no type): Two large buttons (Yes = green when selected, No = red when selected).
   - **Rating** (rating type): A grid of 10 numbered buttons (1-10). Selected number highlights in primary color.
 - **Photos section** (below the answer):
-  - "Take Photo" button — opens the in-app camera.
+  - "Take Photo" button – opens the in-app camera.
   - Uploaded photo thumbnails with a x delete button on hover.
   - If PHOTO REQUIRED and no photo is uploaded, a red pulsing warning shows.
 - **Notes section**: A text area for observations about this specific question.
@@ -614,9 +614,9 @@ A dialog immediately appears when the audit page loads:
 
 **Unsaved Progress Dialog (Exit Guard):**
 Appears when clicking "Back" with unsaved answers. Three options:
-- **Continue Auditing** — Closes dialog, stays on the page
-- **Exit Without Saving** — Navigates away without saving
-- **Save and Leave** — Saves progress then navigates away
+- **Continue Auditing** – Closes dialog, stays on the page
+- **Exit Without Saving** – Navigates away without saving
+- **Save and Leave** – Saves progress then navigates away
 
 
 ---
@@ -635,35 +635,35 @@ Appears when clicking "Back" with unsaved answers. Three options:
 
 **Flashmob Wizard (6 steps with a visual progress breadcrumb):**
 
-**Step 1 — Site (Select Branch):**
+**Step 1 – Site (Select Branch):**
 - Dropdown of all org locations. If launched from an "Assigned" request, the location is pre-filled.
 
-**Step 2 — Capture (Record Video):**
+**Step 2 – Capture (Record Video):**
 - Full live camera viewfinder (rear camera, 1280x720 ideal).
-- "Record" button — starts recording (uses MediaRecorder with best available codec).
+- "Record" button – starts recording (uses MediaRecorder with best available codec).
 - **60-second countdown timer**: Recording automatically stops at 60 seconds. Auditor can stop manually.
 - On stop, the video blob is saved and the wizard advances to the Review step.
 
-**Step 3 — Review (Check Footage):**
+**Step 3 – Review (Check Footage):**
 - Plays back the recorded video for review.
 - "Retake" button: Discards the video and returns to Step 2.
 - "Looks Good" button: Advances to Step 4.
 
-**Step 4 — ID Proof (Take Selfie):**
+**Step 4 – ID Proof (Take Selfie):**
 - Camera switches to front-facing (selfie mode).
-- "Capture Selfie" button — takes a still photo of the auditor.
+- "Capture Selfie" button – takes a still photo of the auditor.
 - Selfie confirms auditor identity at the time of submission.
 
-**Step 5 — Verify (Submitting):**
+**Step 5 – Verify (Submitting):**
 - Shows a preview of the selfie.
-- "Submit" button — triggers the submission sequence:
+- "Submit" button – triggers the submission sequence:
   1. Attempts to capture GPS coordinates (5-second timeout; non-blocking if it fails).
   2. Uploads the video to Cloudinary via /api/upload.
   3. Uploads the selfie to Cloudinary via /api/upload.
   4. Creates a flashmobAudits document with videoUrl, selfieUrl, latitude, longitude, locationId, auditorId, submittedAt.
   5. If linked to a dispatched request, marks the flashmobAuditRequests document as completed.
 
-**Step 6 — Done (Success):**
+**Step 6 – Done (Success):**
 - Success confirmation screen with "Go to Dashboard" button.
 
 
@@ -677,9 +677,9 @@ Appears when clicking "Back" with unsaved answers. Three options:
 **What you see:**
 - **Page heading:** "Audit History" with the subtext "View and review your completed audits."
 - **KPI Cards (3 across):**
-  - **Total Audits** — Total completed (standard + flashmob combined)
-  - **Avg. Performance** — Overall average score %
-  - **Best Score** — Highest single audit score %
+  - **Total Audits** – Total completed (standard + flashmob combined)
+  - **Avg. Performance** – Overall average score %
+  - **Best Score** – Highest single audit score %
 - **Search bar**: Filters by template title or location name.
 - **History table** with columns: Type badge (Standard or Flashmob), Template / Audit Name, Location, Completed Date, Score %, Link to report.
 - **Sort order:** Most recently completed first.
@@ -838,7 +838,7 @@ screenshots/
         └── security_settings.png
 ```
 
-## AI Video Generator — Step-to-Screenshot Mapping Index
+## AI Video Generator – Step-to-Screenshot Mapping Index
 
 > **Notice for AI Video & Media Agents:** Since AI video generators do not possess OCR to read text inside screenshots, use this explicit step-by-screenshot lookup table. Each tutorial step below specifies the exact file path to load for visual video generation.
 
@@ -937,8 +937,8 @@ screenshots/
 3. Click **"Add Location"** `[Screenshot: screenshots/admin/locations/add_location_modal.png]`
 4. Enter the **Location Name** (e.g. "Koramangala Branch")
 5. Enter the **Address** and **City**
-6. (Optional) Set **Start Time** — the default scheduled time for audits at this branch
-7. (Optional) Set **EOD / Deadline Time** — the default audit deadline time for this branch
+6. (Optional) Set **Start Time** – the default scheduled time for audits at this branch
+7. (Optional) Set **EOD / Deadline Time** – the default audit deadline time for this branch
 8. In the **Managers** field, search and select one or more managers to assign `[Screenshot: screenshots/admin/locations/select_manager_dropdown.png]`
 9. Click **"Add Location"** `[Screenshot: screenshots/admin/locations/locations_list.png]`
 
@@ -1002,10 +1002,10 @@ The assigned manager immediately receives an audit_assigned (or surprise_audit) 
 5. Set **Scheduled Date** (the date of the **first** occurrence)
 6. Set **Deadline** (the deadline of the **first** occurrence; the same duration window is applied to all future occurrences)
 7. Select **Frequency**:
-   - **Daily** — one audit per day
-   - **Weekly** — one audit per week; set "Repeat Until" to control when the series ends
-   - **Monthly** — one audit per month; set "Repeat Until" to control when the series ends
-8. Set **Repeat Until** — the last date of the recurring series (max 30 instances will be created)
+   - **Daily** – one audit per day
+   - **Weekly** – one audit per week; set "Repeat Until" to control when the series ends
+   - **Monthly** – one audit per month; set "Repeat Until" to control when the series ends
+8. Set **Repeat Until** – the last date of the recurring series (max 30 instances will be created)
 9. (Optional) Toggle **Surprise Audit** ON
 10. Click **"Publish Audit"**
 
@@ -1057,7 +1057,7 @@ Each selected audit is assigned simultaneously. One notification per audit is se
 1. Log in to the **Auditor dashboard** `[Screenshot: screenshots/auditor/overview/dashboard.png]`
 2. On the Overview page, find an active audit card
 3. Click **"Start Audit"** (or "Continue Audit" if already started)
-4. A dialog asks for **Location Permission** — click **"Enable Location"** and allow browser access
+4. A dialog asks for **Location Permission** – click **"Enable Location"** and allow browser access
 5. For each question: `[Screenshots: screenshots/auditor/execution/question_1.png -> question_2.png -> question_3.png -> question_4.png]`
    - Read the question text and severity badge
    - Select **Yes / No** (for Yes/No questions) or tap a **number 1-10** (for rating questions)
@@ -1068,7 +1068,7 @@ Each selected audit is assigned simultaneously. One notification per audit is se
 7. Click **"Save"** at any time to save progress mid-audit without submitting
 8. On the **last question**, the "Next" button becomes **"Submit Audit"**
 9. Click **"Submit Audit"**
-10. The system verifies GPS location. If location cannot be confirmed, a "Location Verification Failed" dialog appears — enable location and click **"Try Again"**
+10. The system verifies GPS location. If location cannot be confirmed, a "Location Verification Failed" dialog appears – enable location and click **"Try Again"**
 11. On success, you are redirected to the Auditor Overview page
 
 
@@ -1133,8 +1133,8 @@ CAPAs are auto-created when an auditor submits a critical failure in an audit.
 5. In the review dialog:
    - Read the manager's **resolution note**
    - View the **evidence photos** (click to fullscreen)
-   - If satisfied: click **"Resolve"** — status becomes resolved
-   - If not satisfied: click **"Reject"** — status returns to in_progress
+   - If satisfied: click **"Resolve"** – status becomes resolved
+   - If not satisfied: click **"Reject"** – status returns to in_progress
 
 
 ---
@@ -1184,27 +1184,27 @@ The auditor immediately receives a surprise_audit push notification. The request
 3. On the **Assigned** tab, find the dispatched request with the deadline
 4. Click **"Start"** on that request card
 
-**Step 1 — Site:** The location is pre-filled from the dispatch `[Screenshots: screenshots/auditor/flashmob/step1_location.png & step1_arrival_confirmed.png]`. Click "Continue".
+**Step 1 – Site:** The location is pre-filled from the dispatch `[Screenshots: screenshots/auditor/flashmob/step1_location.png & step1_arrival_confirmed.png]`. Click "Continue".
 
-**Step 2 — Capture:** `[Screenshots: screenshots/auditor/flashmob/step2_capture_feed.png & step2_recording_active.png]`
+**Step 2 – Capture:** `[Screenshots: screenshots/auditor/flashmob/step2_capture_feed.png & step2_recording_active.png]`
 - Click **"Record"** to start video recording (max 60 seconds)
 - Walk through the location to capture live footage
 - Click **"Stop"** (or wait for auto-stop at 60s)
 
-**Step 3 — Review:** `[Screenshot: screenshots/auditor/flashmob/step3_video_review.png]`
+**Step 3 – Review:** `[Screenshot: screenshots/auditor/flashmob/step3_video_review.png]`
 - Watch the recorded video
 - Click **"Retake"** if you need to redo it
 - Click **"Looks Good"** to proceed
 
-**Step 4 — ID Proof:** `[Screenshot: screenshots/auditor/flashmob/step4_id_proof.png]`
+**Step 4 – ID Proof:** `[Screenshot: screenshots/auditor/flashmob/step4_id_proof.png]`
 - Camera switches to front-facing
 - Click **"Capture Selfie"** to take your identity photo
 
-**Step 5 — Verify:** `[Screenshot: screenshots/auditor/flashmob/step5_final_verification.png]`
+**Step 5 – Verify:** `[Screenshot: screenshots/auditor/flashmob/step5_final_verification.png]`
 - Review the selfie preview
 - Click **"Submit"**
 
-**Step 6 — Done:** Success confirmation screen.
+**Step 6 – Done:** Success confirmation screen.
 
 
 ---
@@ -1252,8 +1252,8 @@ The auditor immediately receives a surprise_audit push notification. The request
 3. Click the **"Organization"** tab
 4. Edit **Organization Name** if needed
 5. Change **Timezone** to the correct timezone for your org
-6. Set **Default Start Time** — the default time audits begin
-7. Set **Default End Time** — the default deadline time for audits
+6. Set **Default Start Time** – the default time audits begin
+7. Set **Default End Time** – the default deadline time for audits
 8. Click **"Save Changes"**
 9. (Optional) Click the **camera icon** on the organization logo area to upload a brand logo
 

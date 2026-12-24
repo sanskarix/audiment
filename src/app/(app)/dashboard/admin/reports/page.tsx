@@ -247,7 +247,7 @@ export default function AdminReportsPage() {
                         if (scoreVal === null) {
                           return (
                             <Link href={`/dashboard/admin/reports/${report.id}`} className="block">
-                              <span className="text-[13px] font-medium text-muted-foreground tabular-nums">—</span>
+                              <span className="text-[13px] font-medium text-muted-foreground tabular-nums"> – </span>
                             </Link>
                           );
                         }

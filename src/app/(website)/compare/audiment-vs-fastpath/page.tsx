@@ -19,7 +19,7 @@ export default function CompareFastpath() {
       heroSubtext="Fastpath (a Delinea company) is a specialized IT security and audit tool for Segregation of Duties (SOD) and user access controls across ERP systems like SAP, NetSuite, Oracle, and Microsoft Dynamics 365. Audiment is an operational audit platform purpose-built for multi-unit retail, restaurant, and franchise networks to verify daily store standards, food safety, and brand execution."
       quickVerdict={{
         verdictSummary:
-          "Fastpath is engineered for IT auditors, security administrators, and CFOs auditing Segregation of Duties (SOD) conflicts, privileged user access, and financial transaction controls inside enterprise ERPs (SAP, NetSuite, Microsoft Dynamics 365, Oracle). It identifies internal control risks—such as preventing the same user from creating purchase orders and issuing vendor payments. However, Fastpath has zero application to physical store operations: it does not inspect real-world facilities, cannot check refrigerator temperatures or restroom cleanliness, and has no mobile frontline audit workflow. Audiment is purpose-built for physical store operations: mobile browser execution without app downloads, live in-app camera verification, GPS submission gating, automated 48-hour CAPA SLAs, and flat pricing with unlimited frontline users.",
+          "Fastpath is engineered for IT auditors, security administrators, and CFOs auditing Segregation of Duties (SOD) conflicts, privileged user access, and financial transaction controls inside enterprise ERPs (SAP, NetSuite, Microsoft Dynamics 365, Oracle). It identifies internal control risks – such as preventing the same user from creating purchase orders and issuing vendor payments. However, Fastpath has zero application to physical store operations: it does not inspect real-world facilities, cannot check refrigerator temperatures or restroom cleanliness, and has no mobile frontline audit workflow. Audiment is purpose-built for physical store operations: mobile browser execution without app downloads, live in-app camera verification, GPS submission gating, automated 48-hour CAPA SLAs, and flat pricing with unlimited frontline users.",
         audimentBestFor:
           "Operations directors, COOs, franchise leaders, and store quality managers who need to inspect physical store locations, verify food safety (HACCP/FDA/FSSAI), enforce brand standards, and track 48-hour store CAPA tickets on employee smartphones without ERP security overhead.",
         competitorBestFor:
@@ -84,7 +84,7 @@ export default function CompareFastpath() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Pricing is based on ERP systems connected and active ERP user counts ($10,000 to $50,000+/year), structured as enterprise cybersecurity software.",
         },

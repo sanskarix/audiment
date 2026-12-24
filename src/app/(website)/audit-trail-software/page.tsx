@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Trail Software — Live Photo, GPS & CAPA Logs',
+  title: 'Audit Trail Software – Live Photo, GPS & CAPA Logs',
   description: 'Build tamper-resistant records with browser-based audit trail software capturing live camera proof, GPS timestamps, and closed-loop CAPA logs.',
   path: '/audit-trail-software',
   keywords: [
@@ -20,7 +20,7 @@ export default function AuditTrailSoftwarePage() {
       path="/audit-trail-software"
       title="Audit Trail Software"
       heroH1="Audit Trail Software – Verifiable Field Evidence & Immutable Logs"
-      heroSubheadline="Audit trail software from Audiment records live in-browser camera photos, server timestamps, browser GPS coordinates, and closed-loop CAPA resolutions—replacing dispute-prone binders and chat photos."
+      heroSubheadline="Audit trail software from Audiment records live in-browser camera photos, server timestamps, browser GPS coordinates, and closed-loop CAPA resolutions – replacing dispute-prone binders and chat photos."
       primaryKeyword="audit trail software"
       operationalScenario={{
         title: "Why paper logs and WhatsApp threads fail regulatory scrutiny",

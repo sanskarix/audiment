@@ -90,7 +90,7 @@ export default function AdminAuditsPage() {
 
   const fetchData = async () => {
     if (!isSynced || !orgId) return;
-    
+
     try {
       // Fetch Org Settings
       const orgRef = doc(db, 'organizations', orgId);
@@ -107,7 +107,7 @@ export default function AdminAuditsPage() {
       const qAudits = query(collection(db, 'audits'), where('organizationId', '==', orgId));
       const auditSnap = await getDocs(qAudits);
       const fetched = auditSnap.docs.map(d => ({ id: d.id, ...d.data() } as any));
-      
+
       const toDate = (val: any): Date => {
         if (!val) return new Date(0);
         if (typeof val.toDate === 'function') return val.toDate();
@@ -172,7 +172,7 @@ export default function AdminAuditsPage() {
   const handlePublish = async () => {
     const template = templates.find(t => t.id === formData.templateId);
     const location = locations.find(l => l.id === formData.locationId);
-    
+
     if (!template || !location || !formData.managerId || !formData.scheduledDate || !formData.deadline) {
       alert('Please select a template, location, manager, start time, and deadline.');
       return;
@@ -218,11 +218,11 @@ export default function AdminAuditsPage() {
         if (hasRepeatUntil && formData.scheduledDate && formData.repeatUntil) {
           const diffTime = formData.repeatUntil.getTime() - formData.scheduledDate.getTime();
           const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-          
+
           if (formData.recurring === 'daily') occurrences = diffDays + 1;
           else if (formData.recurring === 'weekly') occurrences = Math.floor(diffDays / 7) + 1;
           else if (formData.recurring === 'monthly') occurrences = Math.floor(diffDays / 30) + 1;
-          
+
           // Safety cap
           occurrences = Math.min(Math.max(occurrences, 1), 30);
         }
@@ -357,11 +357,11 @@ export default function AdminAuditsPage() {
                 });
               } else if (!editingAuditId) {
                 const today = new Date();
-                
+
                 const { start: st, end: et } = getDefaultTimes();
                 const [startH, startM] = st.split(':').map(Number);
                 const [endH, endM] = et.split(':').map(Number);
-                
+
                 const start = new Date(today);
                 start.setHours(startH, startM, 0, 0);
 
@@ -413,7 +413,7 @@ export default function AdminAuditsPage() {
                         const eligibleManagers = managers.filter(m => assignedIds.includes(m.id));
                         // Auto-select the manager when this location has exactly one assigned manager
                         const autoManagerId = eligibleManagers.length === 1 ? eligibleManagers[0].id : '';
-                        
+
                         const { start: st, end: et } = getDefaultTimes(val);
                         setFormData(prev => {
                           const updates = {
@@ -805,7 +805,7 @@ export default function AdminAuditsPage() {
                   const now = new Date();
                   const deadline = a.deadline?.toDate();
                   const isDeadlineHit = a.status === 'missed' || (a.status !== 'completed' && deadline && deadline < now);
-                  
+
                   return (
                     <TableRow key={a.id} className={cn(
                       "standard-table-row group",
@@ -818,73 +818,73 @@ export default function AdminAuditsPage() {
                         {a.locationName}
                       </TableCell>
                       <TableCell className="standard-table-cell">{getStatusBadge(a)}</TableCell>
-                    <TableCell className="standard-table-cell">
-                      <div className="flex flex-col gap-0.5 font-normal">
-                        <span className="text-[13px] font-normal text-body">
-                          {a.deadline?.toDate ? format(a.deadline.toDate(), 'MMM d, yyyy') : '—'}
-                        </span>
-                        {a.deadline?.toDate && (
-                          <span className="text-[11px] text-muted-text tabular-nums">
-                            {format(a.deadline.toDate(), 'h:mm a')}
+                      <TableCell className="standard-table-cell">
+                        <div className="flex flex-col gap-0.5 font-normal">
+                          <span className="text-[13px] font-normal text-body">
+                            {a.deadline?.toDate ? format(a.deadline.toDate(), 'MMM d, yyyy') : ' – '}
                           </span>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell className="standard-table-cell">
-                      {a.isSurprise ? (
-                        <Badge variant="secondary" className="status-badge badge-warning">
-                          Surprise
-                        </Badge>
-                      ) : (
-                        <span className="text-[13px] font-normal text-muted-foreground">Routine</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="standard-table-cell text-right">
-                      {a.status === 'completed' ? (
-                        <div className="flex flex-col items-end gap-0.5">
-                          <span className={cn(
-                            "text-[13px] font-medium tabular-nums",
-                            a.scorePercentage >= 85 ? "text-success" :
-                              a.scorePercentage >= 70 ? "text-primary" : "text-destructive"
-                          )}>
-                            {a.scorePercentage}%
-                          </span>
+                          {a.deadline?.toDate && (
+                            <span className="text-[11px] text-muted-text tabular-nums">
+                              {format(a.deadline.toDate(), 'h:mm a')}
+                            </span>
+                          )}
                         </div>
-                      ) : (
-                        <span className="text-[13px] font-normal text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="px-4 py-3">
-                      {(a.status === 'published' || a.status === 'assigned') && (
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="h-8 w-8 p-0"><MoreHorizontal className="h-4 w-4 opacity-50" /></Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-48 p-1">
-                            <DropdownMenuItem
-                              className="rounded-lg h-10 font-medium cursor-pointer focus:bg-primary/5 focus:text-primary transition-all text-body"
-                              onClick={() => {
-                                setEditingAuditId(a.id);
-                                setFormData({
-                                  templateId: a.templateId,
-                                  locationId: a.locationId,
-                                  managerId: a.assignedManagerId || '',
-                                  scheduledDate: a.scheduledDate?.toDate(),
-                                  deadline: a.deadline?.toDate(),
-                                  isSurprise: a.isSurprise || false,
-                                  recurring: a.recurring || 'none',
-                                  recurringDay: a.recurringDay || 1,
-                                  repeatUntil: a.repeatUntil?.toDate() || undefined,
-                                });
-                                setOpen(true);
-                              }}
-                            >
-                              <Pencil className="mr-2 h-4 w-4" /> Edit
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      )}
-                    </TableCell>
+                      </TableCell>
+                      <TableCell className="standard-table-cell">
+                        {a.isSurprise ? (
+                          <Badge variant="secondary" className="status-badge badge-warning">
+                            Surprise
+                          </Badge>
+                        ) : (
+                          <span className="text-[13px] font-normal text-muted-foreground">Routine</span>
+                        )}
+                      </TableCell>
+                      <TableCell className="standard-table-cell text-right">
+                        {a.status === 'completed' ? (
+                          <div className="flex flex-col items-end gap-0.5">
+                            <span className={cn(
+                              "text-[13px] font-medium tabular-nums",
+                              a.scorePercentage >= 85 ? "text-success" :
+                                a.scorePercentage >= 70 ? "text-primary" : "text-destructive"
+                            )}>
+                              {a.scorePercentage}%
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="text-[13px] font-normal text-muted-foreground"> – </span>
+                        )}
+                      </TableCell>
+                      <TableCell className="px-4 py-3">
+                        {(a.status === 'published' || a.status === 'assigned') && (
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" className="h-8 w-8 p-0"><MoreHorizontal className="h-4 w-4 opacity-50" /></Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-48 p-1">
+                              <DropdownMenuItem
+                                className="rounded-lg h-10 font-medium cursor-pointer focus:bg-primary/5 focus:text-primary transition-all text-body"
+                                onClick={() => {
+                                  setEditingAuditId(a.id);
+                                  setFormData({
+                                    templateId: a.templateId,
+                                    locationId: a.locationId,
+                                    managerId: a.assignedManagerId || '',
+                                    scheduledDate: a.scheduledDate?.toDate(),
+                                    deadline: a.deadline?.toDate(),
+                                    isSurprise: a.isSurprise || false,
+                                    recurring: a.recurring || 'none',
+                                    recurringDay: a.recurringDay || 1,
+                                    repeatUntil: a.repeatUntil?.toDate() || undefined,
+                                  });
+                                  setOpen(true);
+                                }}
+                              >
+                                <Pencil className="mr-2 h-4 w-4" /> Edit
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        )}
+                      </TableCell>
                     </TableRow>
                   );
                 })

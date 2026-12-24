@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Franchise Audit Software — Brand Standards & Proof',
+  title: 'Franchise Audit Software – Brand Standards & Proof',
   description: 'Verify franchisee brand standards in any mobile browser with live camera evidence, GPS presence checks, and automated 48-hour cure-period CAPAs.',
   path: '/solutions/franchise-audit-software',
   keywords: [
@@ -38,7 +38,7 @@ export default function FranchiseAuditSoftware() {
       <SolutionPageTemplate
         industry="Franchises"
         heroH1="Franchise Audit Software – Protect Brand Standards Network-Wide"
-        heroSubheadline="Franchise audit software by Audiment equips corporate operations teams with live camera proof, GPS submission verification, and automated 48-hour cure-period tracking across independently run units—all in a lightweight browser tool with zero app install or IT setup."
+        heroSubheadline="Franchise audit software by Audiment equips corporate operations teams with live camera proof, GPS submission verification, and automated 48-hour cure-period tracking across independently run units – all in a lightweight browser tool with zero app install or IT setup."
         painPoints={[
           {
             title: "Operational Drift in Independently Operated Units",
@@ -65,7 +65,7 @@ export default function FranchiseAuditSoftware() {
           {
             title: "Objective, Evidence-Backed Field Inspections",
             description:
-              "Field consultants conduct structured mobile audits on-site. Questions requiring photo evidence ensure that condition evaluations are grounded in verifiable visual facts—such as exterior signage, uniform standards, or kitchen sanitation—rather than personal opinion."
+              "Field consultants conduct structured mobile audits on-site. Questions requiring photo evidence ensure that condition evaluations are grounded in verifiable visual facts – such as exterior signage, uniform standards, or kitchen sanitation – rather than personal opinion."
           },
           {
             title: "Automated 48-Hour Corrective Action Pipeline",
@@ -138,7 +138,7 @@ export default function FranchiseAuditSoftware() {
           {
             question: "How does Audiment pricing work for multi-unit franchise networks?",
             answer:
-              "Audiment offers 1-location starter access for evaluation and custom quotes scaled to your franchise network—without per-seat fees or third-party ERP integration costs."
+              "Audiment offers 1-location starter access for evaluation and custom quotes scaled to your franchise network – without per-seat fees or third-party ERP integration costs."
           },
           {
             question: "How does Audiment help head office identify underperforming franchise units?",

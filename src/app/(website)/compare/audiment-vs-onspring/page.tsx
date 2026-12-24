@@ -65,7 +65,7 @@ export default function CompareOnspring() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Enterprise pricing based on named user tiers and application modules, making it cost-prohibitive to deploy to hundreds of store managers."
         },
         {
@@ -118,7 +118,7 @@ export default function CompareOnspring() {
         },
         {
           question: "How do Audiment and Onspring compare on pricing?",
-          answer: "Onspring requires enterprise annual contracts based on user tiers. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches—with unlimited frontline auditors and zero per-seat taxes."
+          answer: "Onspring requires enterprise annual contracts based on user tiers. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches – with unlimited frontline auditors and zero per-seat taxes."
         },
         {
           question: "How does Audiment prevent audit cheating in stores?",

@@ -216,7 +216,7 @@ export default function AuditExecutionPage() {
           ) {
             setQueuedDraftState(d);
           }
-        }).catch(() => {});
+        }).catch(() => { });
       }
     });
   }, [auditId, router]);
@@ -291,7 +291,7 @@ export default function AuditExecutionPage() {
 
         if (auditData.status === 'completed' || auditData.status === 'missed') {
           if (localDraft) {
-            await deleteOfflineDraft(auditId).catch(() => {});
+            await deleteOfflineDraft(auditId).catch(() => { });
           }
           setResponses(existingResponses);
           initialLoadDoneRef.current = true;
@@ -709,7 +709,7 @@ export default function AuditExecutionPage() {
 
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
         setHasUnsavedChanges(false);
-        showTemporaryStatus('Saved on device — will sync when online');
+        showTemporaryStatus('Saved on device – will sync when online');
         return;
       }
 
@@ -717,8 +717,8 @@ export default function AuditExecutionPage() {
       const afterSync = await getOfflineDraft(auditId);
       const stillHasLocalPhotos = afterSync
         ? Object.values(afterSync.responses).some((r) =>
-            r.photoUrls.some((u) => isLocalPhotoRef(u))
-          )
+          r.photoUrls.some((u) => isLocalPhotoRef(u))
+        )
         : false;
 
       if (!stillHasLocalPhotos) {
@@ -743,14 +743,14 @@ export default function AuditExecutionPage() {
         }
         showTemporaryStatus('Saved');
       } else {
-        showTemporaryStatus('Saved on device — photo upload pending');
+        showTemporaryStatus('Saved on device – photo upload pending');
       }
 
       setHasUnsavedChanges(false);
     } catch (err: any) {
       if (isLikelyNetworkError(err)) {
         setHasUnsavedChanges(false);
-        showTemporaryStatus('Saved on device — will sync when online');
+        showTemporaryStatus('Saved on device – will sync when online');
         return;
       }
       console.error('[AuditSubmission] CRITICAL ERROR during submission:', err);
@@ -837,56 +837,56 @@ export default function AuditExecutionPage() {
     );
   }
 
-        if (audit.status === 'completed') {
-          const readOnlyResponses = questions.map((q) => {
-            const r = responses[q.id];
-            return {
-              id: `${auditId}_${q.id}`,
-              questionId: q.id,
-              questionText: q.questionText,
-              questionType: q.questionType,
-              severity: q.severity,
-              order: q.order,
-              answer: r?.answer ?? null,
-              score: r?.score ?? null,
-              notes: r?.notes ?? '',
-              photoUrls: r?.photoUrls ?? [],
-            };
-          });
-          return (
-            <DashboardShell role="auditor">
-              <AuditReportDocument
-                audit={audit}
-                responses={readOnlyResponses}
-                backHref="/dashboard/auditor/history"
-                plan={plan}
-              />
-            </DashboardShell>
-          );
-        }
+  if (audit.status === 'completed') {
+    const readOnlyResponses = questions.map((q) => {
+      const r = responses[q.id];
+      return {
+        id: `${auditId}_${q.id}`,
+        questionId: q.id,
+        questionText: q.questionText,
+        questionType: q.questionType,
+        severity: q.severity,
+        order: q.order,
+        answer: r?.answer ?? null,
+        score: r?.score ?? null,
+        notes: r?.notes ?? '',
+        photoUrls: r?.photoUrls ?? [],
+      };
+    });
+    return (
+      <DashboardShell role="auditor">
+        <AuditReportDocument
+          audit={audit}
+          responses={readOnlyResponses}
+          backHref="/dashboard/auditor/history"
+          plan={plan}
+        />
+      </DashboardShell>
+    );
+  }
 
-        if (audit.status === 'missed') {
-          return (
-            <div className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
-              <div className="max-w-md w-full rounded-[10px] border border-border bg-card p-6 md:p-8 text-center space-y-4">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-                  <AlertCircle className="h-5 w-5" />
-                </div>
-                <div className="space-y-1.5">
-                  <h1 className="text-[17px] font-semibold text-heading">Audit Missed</h1>
-                  <p className="text-[13px] text-muted-foreground leading-relaxed">
-                    This audit passed its deadline and can no longer be submitted.
-                  </p>
-                </div>
-                <Button variant="outline" className="w-full h-9 text-[13px]" onClick={() => router.push('/dashboard/auditor')}>
-                  Back to Overview
-                </Button>
-              </div>
-            </div>
-          );
-        }
+  if (audit.status === 'missed') {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
+        <div className="max-w-md w-full rounded-[10px] border border-border bg-card p-6 md:p-8 text-center space-y-4">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+            <AlertCircle className="h-5 w-5" />
+          </div>
+          <div className="space-y-1.5">
+            <h1 className="text-[17px] font-semibold text-heading">Audit Missed</h1>
+            <p className="text-[13px] text-muted-foreground leading-relaxed">
+              This audit passed its deadline and can no longer be submitted.
+            </p>
+          </div>
+          <Button variant="outline" className="w-full h-9 text-[13px]" onClick={() => router.push('/dashboard/auditor')}>
+            Back to Overview
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
-        if (!currentQuestion) {
+  if (!currentQuestion) {
     return (
       <div className="flex min-h-[500px] items-center justify-center bg-background">
         <div className="text-center space-y-4">
@@ -1092,7 +1092,7 @@ export default function AuditExecutionPage() {
                       )}
                       {isLocal && (
                         <span
-                          title="Saved on device — waiting to upload"
+                          title="Saved on device – waiting to upload"
                           className="absolute left-1 bottom-1 inline-flex items-center gap-0.5 rounded-full bg-black/75 px-1.5 py-0.5 text-[9px] font-semibold text-amber-300"
                         >
                           <Clock className="h-2.5 w-2.5" />
@@ -1223,7 +1223,7 @@ export default function AuditExecutionPage() {
               <CheckCircle2 className="h-5 w-5 text-success" /> Audit Saved Offline
             </AlertDialogTitle>
             <AlertDialogDescription className="text-body">
-              Your audit responses{pendingLocalPhotosForAudit > 0 ? ` and ${pendingLocalPhotosForAudit} photo${pendingLocalPhotosForAudit === 1 ? '' : 's'}` : ''} are safely saved on this device. They will upload automatically once your connection returns — just keep or reopen Audiment briefly when online.
+              Your audit responses{pendingLocalPhotosForAudit > 0 ? ` and ${pendingLocalPhotosForAudit} photo${pendingLocalPhotosForAudit === 1 ? '' : 's'}` : ''} are safely saved on this device. They will upload automatically once your connection returns – just keep or reopen Audiment briefly when online.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

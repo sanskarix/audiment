@@ -65,7 +65,7 @@ export default function CompareVeevaVault() {
         },
         {
           area: "Pricing Model & Frontline Team Scalability",
-          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count—with unlimited frontline users, zero per-seat fees, and no integration charges.",
+          audiment: "Offers 1-location starter access for evaluation (up to 3 auditor logins, 25 audits/month, and live proof verification) and custom multi-unit quotes tailored to your active branch count – with unlimited frontline users, zero per-seat fees, and no integration charges.",
           competitor: "Multi-million dollar enterprise software contracts with heavy software validation costs, consulting fees, and validated user licenses."
         },
         {
@@ -114,7 +114,7 @@ export default function CompareVeevaVault() {
         },
         {
           question: "How do Audiment and Veeva Vault Quality compare on pricing?",
-          answer: "Veeva Vault Quality requires massive enterprise life sciences contracts often running into hundreds of thousands of dollars. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches—with unlimited frontline auditors and zero per-seat taxes."
+          answer: "Veeva Vault Quality requires massive enterprise life sciences contracts often running into hundreds of thousands of dollars. Audiment offers 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active branches – with unlimited frontline auditors and zero per-seat taxes."
         },
         {
           question: "How does Audiment prevent audit cheating in stores?",

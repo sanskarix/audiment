@@ -190,7 +190,7 @@ def detect_flagged_files(blogs: list[dict[str, Any]]) -> list[dict[str, str]]:
         reasons: list[str] = []
 
         if path.suffix != ".mdx":
-            reasons.append(f"Non-MDX extension (`{path.suffix}`) — ignored by `getAllPosts()` in `src/lib/blog.ts`")
+            reasons.append(f"Non-MDX extension (`{path.suffix}`) – ignored by `getAllPosts()` in `src/lib/blog.ts`")
         if not has_fm:
             reasons.append("Missing YAML frontmatter (`title`, `description`, `date`, `tags`)")
         if b["filename"] == "tech_instructions.md":
@@ -243,7 +243,7 @@ def main() -> None:
     ]
 
     for f in flagged:
-        lines.append(f"- **`{f['filename']}`** (`{f['url']}`) — _{f['title']}_  \n  **Flags:** {f['reasons']}")
+        lines.append(f"- **`{f['filename']}`** (`{f['url']}`) – _{f['title']}_  \n  **Flags:** {f['reasons']}")
 
     lines.extend(["", "---", "", "## 2. Duplicate & Overlapping Articles (Cross-Reference)", ""])
     lines.append("### Near-Duplicates (High Body Overlap, Differing Titles)")
@@ -301,7 +301,7 @@ def main() -> None:
             lines.append(f"#### {sub} ({len(items)})")
             for item in sorted(items, key=lambda x: x["title"]):
                 tags_str = ", ".join(f"`{t}`" for t in item["assigned_tags"])
-                lines.append(f"- [{item['title']}]({item['url']}) — Tags: {tags_str}")
+                lines.append(f"- [{item['title']}]({item['url']}) – Tags: {tags_str}")
             lines.append("")
 
     lines.extend(["---", "", "## 5. Blogs That Don't Fit Any Existing Topic (Outliers)", ""])

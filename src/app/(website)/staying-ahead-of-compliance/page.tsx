@@ -60,7 +60,7 @@ A modern, proactive compliance framework divides assurance into three synchroniz
 Opening and closing checks must verify critical control points in real time. Rather than relying on unchecked checkboxes, opening staff must submit live photos of digital probe thermometer readouts, sanitizer test strip concentrations (200–400 PPM quat), and clear emergency exit corridors before peak service begins.
 
 2. Automated Nonconformance Remediation (CAPA):
-When a parameter fails—such as a refrigeration unit holding at 8°C instead of ≤ 4°C—the system cannot merely record a "Fail". It must instantly spawn a Corrective Action ticket assigned to the store lead, trigger an SLA countdown clock, and mandate live photographic verification of the repair before closing the ticket.
+When a parameter fails – such as a refrigeration unit holding at 8°C instead of ≤ 4°C – the system cannot merely record a "Fail". It must instantly spawn a Corrective Action ticket assigned to the store lead, trigger an SLA countdown clock, and mandate live photographic verification of the repair before closing the ticket.
 
 3. Executive Risk Dashboards (The Assurance Layer):
 Instead of waiting for consolidated monthly reports, operations directors monitor real-time dashboards highlighting regional compliance scores, overdue remediation tickets, and locations with repeat nonconformances.`,
@@ -106,7 +106,7 @@ Convert inspection failures into tracked remediation tasks with hard turnaround 
 Dispatch surprise inspections that stay hidden from store schedules until execution begins, paired with live camera and browser GPS proof.
 
 • Fair, Location-Scoped Pricing:
-Audiment provides 1-location starter access for evaluation (up to 3 auditors, 25 audits/mo), and custom multi-unit quotes scoped to active locations with unlimited frontline users and zero per-seat fees—so every shift manager can participate without inflating software costs.`,
+Audiment provides 1-location starter access for evaluation (up to 3 auditors, 25 audits/mo), and custom multi-unit quotes scoped to active locations with unlimited frontline users and zero per-seat fees – so every shift manager can participate without inflating software costs.`,
           },
         ]}
         faqs={[

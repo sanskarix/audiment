@@ -1,4 +1,4 @@
-# Audiment — Complete Feature List (Code-Extracted)
+# Audiment – Complete Feature List (Code-Extracted)
 
 > Every feature here is derived directly from reading the source code. No documentation, no assumptions.
 
@@ -43,7 +43,7 @@
 ### Overview / Home
 - 4 real-time `onSnapshot` listeners running in parallel: Locations, Audits, Open Corrective Actions, Trend Alerts
 - **KPIs (computed via `useMemo`)**: Total Audits This Month, Completion Rate (%), Open Corrective Actions count, Location Average Scores
-- **Location Performance Bar Chart**: Recharts `BarChart` with dynamic `Cell` color coding — green (≥ 90%), primary/blue (≥ 70%), red (< 70%)
+- **Location Performance Bar Chart**: Recharts `BarChart` with dynamic `Cell` color coding – green (≥ 90%), primary/blue (≥ 70%), red (< 70%)
 - **Trend Alert Banners**: unread `trend_alert` notifications surface as dismissable warning banners on the homepage
 
 ### Audits Management (`/admin/audits`)
@@ -69,10 +69,10 @@
 
 ### Locations (`/admin/locations`)
 - Create locations: `name`, `address`, `city`
-- Per-location `defaultStartTime` and `defaultEndTime` (optional) — these override org defaults when scheduling audits
+- Per-location `defaultStartTime` and `defaultEndTime` (optional) – these override org defaults when scheduling audits
 - Assign multiple managers to a location via a custom searchable multi-select picker (`ManagerMultiSelect`)
 - Active/Inactive toggle (soft delete via `isActive` field)
-- Edit location — when name changes, performs a `writeBatch` cascade update of `locationName` across `audits`, `correctiveActions`, and `flashmobAudits` collections
+- Edit location – when name changes, performs a `writeBatch` cascade update of `locationName` across `audits`, `correctiveActions`, and `flashmobAudits` collections
 
 ### Users (`/admin/users`)
 - Invite new users (Manager or Auditor)
@@ -135,7 +135,7 @@
 - **Auditor Activity table**: per-auditor completed/pending breakdown
 - **Task Priority Tabs**: "Unassigned Audits" (audits with no auditor assigned) and "Near Deadlines" (audits due soon)
 - **Activity Tabs**: toggle between recent audits list and recent notifications
-- **Inline CA Resolution** from the dashboard: manager can resolve a CA directly from the overview page without navigating away — includes camera capture for resolution evidence photo
+- **Inline CA Resolution** from the dashboard: manager can resolve a CA directly from the overview page without navigating away – includes camera capture for resolution evidence photo
 
 ### Audits (`/manager/audits`)
 - View all audits for locations the manager oversees
@@ -185,7 +185,7 @@
 - Completed audits history visible
 
 ### Audit Execution Engine (`/auditor/audits/[auditId]`)
-- **Schedule Lock**: if `now < audit.scheduledDate`, the page immediately redirects and shows an alert — the audit cannot be started early
+- **Schedule Lock**: if `now < audit.scheduledDate`, the page immediately redirects and shows an alert – the audit cannot be started early
 - Loads template questions ordered by `order` field
 - Loads any pre-existing `auditResponses` for resume-ability
 - **Progress Bar**: sticky header shows `Question X of N` and a smooth animated progress bar
@@ -196,7 +196,7 @@
   - `PHOTO REQUIRED` badge shown when `requiresPhoto = true`
 - **Per-question Notes**: free-text area for observations
 - **Multi-photo per question**: supports multiple evidence photos per question
-- **Navigation**: Previous / Next with `canProceed` gate — next is disabled until question is answered (and photo uploaded if required)
+- **Navigation**: Previous / Next with `canProceed` gate – next is disabled until question is answered (and photo uploaded if required)
 - **In-App Camera** (`getUserMedia`):
   - Opens full-screen native camera modal
   - Front/rear camera flip (`facingMode: 'user'` ↔ `'environment'`)
@@ -211,7 +211,7 @@
 - On initial audit open: `AlertDialog` prompts the user to enable location access before starting
 - On final submission: calls `navigator.geolocation.getCurrentPosition()` with `{ enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }`
 - An 8-second timeout fallback resolves with `locationCaptured: false` if permission is denied or slow
-- **If location is not captured, the audit CANNOT be submitted** — the submission is aborted and a `showLocationErrorDialog` is displayed with a "Try Again" button
+- **If location is not captured, the audit CANNOT be submitted** – the submission is aborted and a `showLocationErrorDialog` is displayed with a "Try Again" button
 - On success: `latitude`, `longitude`, and `locationCaptured: true` are written into the audit document alongside the final score
 
 ### Audit Submission & Auto-CAPA Generation
@@ -225,7 +225,7 @@
     - `deadline = now + 48 hours`
     - Assigned to `audit.assignedManagerId`
   - Audit document updated: `status = 'completed'`, final score fields, GPS coordinates
-- **Post-commit low-score alert**: if `scorePercentage < 60`, fires a non-blocking `fetch('/api/audit/submit-notifications', ...)` with the auditor's JWT — this runs server-side (Admin SDK) to avoid client Firestore security rule denials
+- **Post-commit low-score alert**: if `scorePercentage < 60`, fires a non-blocking `fetch('/api/audit/submit-notifications', ...)` with the auditor's JWT – this runs server-side (Admin SDK) to avoid client Firestore security rule denials
 
 ### Flashmob (`/auditor/flashmob`)
 - Auditor receives and responds to flashmob audit requests
@@ -263,7 +263,7 @@
 
 ### `/api/upload` (POST)
 - Requires authenticated caller (any role)
-- Streams the uploaded file as a Node.js `Readable` stream directly to `cloudinary.uploader.upload_stream` — no temp disk writes
+- Streams the uploaded file as a Node.js `Readable` stream directly to `cloudinary.uploader.upload_stream` – no temp disk writes
 - Returns `secure_url`
 
 ### `/api/users` (POST / PATCH / DELETE)

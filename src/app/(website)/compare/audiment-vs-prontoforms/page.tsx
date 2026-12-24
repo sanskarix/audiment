@@ -69,7 +69,7 @@ export default function CompareProntoforms() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations – with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Charges enterprise per-user monthly licensing fees ($50 to $100+/user/month). For a 40-store retail chain with 3 managers per store (120 users), TrueContext costs $72,000 to $144,000 annually.",
         },
@@ -129,7 +129,7 @@ export default function CompareProntoforms() {
         {
           question: "How do Audiment and ProntoForms compare on pricing for 30 locations?",
           answer:
-            "ProntoForms typically charges $50 to $100+ per user per month. For 30 locations with 3 users per store (90 users), costs can exceed $5,000/month. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches—ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
+            "ProntoForms typically charges $50 to $100+ per user per month. For 30 locations with 3 users per store (90 users), costs can exceed $5,000/month. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches – ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
         },
         {
           question: "Can Audiment integrate with our existing retail tech stack?",

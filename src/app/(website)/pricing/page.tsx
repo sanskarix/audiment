@@ -2,8 +2,8 @@ import { buildPageMeta } from '@/lib/seo';
 import PricingClient from '@/components/website/PricingClient';
 
 export const metadata = buildPageMeta({
-  title: 'Audit Management Software Pricing — Custom Plans',
-  description: 'Audit management software pricing built around your locations—not per-seat penalties. Start free for 1 site or request a custom multi-unit quote.',
+  title: 'Audit Management Software Pricing – Custom Plans',
+  description: 'Audit management software pricing built around your locations – not per-seat penalties. Start free for 1 site or request a custom multi-unit quote.',
   path: '/pricing',
   keywords: [
     'audit management software pricing',
@@ -21,9 +21,9 @@ const pricingStructuredData = {
       '@type': 'WebPage',
       '@id': 'https://audiment.in/pricing/#webpage',
       url: 'https://audiment.in/pricing',
-      name: 'Audiment Pricing — Free & Pro Tiers for Multi-Location Operations',
+      name: 'Audiment Pricing – Free & Pro Tiers for Multi-Location Operations',
       description:
-        'Official pricing guide for Audiment audit software. 1-location starter access (3 auditors, 25 audits/month) and custom multi-unit quotes scoped to active branches—with unlimited frontline users and automated 48-hour CAPA SLAs.',
+        'Official pricing guide for Audiment audit software. 1-location starter access (3 auditors, 25 audits/month) and custom multi-unit quotes scoped to active branches – with unlimited frontline users and automated 48-hour CAPA SLAs.',
       isPartOf: {
         '@type': 'WebSite',
         '@id': 'https://audiment.in/#website',
@@ -130,7 +130,7 @@ const pricingStructuredData = {
           name: 'How is multi-location pricing calculated?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'All multi-location plans are quoted custom based on your active site count and operational setup—without charging extra for every frontline manager or auditor.',
+            text: 'All multi-location plans are quoted custom based on your active site count and operational setup – without charging extra for every frontline manager or auditor.',
           },
         },
         {

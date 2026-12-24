@@ -84,7 +84,7 @@ export default function CompareLogicgate() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Enterprise pricing based on Risk Cloud applications and named user tiers, typically requiring $20,000 to $60,000+ annual software contracts.",
         },

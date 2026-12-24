@@ -1,7 +1,7 @@
 # Audiment Master UI Design System & Brand Visual Language
 ### Canonical Specification & Code Component Library for Marketing Campaigns, Brand Creatives & UI Engineering
 
-> **Audience & Portability Notice:** This document is the standalone, canonical single source of truth for the **Design, Marketing, and Engineering teams** at Audiment and Asellus Studio. It is 100% self-contained and portable—it can be shared, emailed, synced to Figma, or pushed to GitHub without broken local machine paths. All code components (React TSX, Tailwind v4, pure CSS, and inline SVGs) are included in full.
+> **Audience & Portability Notice:** This document is the standalone, canonical single source of truth for the **Design, Marketing, and Engineering teams** at Audiment and Asellus Studio. It is 100% self-contained and portable – it can be shared, emailed, synced to Figma, or pushed to GitHub without broken local machine paths. All code components (React TSX, Tailwind v4, pure CSS, and inline SVGs) are included in full.
 
 ---
 
@@ -58,15 +58,15 @@
 | Token Name | CSS Variable | Hex Code | RGB Value | HSL Value | Dark Mode | Usage |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Brand Orange** | `--orange` / `--primary` | `#FF5400` | `255, 84, 0` | `20°, 100%, 50%` | `#FF5400` | Primary action CTAs, brand highlights, indicator dots. |
-| **Orange Hover** | — | `#E04A00` | `224, 74, 0` | `20°, 100%, 44%` | `#FF6A1A` | Hover & active state for primary buttons. |
+| **Orange Hover** | – | `#E04A00` | `224, 74, 0` | `20°, 100%, 44%` | `#FF6A1A` | Hover & active state for primary buttons. |
 | **Paper Canvas** | `--paper` / `--background`| `#FAFAFA` | `250, 250, 250`| `0°, 0%, 98%` | `#121212` | Public page background, striped track base. |
 | **Deep Ink** | `--ink` / `--foreground` | `#181818` | `24, 24, 24` | `0°, 0%, 9%` | `#FAFAFA` | Main headlines, brand logo, high-contrast labels. |
 | **Body Charcoal**| `--color-body` | `#45474d` | `69, 71, 77` | `225°, 5%, 29%` | `#e4e4e7` | Reading paragraphs, explanations, list items. |
 | **Muted Slate** | `--muted` / `--color-muted`| `#737373` | `115, 115, 115`| `0°, 0%, 45%` | `#a1a1aa` | Metadata, breadcrumbs, tags, timestamps. |
 | **Hairline Grid**| `--line` / `--border` | `#e8e8e8` | `232, 232, 232`| `0°, 0%, 91%` | `rgba(255,255,255,0.12)`| 1px architectural divider lines and card borders. |
 | **Secondary Tint**| `--secondary` | `#f2f2f0` | `242, 242, 240`| `60°, 5%, 95%` | `#262626` | Pill badges, soft icon backdrops, hover surfaces. |
-| **Grounding Dark**| — | `#0d0d0f` | `13, 13, 15` | `240°, 7%, 5%` | `#08080a` | Deep footer canvas, dark mockups, terminal panels. |
-| **Dark Border** | — | `rgba(255, 255, 255, 0.08)` | — | — | — | Hairline divider lines inside dark sections. |
+| **Grounding Dark**| – | `#0d0d0f` | `13, 13, 15` | `240°, 7%, 5%` | `#08080a` | Deep footer canvas, dark mockups, terminal panels. |
+| **Dark Border** | – | `rgba(255, 255, 255, 0.08)` | – | – | – | Hairline divider lines inside dark sections. |
 
 #### Volumetric Orange Glow Tokens (Dark Canvas Hover State)
 ```css
@@ -985,7 +985,7 @@ Audiment writes like an experienced multi-outlet founder who has dealt with kitc
 | :--- | :--- |
 | *Operational visibility / clarity* | "Know what's actually happening at every branch." |
 | *Streamline compliance* | "Run audits without faking or delay." |
-| *Systemic bottlenecks* | "See which outlets keep failing—and why." |
+| *Systemic bottlenecks* | "See which outlets keep failing – and why." |
 | *Seamlessly / Empower / Leverage* | Use active verbs: build, inspect, track, resolve. |
 | *Enterprise control infrastructure* | "Audit management system built for multi-location teams." |
 
@@ -1005,4 +1005,4 @@ Audiment writes like an experienced multi-outlet founder who has dealt with kitc
 
 ---
 
-*Canonical Master Design Document — Version 3.1 • Audiment & Asellus Studio • 100% Self-Contained & Production-Ready.*
+*Canonical Master Design Document – Version 3.1 • Audiment & Asellus Studio • 100% Self-Contained & Production-Ready.*

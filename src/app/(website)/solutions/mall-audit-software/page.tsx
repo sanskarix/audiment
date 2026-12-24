@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Mall Audit Software — Shift, Utility & Tenant Checks',
+  title: 'Mall Audit Software – Shift, Utility & Tenant Checks',
   description: 'Run morning DG and LPG readiness, 2 PM duty manager walks, 9 PM energy shutdowns, and tenant audits in any mobile browser with live photo proof and CAPAs.',
   path: '/solutions/mall-audit-software',
   keywords: [
@@ -39,7 +39,7 @@ export default function MallAuditSoftware() {
       <SolutionPageTemplate
         industry="Shopping Malls & Commercial Retail"
         heroH1="Mall Audit Software – Daily Readiness, Shifts & Tenant Proof"
-        heroSubheadline="Mall audit software from Audiment replaces paper clipboards and WhatsApp chats across rotating duty managers, basement utility rooms, food courts, and outsourced vendors—with live camera proof, GPS verification, and photo-verified CAPAs."
+        heroSubheadline="Mall audit software from Audiment replaces paper clipboards and WhatsApp chats across rotating duty managers, basement utility rooms, food courts, and outsourced vendors – with live camera proof, GPS verification, and photo-verified CAPAs."
         painPoints={[
           {
             title: "Lost Defects Across Shift Handovers",
@@ -51,13 +51,13 @@ export default function MallAuditSoftware() {
           },
           {
             title: "Zero Proof From Outsourced Vendors",
-            description: "Third-party housekeeping, security, and MEP agencies mark 4 PM anomaly repairs complete in chat without visiting the site—leaving mall heads with no objective SLA data at month-end billing."
+            description: "Third-party housekeeping, security, and MEP agencies mark 4 PM anomaly repairs complete in chat without visiting the site – leaving mall heads with no objective SLA data at month-end billing."
           }
         ]}
         features={[
           {
             title: "Unlimited Users for Rotating Shift Pools",
-            description: "Paid plans include unlimited users and auditor logins on flat custom pricing—onboard your entire 7-person duty manager pool plus maintenance, housekeeping, and security supervisors without per-seat penalties."
+            description: "Paid plans include unlimited users and auditor logins on flat custom pricing – onboard your entire 7-person duty manager pool plus maintenance, housekeeping, and security supervisors without per-seat penalties."
           },
           {
             title: "Live Camera Proof & GPS Check-In",
@@ -94,7 +94,7 @@ export default function MallAuditSoftware() {
           },
           {
             question: "Can all seven duty managers and outsourced agency supervisors log in?",
-            answer: "Yes. On paid plans, there are zero per-seat fees—you can invite every rotating duty manager plus maintenance, housekeeping, and security leads directly through their mobile browser."
+            answer: "Yes. On paid plans, there are zero per-seat fees – you can invite every rotating duty manager plus maintenance, housekeeping, and security leads directly through their mobile browser."
           },
           {
             question: "How does Audiment handle basement DG rooms and parking decks with weak signal?",

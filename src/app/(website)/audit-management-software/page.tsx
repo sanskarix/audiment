@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Management Software — Live Proof & 48h CAPAs',
+  title: 'Audit Management Software – Live Proof & 48h CAPAs',
   description: 'Standardize branch operations with lightweight audit management software built for browser execution, live camera proof, GPS checks, and CAPAs.',
   path: '/audit-management-software',
   keywords: [
@@ -24,7 +24,7 @@ export default function AuditManagementSoftwarePage() {
       primaryKeyword="audit management software"
       operationalScenario={{
         title: "Replacing disconnected spreadsheets with closed-loop operational control",
-        before: "Regional leads export Excel trackers, store managers send photos in chat groups, and corporate executives never know if critical problems spotted last month were actually fixed—until a customer or regulator finds them.",
+        before: "Regional leads export Excel trackers, store managers send photos in chat groups, and corporate executives never know if critical problems spotted last month were actually fixed – until a customer or regulator finds them.",
         after: "Every scheduled and unannounced inspection feeds one central ledger. Live camera proof eliminates recycled photos, critical failures auto-assign 48-hour remediation tasks, and leadership benchmarks every region in real time."
       }}
       features={[
@@ -64,7 +64,7 @@ export default function AuditManagementSoftwarePage() {
         {
           question: "Does it integrate with third-party HR or ERP software?",
           answer:
-            "Not today—Audiment operates as a standalone, lightweight system that starts running in minutes without IT integration projects and exports PDF compliance reports."
+            "Not today – Audiment operates as a standalone, lightweight system that starts running in minutes without IT integration projects and exports PDF compliance reports."
         },
         {
           question: "Does Audiment work offline without internet access?",

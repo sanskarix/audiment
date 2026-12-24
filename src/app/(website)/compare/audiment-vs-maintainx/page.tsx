@@ -69,7 +69,7 @@ export default function CompareMaintainX() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations – with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Charges per user per month (~$49/user/month for Premium tiers). Rolling out MaintainX to store managers and shift leads across 50 locations creates massive software licensing costs ($29k/yr) for checklist functionality.",
         },
@@ -134,7 +134,7 @@ export default function CompareMaintainX() {
         {
           question: "How do Audiment and MaintainX compare on pricing?",
           answer:
-            "MaintainX charges approximately $49 per user per month on its most popular tier. For a 30-store chain with 3 users per store (90 users), MaintainX costs over $4,400 per month. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches—ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
+            "MaintainX charges approximately $49 per user per month on its most popular tier. For a 30-store chain with 3 users per store (90 users), MaintainX costs over $4,400 per month. Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches – ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
         },
         {
           question: "Can Audiment and MaintainX be used together?",

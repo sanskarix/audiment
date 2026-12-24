@@ -51,7 +51,7 @@ export default function Page() {
           {
             title: 'How inspection issues are surfaced across locations',
             content:
-              'In multi-unit operations, field inspections uncover a wide range of operational issues—from minor cosmetic oversights (such as an unaligned marketing poster) to high-risk food safety hazards (such as an out-of-temperature walk-in cooler). When audits rely on paper binders or chat messages, non-conformances get mixed together without clear severity classification or resolution ownership.\n\nAudiment structures every inspection finding into a digital record. When an auditor completes an inspection, responses are saved per question with assigned severity levels (critical, high, medium, low), auditor notes, and attached photographic proof. Central teams and location managers can review comprehensive audit reports, filtering findings to understand exactly where execution broke down.'
+              'In multi-unit operations, field inspections uncover a wide range of operational issues – from minor cosmetic oversights (such as an unaligned marketing poster) to high-risk food safety hazards (such as an out-of-temperature walk-in cooler). When audits rely on paper binders or chat messages, non-conformances get mixed together without clear severity classification or resolution ownership.\n\nAudiment structures every inspection finding into a digital record. When an auditor completes an inspection, responses are saved per question with assigned severity levels (critical, high, medium, low), auditor notes, and attached photographic proof. Central teams and location managers can review comprehensive audit reports, filtering findings to understand exactly where execution broke down.'
           },
           {
             title: 'General audit findings vs. automated corrective actions',
@@ -61,7 +61,7 @@ export default function Page() {
           {
             title: 'How managers and head office review issue status and proof',
             content:
-              'Audiment provides role-based interfaces to monitor issues from initial detection through to closure:\n\n• Location Manager Console: Branch managers view corrective actions assigned to their specific outlet. They can transition an action to "in progress" while remediation is underway. To submit an action for completion, the manager must input detailed resolution notes and upload fresh photographic proof showing the corrected condition.\n\n• Corporate Administrator Dashboard: Head office administrators access a network-wide Corrective Actions overview with real-time search (by location name, issue text, or manager name) and status filtering. Administrators review the manager\'s submitted notes and photos. If the fix meets corporate standards, the admin marks the task as formally "resolved"; if the proof is inadequate, the admin can reject the action back to "in progress".\n\n• PDF Audit Reports: Full inspection reports—including all passed, failed, and critical findings with full notes and embedded photos—can be exported directly to branded PDF documents for official records or stakeholder reviews.'
+              'Audiment provides role-based interfaces to monitor issues from initial detection through to closure:\n\n• Location Manager Console: Branch managers view corrective actions assigned to their specific outlet. They can transition an action to "in progress" while remediation is underway. To submit an action for completion, the manager must input detailed resolution notes and upload fresh photographic proof showing the corrected condition.\n\n• Corporate Administrator Dashboard: Head office administrators access a network-wide Corrective Actions overview with real-time search (by location name, issue text, or manager name) and status filtering. Administrators review the manager\'s submitted notes and photos. If the fix meets corporate standards, the admin marks the task as formally "resolved"; if the proof is inadequate, the admin can reject the action back to "in progress".\n\n• PDF Audit Reports: Full inspection reports – including all passed, failed, and critical findings with full notes and embedded photos – can be exported directly to branded PDF documents for official records or stakeholder reviews.'
           },
           {
             title: 'Centralized dashboards and low-score trend alerts',
@@ -98,7 +98,7 @@ export default function Page() {
           {
             question: 'Can audit finding reports be exported for external review?',
             answer:
-              'Yes. Completed audit reports—including all passed checks, non-critical failures, critical failures, auditor notes, and photo evidence—can be exported directly to standardized PDF files from the report detail view.'
+              'Yes. Completed audit reports – including all passed checks, non-critical failures, critical failures, auditor notes, and photo evidence – can be exported directly to standardized PDF files from the report detail view.'
           },
           {
             question: 'How do deadline reminders work for open corrective actions?',

@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Layered Process Audit Software — Live Floor Proof',
+  title: 'Layered Process Audit Software – Live Floor Proof',
   description: 'Run operator, supervisor, and manager rounds with layered process audit software featuring live camera proof, GPS stamps, and 48h CAPAs.',
   path: '/layered-process-audit-software',
   keywords: [
@@ -71,7 +71,7 @@ export default function LayeredProcessAuditSoftwarePage() {
           {
             title: 'Mandatory Live Photos & GPS Check-In',
             description:
-              'Require on-the-spot viewfinder photographs of machine settings, containment bins, and error-proofing checks—blocking saved photo-library uploads.',
+              'Require on-the-spot viewfinder photographs of machine settings, containment bins, and error-proofing checks – blocking saved photo-library uploads.',
           },
           {
             title: 'Automated Non-Conformance Escalation',
@@ -111,7 +111,7 @@ export default function LayeredProcessAuditSoftwarePage() {
           {
             question: 'Does Audiment integrate with MES or ERP systems?',
             answer:
-              'No third-party integrations are required or included today—Audiment runs standalone out of the box and exports clean PDF audit reports.',
+              'No third-party integrations are required or included today – Audiment runs standalone out of the box and exports clean PDF audit reports.',
           },
           {
             question: 'How is multi-plant deployment priced?',

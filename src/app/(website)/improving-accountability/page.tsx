@@ -45,7 +45,7 @@ export default function ImprovingAccountabilityPage() {
         sections={[
           {
             title: '1. Why Verbal Follow-Ups and Spreadsheets Destroy Accountability',
-            content: `In most multi-branch organizations, everyone is "responsible" for standards—which means nobody is accountable when standards slip. Accountability breaks down at three specific handoffs:
+            content: `In most multi-branch organizations, everyone is "responsible" for standards – which means nobody is accountable when standards slip. Accountability breaks down at three specific handoffs:
 
 • Unverified execution: Auditors or store managers submit completed forms without proving they visited the station or even walked into the outlet.
 • Shared-inbox syndrome: Audit findings get emailed as a 20-page PDF attachment to an outlet group. Nobody owns individual line items, and half the fixes stall between shifts.
@@ -67,7 +67,7 @@ Audiment automatically converts every critical audit failure into a dedicated Co
           },
           {
             title: '4. Role-Based Visibility Without Micromanagement',
-            content: `True accountability scales when every tier sees exactly what it owns—no more, no less:
+            content: `True accountability scales when every tier sees exactly what it owns – no more, no less:
 • Branch Managers see their outlet's open tasks, SLA countdowns, and historical audit proof so expectations are crystal clear.
 • Area Managers see district-wide rankings, repeat offenders, and unresolved bottlenecks across their 8–15 branches.
 • Corporate & COO Leadership see network-wide compliance health, SLA closure velocity, and objective cross-region benchmarks for data-driven performance reviews.`,

@@ -1,4 +1,4 @@
-# Audiment UI Inventory — Scope Report & Methodology (Phase 1)
+# Audiment UI Inventory – Scope Report & Methodology (Phase 1)
 
 **Date**: 2026-10-13  
 **Status**: Phase 1 Complete (Scope Established, Ledger Initialized)
@@ -36,14 +36,14 @@ This Scope Report defines the framework, dependencies, architectural boundaries,
 ## 3. Discovered Route Scope
 
 The application is structured into two main route groups under `src/app`:
-1. **`(app)` — Authenticated Product Application**:
-   - `/login` — Login & authentication entry point.
-   - `/dashboard/admin` — Admin Portal (Overview, Audits, Corrective Actions, Locations, Users, Templates list/new/edit, Reports list & detail, Flashmob dashboard & detail, Settings).
-   - `/dashboard/manager` — Manager Portal (Overview, Audits, Auditors list & detail, Calendar, Corrective Actions, Reports list & detail, Settings).
-   - `/dashboard/auditor` — Auditor Portal (Overview, Audits execution `[auditId]`, History, Flashmob execution, Settings).
-   - `/test-recording` — Audio/video verification testing harness.
-2. **`(website)` — Public Marketing & Knowledge Base**:
-   - `/` — Homepage.
+1. **`(app)` – Authenticated Product Application**:
+   - `/login` – Login & authentication entry point.
+   - `/dashboard/admin` – Admin Portal (Overview, Audits, Corrective Actions, Locations, Users, Templates list/new/edit, Reports list & detail, Flashmob dashboard & detail, Settings).
+   - `/dashboard/manager` – Manager Portal (Overview, Audits, Auditors list & detail, Calendar, Corrective Actions, Reports list & detail, Settings).
+   - `/dashboard/auditor` – Auditor Portal (Overview, Audits execution `[auditId]`, History, Flashmob execution, Settings).
+   - `/test-recording` – Audio/video verification testing harness.
+2. **`(website)` – Public Marketing & Knowledge Base**:
+   - `/` – Homepage.
    - `/about`, `/glossary`, `/cookie-policy`, `/privacy-policy`, `/terms-of-service`.
    - `/solutions/*` (7 pages: retail, restaurant, food-safety, hotel, qsr, manufacturing, franchise, hub).
    - `/platform/*` (5 pages: geo-verified, proof-based, operational-dashboards, corrective-actions, issue-tracking).
@@ -51,7 +51,7 @@ The application is structured into two main route groups under `src/app`:
    - `/compare/*` (6 pages: vs checklist apps, zenput, goaudits, safetyculture, jolt, hub).
    - Topical SEO landing pages (e.g., `/fssai-audit-software`, `/operational-drift`, `/staying-ahead-of-compliance`, etc.).
    - `/blog`, `/blog/[slug]`.
-3. **`/ui-lab` — Visual UI Lab Target**:
+3. **`/ui-lab` – Visual UI Lab Target**:
    - Currently contains 17 draft sections in `src/app/ui-lab/sections/`. Note: currently lacking `page.tsx` entry point, which will be constructed as the central interactive catalog.
 
 ---

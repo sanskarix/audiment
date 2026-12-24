@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Jolt Alternative — Browser Audits',
+  title: 'Audiment vs Jolt Alternative – Browser Audits',
   description: 'Comparing Jolt alternatives? Run BYOD browser audits with zero mounted tablets, live photo proof blocking gallery uploads, GPS checks, and 48h CAPAs.',
   path: '/compare/audiment-vs-jolt',
 })
@@ -74,7 +74,7 @@ export default function CompareJolt() {
         },
         {
           area: "Pricing Predictability & Licensing Structure",
-          audiment: "Offers 1-location starter access for evaluation and custom multi-unit quotes built around active sites—zero mounted tablet hardware expenses, zero integration costs, and zero per-seat fees.",
+          audiment: "Offers 1-location starter access for evaluation and custom multi-unit quotes built around active sites – zero mounted tablet hardware expenses, zero integration costs, and zero per-seat fees.",
           competitor: "Often bundles subscription tiers with mandatory hardware purchases, replacement warranties, and consumable label roll contracts, increasing total cost of ownership."
         }
       ]}

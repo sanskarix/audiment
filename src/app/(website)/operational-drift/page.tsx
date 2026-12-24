@@ -36,7 +36,7 @@ export default function OperationalDriftPage() {
         path="/operational-drift"
         categoryTag="Operational Governance"
         heroH1="Operational Drift in Multi-Location Businesses"
-        heroSubheadline="Operational drift happens when daily execution gradually diverges from written SOPs across branches—while green spreadsheet scores hide the decline from headquarters."
+        heroSubheadline="Operational drift happens when daily execution gradually diverges from written SOPs across branches – while green spreadsheet scores hide the decline from headquarters."
         sections={[
           {
             title: '1. What Operational Drift Actually Is',
@@ -46,7 +46,7 @@ Because each shortcut rarely triggers an immediate crisis, local managers normal
           },
           {
             title: '2. Why Trust-Based Checklists Mask Drift ("Watermelon Audits")',
-            content: `Most multi-location operators already run checklists, yet drift still worsens. Why? Because trust-based forms measure reported intent rather than physical reality—creating "watermelon audits" that look green on executive dashboards while operations underneath turn red:
+            content: `Most multi-location operators already run checklists, yet drift still worsens. Why? Because trust-based forms measure reported intent rather than physical reality – creating "watermelon audits" that look green on executive dashboards while operations underneath turn red:
 
 • Pencil-whipping under time pressure: Staff tap "Yes" down a column at the end of a shift without walking the floor.
 • Reused gallery photos: Managers upload an old compliant photo from last month instead of taking a live shot of today's cooler or display.
@@ -56,7 +56,7 @@ Because each shortcut rarely triggers an immediate crisis, local managers normal
             title: '3. The Real Financial & Regulatory Cost of Unchecked Drift',
             content: `Left unchecked, operational drift quietly drains margin and brand equity across four fronts:
 • Regulatory exposure: Expired stock, broken cold-chain logs, and missing FSSAI/FDA/OSHA documentation accumulate until an unannounced inspection triggers fines or temporary closures.
-• Customer churn & aggregator penalties: Inconsistent food quality or messy store presentation drags down ratings on Google, Swiggy, and Zomato—reducing repeat orders across the entire brand.
+• Customer churn & aggregator penalties: Inconsistent food quality or messy store presentation drags down ratings on Google, Swiggy, and Zomato – reducing repeat orders across the entire brand.
 • Margin leakage: Unmaintained refrigeration, improper portioning, and neglected equipment checks drive emergency repair bills and waste.
 • High-performer burnout: Regional leads spend weekends firefighting preventable branch escalations instead of coaching teams.`,
           },
@@ -78,7 +78,7 @@ Because each shortcut rarely triggers an immediate crisis, local managers normal
           {
             question: 'How early can operational drift be detected?',
             answer:
-              'With standardized weighted scoring and consecutive-audit trend tracking, regional teams detect downward drift within 2 to 3 inspection cycles—weeks before customer complaints or external inspections surface the issue.',
+              'With standardized weighted scoring and consecutive-audit trend tracking, regional teams detect downward drift within 2 to 3 inspection cycles – weeks before customer complaints or external inspections surface the issue.',
           },
           {
             question: 'What is the fastest way to reverse drift across 20+ locations?',

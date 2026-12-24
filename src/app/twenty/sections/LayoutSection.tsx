@@ -190,7 +190,7 @@ export function LayoutSection() {
           <DirectionProvider direction={direction}>
             <div className="p-3 bg-white dark:bg-slate-900 rounded border text-xs">
               <span className="font-medium text-slate-800 dark:text-slate-200">
-                {direction === 'rtl' ? 'تدقيق سلامة الأغذية — فرع دبي مول' : 'Food Safety Audit — Dubai Mall Branch'}
+                {direction === 'rtl' ? 'تدقيق سلامة الأغذية – فرع دبي مول' : 'Food Safety Audit – Dubai Mall Branch'}
               </span>
               <p className="text-slate-500 mt-1">
                 {direction === 'rtl' ? 'تم التحقق من مطابقة معايير النظافة' : 'Verified compliance against regional food safety protocols.'}

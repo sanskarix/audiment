@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Facility Audit Software — Live Proof & Maintenance CAPAs',
+  title: 'Facility Audit Software – Live Proof & Maintenance CAPAs',
   description: 'Standardize facility inspections in any browser with facility audit software built for live photo proof, GPS presence, and 48-hour maintenance CAPAs.',
   path: '/facility-audit-software',
   keywords: [
@@ -42,7 +42,7 @@ export default function FacilityAuditSoftwarePage() {
       <SolutionPageTemplate
         industry="Facilities"
         heroH1="Facility Audit Software – Verify Site Upkeep & Safety Live"
-        heroSubheadline="Facility audit software from Audiment lets site supervisors and contractors verify restrooms, HVAC rooms, egress safety, and custodial SLAs in any mobile browser—backed by live camera proof, GPS verification, and 48-hour CAPAs."
+        heroSubheadline="Facility audit software from Audiment lets site supervisors and contractors verify restrooms, HVAC rooms, egress safety, and custodial SLAs in any mobile browser – backed by live camera proof, GPS verification, and 48-hour CAPAs."
         breadcrumbLabel="Facility Audit Software"
         canonicalPath="/facility-audit-software"
         painPoints={[
@@ -76,7 +76,7 @@ export default function FacilityAuditSoftwarePage() {
           {
             title: 'Central Building Scorecards & Drift Alerts',
             description:
-              'Track compliance trends across every office park, gym, clinic, or warehouse in one console—flagging repeat failures after three consecutive low scores.',
+              'Track compliance trends across every office park, gym, clinic, or warehouse in one console – flagging repeat failures after three consecutive low scores.',
           },
         ]}
         operationalBottlenecks={[
@@ -101,7 +101,7 @@ export default function FacilityAuditSoftwarePage() {
           {
             question: 'Do building inspectors or contractors need to install a native app?',
             answer:
-              'No. Audiment is a lightweight browser-run tool—inspectors open any link over active building Wi-Fi or cellular data with zero App Store installs.',
+              'No. Audiment is a lightweight browser-run tool – inspectors open any link over active building Wi-Fi or cellular data with zero App Store installs.',
           },
           {
             question: 'How does pricing work across multiple managed properties?',
@@ -111,7 +111,7 @@ export default function FacilityAuditSoftwarePage() {
           {
             question: 'Does Audiment integrate with CMMS or ERP suites?',
             answer:
-              'No third-party integrations are required or included today—Audiment runs standalone in minutes and exports clean PDF site compliance reports anytime.',
+              'No third-party integrations are required or included today – Audiment runs standalone in minutes and exports clean PDF site compliance reports anytime.',
           },
           {
             question: 'Does it work offline inside deep concrete sub-basements without signal?',

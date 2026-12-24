@@ -50,12 +50,12 @@ export default function Page() {
           {
             title: 'What is a proof-based audit and why does it matter?',
             content:
-              'In traditional operations management, field checklists rely entirely on trust. An auditor or shift supervisor walks past a food preparation station or storage area, taps "Passed" on a mobile form or clipboard, and submits the inspection. When staff are pressed for time, this self-reporting model inevitably leads to "pencil-whipping" — marking tasks complete without verifying actual physical conditions.\n\nA proof-based audit eliminates passive self-reporting by requiring verifiable visual evidence before a critical check can be completed. When a checklist item is flagged as requiring proof, the inspector cannot submit the audit until they capture live visual evidence directly within the application, binding ground reality to the digital inspection record.'
+              'In traditional operations management, field checklists rely entirely on trust. An auditor or shift supervisor walks past a food preparation station or storage area, taps "Passed" on a mobile form or clipboard, and submits the inspection. When staff are pressed for time, this self-reporting model inevitably leads to "pencil-whipping" – marking tasks complete without verifying actual physical conditions.\n\nA proof-based audit eliminates passive self-reporting by requiring verifiable visual evidence before a critical check can be completed. When a checklist item is flagged as requiring proof, the inspector cannot submit the audit until they capture live visual evidence directly within the application, binding ground reality to the digital inspection record.'
           },
           {
             title: 'How photographic evidence is captured during an audit',
             content:
-              'Audiment integrates evidence collection directly into the inspection execution workflow:\n\n1. Question-Level Photo Requirements: When administrators build audit blueprints, they can toggle mandatory photo evidence on critical checkpoints — such as refrigeration temperature gauges, sanitization chemical test strips, grease trap cleanouts, or fire safety exits.\n\n2. Live Viewfinder Engagement: When the auditor reaches an evidence-required item, the interface prompts them to open the camera. Audiment accesses the device\'s media stream (utilizing the rear-facing environment camera) so the inspector views the physical object in real time.\n\n3. Instant Capture & Cloud Storage: When the inspector taps the capture button, the video frame is drawn onto an in-browser canvas, converted into a high-resolution JPEG blob, and securely uploaded to cloud storage. The image URL is permanently attached to that question response.\n\n4. Submission Gate: If a checklist item mandates photographic evidence, the audit navigation blocks final submission until at least one valid photo is captured and uploaded.'
+              'Audiment integrates evidence collection directly into the inspection execution workflow:\n\n1. Question-Level Photo Requirements: When administrators build audit blueprints, they can toggle mandatory photo evidence on critical checkpoints – such as refrigeration temperature gauges, sanitization chemical test strips, grease trap cleanouts, or fire safety exits.\n\n2. Live Viewfinder Engagement: When the auditor reaches an evidence-required item, the interface prompts them to open the camera. Audiment accesses the device\'s media stream (utilizing the rear-facing environment camera) so the inspector views the physical object in real time.\n\n3. Instant Capture & Cloud Storage: When the inspector taps the capture button, the video frame is drawn onto an in-browser canvas, converted into a high-resolution JPEG blob, and securely uploaded to cloud storage. The image URL is permanently attached to that question response.\n\n4. Submission Gate: If a checklist item mandates photographic evidence, the audit navigation blocks final submission until at least one valid photo is captured and uploaded.'
           },
           {
             title: 'What live camera capture can and cannot enforce',
@@ -77,7 +77,7 @@ export default function Page() {
           {
             question: 'What is the difference between a traditional checklist and a proof-based audit?',
             answer:
-              'A traditional checklist relies on self-reported yes/no checkboxes that can easily be completed from memory or without inspecting the physical station. A proof-based audit mandates live visual evidence — such as photos of temperature gauges, sanitized surfaces, or safety equipment — before critical checkpoints can be marked complete and submitted.'
+              'A traditional checklist relies on self-reported yes/no checkboxes that can easily be completed from memory or without inspecting the physical station. A proof-based audit mandates live visual evidence – such as photos of temperature gauges, sanitized surfaces, or safety equipment – before critical checkpoints can be marked complete and submitted.'
           },
           {
             question: 'How does live camera capture work within the Audiment audit interface?',
@@ -97,7 +97,7 @@ export default function Page() {
           {
             question: 'Does capturing photos slow down store audits?',
             answer:
-              'No. Evidence requirements are typically configured only on high-risk critical checks — such as cold-chain temperatures, raw protein storage, or fire exit clearance — which usually represent 10% to 20% of an audit. Capturing 4 to 8 targeted photos adds only a couple of minutes to an inspection while dramatically increasing data reliability.'
+              'No. Evidence requirements are typically configured only on high-risk critical checks – such as cold-chain temperatures, raw protein storage, or fire exit clearance – which usually represent 10% to 20% of an audit. Capturing 4 to 8 targeted photos adds only a couple of minutes to an inspection while dramatically increasing data reliability.'
           },
           {
             question: 'What happens when an evidence photo reveals an operational failure?',

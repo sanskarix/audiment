@@ -1,4 +1,4 @@
-# Audiment UI Lab — Exhaustive Existing UI Inventory
+# Audiment UI Lab – Exhaustive Existing UI Inventory
 
 ## Objective
 
@@ -14,7 +14,7 @@ Do not simplify, consolidate, normalize, improve, or replace existing UI impleme
 
 The final result should be a complete visual reference library inside the existing `/ui-lab` route, backed by a detailed, source-linked inventory.
 
-## Phase 1 — Establish the project scope
+## Phase 1 – Establish the project scope
 
 Before making changes, inspect the project structure and determine:
 
@@ -41,7 +41,7 @@ Non-UI code such as backend business logic, database operations, authentication 
 
 Maintain an inspection ledger so that every relevant file is accounted for. Mark files as inspected, not applicable to the UI inventory, or blocked/unresolved. Do not claim complete coverage while relevant files remain uninspected.
 
-## Phase 2 — Build a complete route and page inventory
+## Phase 2 – Build a complete route and page inventory
 
 Identify every application page and its actual route.
 
@@ -66,7 +66,7 @@ For dynamic routes, inspect representative implementations and document the rout
 
 If some screens cannot be rendered because they require authentication, unavailable data, or specific permissions, inspect their source code and document the limitation. Never silently omit them.
 
-## Phase 3 — Inventory every distinct UI implementation
+## Phase 3 – Inventory every distinct UI implementation
 
 Create a unique inventory entry for every distinct component implementation or meaningful visual variant.
 
@@ -116,7 +116,7 @@ Do not artificially multiply entries for trivial differences in content text alo
 
 The objective is complete coverage without either merging genuine variants or creating meaningless duplicates.
 
-## Phase 4 — Record the visual specification of every entry
+## Phase 4 – Record the visual specification of every entry
 
 For each component or variant, document every applicable property that can be established from the source code or rendered UI.
 
@@ -232,7 +232,7 @@ For each recorded property, distinguish among:
 
 Never present an assumption as an observed fact.
 
-## Phase 5 — Create the visual UI lab
+## Phase 5 – Create the visual UI lab
 
 Expand the existing `/ui-lab` rather than creating an unrelated second showcase.
 
@@ -298,7 +298,7 @@ If an existing component depends on application data, authentication, or complex
 
 Do not add new dependencies without first determining whether existing project tools can accomplish the task.
 
-## Phase 6 — Inventory design tokens and global styling
+## Phase 6 – Inventory design tokens and global styling
 
 Create a separate design-token inventory that records the actual values used throughout the application.
 
@@ -323,24 +323,24 @@ If the same visual property uses different values in different locations, record
 
 Do not standardize tokens, change CSS variables, or remove duplicate declarations during this phase.
 
-## Phase 7 — Create durable documentation
+## Phase 7 – Create durable documentation
 
 Save the inventory in the repository so it remains available to future development sessions.
 
 Create or update the following documentation under a suitable existing documentation directory:
 
-- `UI_INVENTORY_README.md` — scope, methodology, limitations, and navigation.
-- `UI_ROUTE_INVENTORY.md` — all discovered routes and their coverage.
-- `UI_COMPONENT_INVENTORY.md` — numbered components, variants, and source references.
-- `UI_DESIGN_TOKENS.md` — typography, colors, spacing, borders, shadows, and other tokens.
-- `UI_DUPLICATE_CANDIDATES.md` — visually or functionally similar implementations that need my later review.
-- `UI_INSPECTION_LEDGER.md` — inspected files, uninspected files, exclusions, and outstanding work.
+- `UI_INVENTORY_README.md` – scope, methodology, limitations, and navigation.
+- `UI_ROUTE_INVENTORY.md` – all discovered routes and their coverage.
+- `UI_COMPONENT_INVENTORY.md` – numbered components, variants, and source references.
+- `UI_DESIGN_TOKENS.md` – typography, colors, spacing, borders, shadows, and other tokens.
+- `UI_DUPLICATE_CANDIDATES.md` – visually or functionally similar implementations that need my later review.
+- `UI_INSPECTION_LEDGER.md` – inspected files, uninspected files, exclusions, and outstanding work.
 
 Use structured data such as JSON where it makes sense to power the visual lab from the same inventory rather than maintaining two inconsistent copies.
 
 If the inventory becomes too large for one document, split it into logically organized files and provide an index. Do not truncate the inventory to make it manageable.
 
-## Phase 8 — Completeness verification
+## Phase 8 – Completeness verification
 
 Before declaring the task complete, perform a separate coverage audit.
 

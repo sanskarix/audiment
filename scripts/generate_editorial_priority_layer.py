@@ -4,10 +4,10 @@ Add an Editorial-Priority Layer on top of the existing Editorial Content Map.
 
 Preserves every original /blog/<slug> URL and existing topic/subtopic/tag assignment
 from generate_editorial_map.py, and classifies all 228 live .mdx blogs into:
-  - P1: Primary Focus (Restaurants, QSRs, Cloud Kitchens & Multi-Location Food) — Directly Relevant
-  - P2: Secondary Focus (Franchises, Retail & General Multi-Location Operations) — Directly Relevant
-  - P3: Supporting Topics (Audit Fundamentals, Software Comparisons/Buying, Security, Adjacent Industries) — Directly Relevant (Supporting)
-  - Tangential: Off-ICP Verticals & Enterprise/Niche Topics — Merely Tangential
+  - P1: Primary Focus (Restaurants, QSRs, Cloud Kitchens & Multi-Location Food) – Directly Relevant
+  - P2: Secondary Focus (Franchises, Retail & General Multi-Location Operations) – Directly Relevant
+  - P3: Supporting Topics (Audit Fundamentals, Software Comparisons/Buying, Security, Adjacent Industries) – Directly Relevant (Supporting)
+  - Tangential: Off-ICP Verticals & Enterprise/Niche Topics – Merely Tangential
 
 Flagged non-blog .md files (tech_instructions.md, temp_content.md) remain separated.
 """
@@ -122,7 +122,7 @@ def classify_priority(blog: dict[str, Any], major: str, sub: str, tags: list[str
         else:
             bucket = "Restaurants, QSRs, Cloud Kitchens, Bakeries & Catering"
         return (
-            "P1 — Primary Focus (Food, QSR & Cloud Kitchens)",
+            "P1 – Primary Focus (Food, QSR & Cloud Kitchens)",
             bucket,
             "Directly Relevant (Core Target Buyer)",
         )
@@ -136,7 +136,7 @@ def classify_priority(blog: dict[str, Any], major: str, sub: str, tags: list[str
         else:
             bucket = "General Multi-Location Operations & Rollout"
         return (
-            "P2 — Secondary Focus (Franchises, Retail & Multi-Location Ops)",
+            "P2 – Secondary Focus (Franchises, Retail & Multi-Location Ops)",
             bucket,
             "Directly Relevant (Core Target Buyer)",
         )
@@ -156,7 +156,7 @@ def classify_priority(blog: dict[str, Any], major: str, sub: str, tags: list[str
         bucket = f"Audit & Inspection Fundamentals ({sub})"
 
     return (
-        "P3 — Supporting Topics (Fundamentals, Software, Security & Other Industries)",
+        "P3 – Supporting Topics (Fundamentals, Software, Security & Other Industries)",
         bucket,
         "Directly Relevant (Supporting / Enabling Topic)",
     )
@@ -190,9 +190,9 @@ def main() -> None:
         relevance_counts[relevance] += 1
 
     tier_order = [
-        "P1 — Primary Focus (Food, QSR & Cloud Kitchens)",
-        "P2 — Secondary Focus (Franchises, Retail & Multi-Location Ops)",
-        "P3 — Supporting Topics (Fundamentals, Software, Security & Other Industries)",
+        "P1 – Primary Focus (Food, QSR & Cloud Kitchens)",
+        "P2 – Secondary Focus (Franchises, Retail & Multi-Location Ops)",
+        "P3 – Supporting Topics (Fundamentals, Software, Security & Other Industries)",
         "Tangential (Off-ICP / Adjacent Niche)",
     ]
 
@@ -204,10 +204,10 @@ def main() -> None:
         "## Priority & Buyer Relevance Summary",
         "",
         f"- **Total live `.mdx` blogs:** {sum(tier_counts.values())} (plus {len(flagged_non_blog)} non-blog `.md` files flagged separately)",
-        f"- **Directly Relevant — Core Target Buyers (P1 + P2):** {tier_counts[tier_order[0]] + tier_counts[tier_order[1]]} blogs",
+        f"- **Directly Relevant – Core Target Buyers (P1 + P2):** {tier_counts[tier_order[0]] + tier_counts[tier_order[1]]} blogs",
         f"  - **P1 Primary Focus (Food, QSR, Cloud Kitchens):** {tier_counts[tier_order[0]]}",
         f"  - **P2 Secondary Focus (Franchises, Retail, Multi-Location Ops):** {tier_counts[tier_order[1]]}",
-        f"- **Directly Relevant — Supporting Topics (P3):** {tier_counts[tier_order[2]]} blogs",
+        f"- **Directly Relevant – Supporting Topics (P3):** {tier_counts[tier_order[2]]} blogs",
         f"- **Tangential / Off-ICP Buyers:** {tier_counts[tier_order[3]]} blogs",
         "",
         "---",
@@ -224,7 +224,7 @@ def main() -> None:
             for item in items:
                 tags_str = ", ".join(f"`{t}`" for t in item["assigned_tags"])
                 lines.append(
-                    f"- [{item['title']}]({item['url']}) — "
+                    f"- [{item['title']}]({item['url']}) – "
                     f"**Relevance:** {item['buyer_relevance']} | "
                     f"**Existing Topic:** {item['existing_major']} → {item['existing_subtopic']} | "
                     f"**Tags:** {tags_str}"
@@ -236,7 +236,7 @@ def main() -> None:
     lines.append(f"## Flagged Non-Blog / Malformed Files ({len(flagged)} total)")
     lines.append("")
     for f in flagged:
-        lines.append(f"- **`{f['filename']}`** (`{f['url']}`) — _{f['title']}_ — {f['reasons']}")
+        lines.append(f"- **`{f['filename']}`** (`{f['url']}`) – _{f['title']}_ – {f['reasons']}")
 
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {OUT_MD}")

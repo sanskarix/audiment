@@ -55,7 +55,7 @@
 - [ ] **Promote GSC Page 2 queries into exact H2 headings**  
   Export phrases from Google Search Console where an existing page ranks on Page 2. Insert those exact search phrases as H2 subheadings within the page to gain an immediate ranking lift without third-party optimization tools.
 - [ ] **Adopt the "No Word Count Minimum" rule**  
-  Google’s spam policies enforce thin content penalties primarily against thin *affiliate* sites, not short, useful pages. Do not pad content—concise, direct answers (even 10–100 words), spreadsheets, or data tables rank effectively.
+  Google’s spam policies enforce thin content penalties primarily against thin *affiliate* sites, not short, useful pages. Do not pad content – concise, direct answers (even 10–100 words), spreadsheets, or data tables rank effectively.
 - [ ] **Place the direct answer / TL;DR above the fold**  
   Deliver the core answer or product summary immediately at the top of the page before the scroll to fulfill search intent, minimize SERP pogo-sticking, and increase conversions.
 - [ ] **Build unstyled comparison tables (The "Ugly Spreadsheet" Tactic)**  

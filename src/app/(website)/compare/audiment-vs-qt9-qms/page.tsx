@@ -84,7 +84,7 @@ export default function CompareQt9Qms() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline users and zero per-seat fees.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline users and zero per-seat fees.",
           competitor:
             "Enterprise QMS software pricing based on user tiers, plant sites, and functional modules, typically costing $10,000 to $30,000+ per year.",
         },

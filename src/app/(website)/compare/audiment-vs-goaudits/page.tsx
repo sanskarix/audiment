@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs GoAudits Alternative — Proof & CAPAs',
+  title: 'Audiment vs GoAudits Alternative – Proof & CAPAs',
   description: 'Comparing GoAudits alternatives? Switch to browser-run audits with mandatory live camera locks, GPS presence verification, and 48-hour CAPA SLAs.',
   path: '/compare/audiment-vs-goaudits',
 })
@@ -129,7 +129,7 @@ export default function CompareGoAudits() {
         },
         {
           question: "How do Audiment and GoAudits compare on pricing for 25+ locations?",
-          answer: "GoAudits typically charges per user, meaning costs scale as you give logins to shift managers, head chefs, and regional coaches. Audiment provides 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active stores with unlimited frontline users and zero per-seat fees—making rollouts far more cost-effective as your footprint expands."
+          answer: "GoAudits typically charges per user, meaning costs scale as you give logins to shift managers, head chefs, and regional coaches. Audiment provides 1-location starter access for evaluation (up to 3 auditor logins and 25 audits/month) and custom multi-unit quotes scoped to active stores with unlimited frontline users and zero per-seat fees – making rollouts far more cost-effective as your footprint expands."
         },
         {
           question: "What is Audiment's weighted scoring engine?",

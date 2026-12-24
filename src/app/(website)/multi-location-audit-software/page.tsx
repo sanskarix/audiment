@@ -2,7 +2,7 @@ import SeoContentPage from '@/components/seo/SeoContentPage';
 import { buildPageMeta } from '@/lib/seo';
 
 export const metadata = buildPageMeta({
-  title: 'Multi-Location Audit Software — Live Proof & GPS',
+  title: 'Multi-Location Audit Software – Live Proof & GPS',
   description:
     'Run browser-based inspections across 5 to 500+ sites with live camera proof, GPS verification, weighted scoring, and automated 48-hour CAPAs.',
   path: '/multi-location-audit-software',
@@ -65,7 +65,7 @@ export default function MultiLocationAuditSoftwarePage() {
         path="/multi-location-audit-software"
         categoryTag="Multi-Location Operations"
         heroH1="Multi-Location Audit Software – Stop Drift Across Every Site"
-        heroSubheadline="Multi-location audit software from Audiment lets 5 to 500+ unit chains run browser-based inspections with live camera proof, GPS verification, and 48-hour corrective actions—no app download or IT integration required."
+        heroSubheadline="Multi-location audit software from Audiment lets 5 to 500+ unit chains run browser-based inspections with live camera proof, GPS verification, and 48-hour corrective actions – no app download or IT integration required."
         sections={[
           {
             title: '1. Why Branch Standards Break Down After Store 10',
@@ -95,7 +95,7 @@ Audiment uses three-tier severity weighting (Low 1x, Medium 2x, Critical 5x). An
             title: '4. Standalone Browser Rollouts With Zero IT Friction',
             content: `Distributed field execution fails if teams have to wait on IT departments, App Store approvals, MDM device provisioning, or complex ERP integrations.
 
-Audiment runs directly as a lightweight tool in any mobile browser (requiring an active Wi-Fi or cellular connection to stream live camera photos and verify GPS coordinates at submission). Multi-site networks are scoped on custom quotes aligned to active locations—allowing shift supervisors, area managers, and corporate auditors to start inspecting in minutes.`,
+Audiment runs directly as a lightweight tool in any mobile browser (requiring an active Wi-Fi or cellular connection to stream live camera photos and verify GPS coordinates at submission). Multi-site networks are scoped on custom quotes aligned to active locations – allowing shift supervisors, area managers, and corporate auditors to start inspecting in minutes.`,
           },
         ]}
         faqs={[

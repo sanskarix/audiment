@@ -1,4 +1,4 @@
-# Audiment UI Variant Standardization — Future System Specification Plan
+# Audiment UI Variant Standardization – Future System Specification Plan
 
 **Status**: `design_decision_recorded_pending_system_definition`  
 **Governing Workflow**:  

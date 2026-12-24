@@ -23,7 +23,7 @@ export function AudimentTablesSection() {
   const auditRows = [
     {
       id: 'AUD-9021',
-      title: 'Store #104 — Cold Chain & Fresh Hygiene',
+      title: 'Store #104 – Cold Chain & Fresh Hygiene',
       location: 'Connaught Place, New Delhi',
       score: '96%',
       status: 'completed' as const,
@@ -32,7 +32,7 @@ export function AudimentTablesSection() {
     },
     {
       id: 'AUD-9022',
-      title: 'Store #208 — Fire Safety & Electrical Audit',
+      title: 'Store #208 – Fire Safety & Electrical Audit',
       location: 'Indiranagar, Bangalore',
       score: '78%',
       status: 'inProgress' as const,
@@ -41,7 +41,7 @@ export function AudimentTablesSection() {
     },
     {
       id: 'AUD-9023',
-      title: 'Store #315 — QSR Operational Compliance',
+      title: 'Store #315 – QSR Operational Compliance',
       location: 'Bandra West, Mumbai',
       score: '62%',
       status: 'assigned' as const,
@@ -116,8 +116,8 @@ export function AudimentTablesSection() {
                     {row.status === 'completed'
                       ? 'Completed'
                       : row.status === 'inProgress'
-                      ? 'In Progress'
-                      : 'Assigned'}
+                        ? 'In Progress'
+                        : 'Assigned'}
                   </UniversalBadge>
                 </UniversalTableCell>
                 <UniversalTableCell>

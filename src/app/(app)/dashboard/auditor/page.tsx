@@ -156,10 +156,10 @@ export default function AuditorDashboardPage() {
             <span className={cn(
               'metric-value',
               completedAudits.length === 0 ? 'text-muted-text' :
-              avgScore >= 85 ? 'text-success' :
-              avgScore >= 70 ? 'text-primary' : 'text-destructive'
+                avgScore >= 85 ? 'text-success' :
+                  avgScore >= 70 ? 'text-primary' : 'text-destructive'
             )}>
-              {completedAudits.length === 0 ? '—' : `${avgScore}%`}
+              {completedAudits.length === 0 ? ' – ' : `${avgScore}%`}
             </span>
             <span className="metric-note">Completed average</span>
           </div>

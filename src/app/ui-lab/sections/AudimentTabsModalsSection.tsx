@@ -98,7 +98,7 @@ export function AudimentTabsModalsSection() {
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           title="Inspection Checklist Review"
-          description="Store #1042 — Cold Storage Temperature Protocol"
+          description="Store #1042 – Cold Storage Temperature Protocol"
           footer={
             <>
               <UniversalButton variant="outline" onClick={() => setIsModalOpen(false)}>

@@ -77,7 +77,7 @@ export default function CompareFirstify() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations – with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Enterprise QMS software pricing based on user tiers, plant sites, and functional modules, running into tens of thousands of dollars annually.",
         },
@@ -140,7 +140,7 @@ export default function CompareFirstify() {
         {
           question: "How do Audiment and Firstify compare on pricing?",
           answer:
-            "Firstify charges enterprise QMS licensing based on user seats and modules. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline auditors and zero per-seat taxes.",
+            "Firstify charges enterprise QMS licensing based on user seats and modules. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline auditors and zero per-seat taxes.",
         },
         {
           question: "How does Audiment prevent audit cheating in stores?",

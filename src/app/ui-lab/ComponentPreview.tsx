@@ -279,7 +279,7 @@ export function ComponentPreview({
         <input
           type="text"
           readOnly
-          value="Outlet #1042 — Mumbai Central Terminal"
+          value="Outlet #1042 – Mumbai Central Terminal"
           className="w-full px-3 py-1.5 text-xs rounded-lg border border-border/60 bg-background text-foreground cursor-default shadow-2xs"
         />
       </div>

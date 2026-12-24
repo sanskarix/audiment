@@ -128,7 +128,7 @@ export default function ManagerDashboardPage() {
     async function fetchManagerData() {
       try {
         console.log('[ManagerDashboard] Fetching data for UID:', uid);
-        
+
         const monthStart = startOfMonth(new Date());
         const now = new Date();
 
@@ -148,7 +148,7 @@ export default function ManagerDashboardPage() {
         if (userData?.assignedLocationIds?.length || userData?.assignedLocations?.length || userData?.managedLocationIds?.length || userData?.locationIds?.length) {
           managedLocationIds = userData?.assignedLocationIds || userData?.assignedLocations || userData?.managedLocationIds || userData?.locationIds || [];
         }
-        
+
         if (managedLocationIds.length === 0) {
           const locsByAssignedArray = query(
             collection(db, 'locations'),
@@ -170,14 +170,14 @@ export default function ManagerDashboardPage() {
             where('organizationId', '==', orgId!),
             where('managerId', '==', uid!)
           );
-          
+
           const [snap1, snap2, snap3, snap4] = await Promise.all([
             getDocs(locsByAssignedArray).catch(() => ({ docs: [] })),
             getDocs(locsByManagerArray).catch(() => ({ docs: [] })),
             getDocs(locsByAssignedSingle).catch(() => ({ docs: [] })),
             getDocs(locsByManagerSingle).catch(() => ({ docs: [] }))
           ]);
-          
+
           const foundIds = new Set<string>();
           snap1.docs.forEach((d: any) => foundIds.add(d.id));
           snap2.docs.forEach((d: any) => foundIds.add(d.id));
@@ -223,15 +223,15 @@ export default function ManagerDashboardPage() {
         );
         const auditorsSnap = await getDocs(auditorsQuery);
         const allAuditors = auditorsSnap.docs.map(d => ({ id: d.id, ...d.data() } as any));
-        
+
         let auditors = allAuditors.filter(a => a.managerId === uid || a.assignedManagerId === uid);
         if (auditors.length === 0) {
           auditors = allAuditors;
         }
 
         const pendingAudits = allAudits.filter(a => ['published', 'assigned', 'in_progress', 'scheduled'].includes(a.status));
-        const completedThisMonth = allAudits.filter(a => 
-          a.status === 'completed' && 
+        const completedThisMonth = allAudits.filter(a =>
+          a.status === 'completed' &&
           toDate(a.completedAt) >= monthStart
         );
 
@@ -239,13 +239,13 @@ export default function ManagerDashboardPage() {
         const sortedAudits = [...allAudits].sort((a, b) => {
           const dateA = toDate(a.scheduledDate || a.createdAt);
           const dateB = toDate(b.scheduledDate || b.createdAt);
-          
+
           const isFutureA = dateA >= now;
           const isFutureB = dateB >= now;
 
           if (isFutureA && !isFutureB) return -1;
           if (!isFutureA && isFutureB) return 1;
-          
+
           if (isFutureA && isFutureB) return dateA.getTime() - dateB.getTime();
           return dateB.getTime() - dateA.getTime();
         });
@@ -260,16 +260,16 @@ export default function ManagerDashboardPage() {
         const allCAs = caSnap.docs
           .map((d: any) => ({ id: d.id, ...d.data() }))
           .filter((ca: any) => ca.status === 'open' || ca.status === 'in_progress');
-        
+
         if (managedLocationIds.length > 0) {
           const locSet = new Set(managedLocationIds);
-          fetchedCAs = allCAs.filter((ca: any) => 
+          fetchedCAs = allCAs.filter((ca: any) =>
             ca.assignedManagerId === uid || ca.managerId === uid || locSet.has(ca.locationId)
           );
         } else {
           fetchedCAs = allCAs;
         }
-        
+
         fetchedCAs.sort((a, b) => {
           const deadA = toDate(a.deadline).getTime();
           const deadB = toDate(b.deadline).getTime();
@@ -395,15 +395,15 @@ export default function ManagerDashboardPage() {
     try {
       const formData = new FormData();
       formData.append('file', file);
-      
+
       let authHeaders: any = {};
       if (auth.currentUser) {
         const idToken = await getIdToken(auth.currentUser);
         authHeaders['Authorization'] = `Bearer ${idToken}`;
       }
 
-      const res = await fetch('/api/upload', { 
-        method: 'POST', 
+      const res = await fetch('/api/upload', {
+        method: 'POST',
         body: formData,
         headers: authHeaders
       });
@@ -484,7 +484,7 @@ export default function ManagerDashboardPage() {
           </div>
         </div>
 
-        {/* Corrective Actions Section — clean scannable list */}
+        {/* Corrective Actions Section – clean scannable list */}
         <div className="standard-card bg-card overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 border-b border-border/70">
             <div className="space-y-0.5">
@@ -559,10 +559,10 @@ export default function ManagerDashboardPage() {
 
         {/* Split Grid: Left Side (Trends & Logs) vs Right Side (Operations & Workload) */}
         <div className="grid grid-cols-1 lg:grid-cols-7 gap-6">
-          
+
           {/* Left Column: Chart & Activity logs */}
           <div className="lg:col-span-4 space-y-6">
-            
+
             {/* Performance Trend */}
             <Card className="standard-card p-6 bg-card">
               <div className="mb-6">
@@ -581,35 +581,35 @@ export default function ManagerDashboardPage() {
                     <AreaChart data={stats?.recentAuditScores} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
                       <defs>
                         <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.15}/>
-                          <stop offset="95%" stopColor="var(--primary)" stopOpacity={0}/>
+                          <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.15} />
+                          <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} strokeOpacity={0.2} />
-                      <XAxis 
-                        dataKey="date" 
-                        stroke="var(--muted-text)" 
-                        fontSize={10} 
-                        axisLine={false} 
-                        tickLine={false} 
-                        fontWeight={500} 
+                      <XAxis
+                        dataKey="date"
+                        stroke="var(--muted-text)"
+                        fontSize={10}
+                        axisLine={false}
+                        tickLine={false}
+                        fontWeight={500}
                         tick={{ dy: 10 }}
                       />
-                      <YAxis 
-                        stroke="var(--muted-text)" 
-                        fontSize={10} 
-                        axisLine={false} 
-                        tickLine={false} 
-                        domain={[0, 100]} 
+                      <YAxis
+                        stroke="var(--muted-text)"
+                        fontSize={10}
+                        axisLine={false}
+                        tickLine={false}
+                        domain={[0, 100]}
                         fontWeight={500}
                         tickFormatter={(val) => `${val}%`}
                       />
                       <Tooltip
-                        contentStyle={{ 
-                          borderRadius: '12px', 
-                          border: '1px solid var(--border)', 
-                          backgroundColor: 'var(--background)', 
-                          color: 'var(--heading)', 
+                        contentStyle={{
+                          borderRadius: '12px',
+                          border: '1px solid var(--border)',
+                          backgroundColor: 'var(--background)',
+                          color: 'var(--heading)',
                           fontSize: '11px',
                           fontWeight: '600',
                           boxShadow: '0 10px 25px rgba(0,0,0,0.08)',
@@ -670,8 +670,8 @@ export default function ManagerDashboardPage() {
                       <div className="min-w-0 pr-4 space-y-1">
                         <p className="text-[13px] font-normal text-heading leading-tight truncate">{audit.templateTitle}</p>
                         <div className="text-[11px] text-muted-text/50 flex items-center gap-1.5">
-                          <MapPin className="h-3 w-3 opacity-60" /> {audit.locationName} 
-                          <span>•</span> 
+                          <MapPin className="h-3 w-3 opacity-60" /> {audit.locationName}
+                          <span>•</span>
                           <Clock className="h-3 w-3 opacity-60" /> {audit.completedAt ? format(toDate(audit.completedAt), 'MMM d') : audit.scheduledDate ? format(toDate(audit.scheduledDate), 'MMM d') : 'Scheduled'}
                         </div>
                       </div>
@@ -720,7 +720,7 @@ export default function ManagerDashboardPage() {
 
           {/* Right Column: Workload & Combined Tasks */}
           <div className="lg:col-span-3 space-y-6">
-            
+
             {/* Auditor Workload */}
             <Card className="standard-card p-6 bg-card flex flex-col">
               <div className="mb-5">
@@ -885,14 +885,14 @@ export default function ManagerDashboardPage() {
                   {resolutionPhotos.map((url, i) => (
                     <div key={i} className="relative h-16 w-16 rounded-lg overflow-hidden border border-border/40 shrink-0 shadow-sm group">
                       <Image src={url} alt="Evidence" width={64} height={64} className="h-full w-full object-cover" />
-                        <Button
-                          variant="ghost"
-                          size="icon-xs"
-                          className="absolute top-1 right-1 bg-destructive text-white hover:bg-destructive/80"
-                          onClick={() => setResolutionPhotos(prev => prev.filter(p => p !== url))}
-                        >
-                          <X className="h-3 w-3" />
-                        </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        className="absolute top-1 right-1 bg-destructive text-white hover:bg-destructive/80"
+                        onClick={() => setResolutionPhotos(prev => prev.filter(p => p !== url))}
+                      >
+                        <X className="h-3 w-3" />
+                      </Button>
                     </div>
                   ))}
                 </div>

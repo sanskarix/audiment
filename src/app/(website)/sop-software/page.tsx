@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'SOP Software — Turn Procedures Into Photo-Verified Checks',
+  title: 'SOP Software – Turn Procedures Into Photo-Verified Checks',
   description: 'Convert static handbooks into daily shift routines with browser-run SOP software enforcing live camera proof, GPS checks, and 48-hour CAPAs.',
   path: '/sop-software',
   keywords: [
@@ -30,7 +30,7 @@ export default function SopSoftwarePage() {
       features={[
         {
           title: "Instant Master Blueprint Rollouts",
-          description: "Create and revise operational procedures once at head office and push updates simultaneously to every site—eliminating local binder drift and outdated printouts."
+          description: "Create and revise operational procedures once at head office and push updates simultaneously to every site – eliminating local binder drift and outdated printouts."
         },
         {
           title: "Camera-Enforced Step Verification",
@@ -44,7 +44,7 @@ export default function SopSoftwarePage() {
       benefits={[
         {
           title: "Works in Any Phone Browser (Zero App Install)",
-          description: "High-turnover shift teams open direct browser links without App Store passwords, MDM setup, or IT tickets—cutting onboarding to minutes."
+          description: "High-turnover shift teams open direct browser links without App Store passwords, MDM setup, or IT tickets – cutting onboarding to minutes."
         },
         {
           title: "Consistent Standards Across All Shifts",
@@ -59,7 +59,7 @@ export default function SopSoftwarePage() {
         {
           question: "How is Audiment priced for multi-site standard operating procedures?",
           answer:
-            "Audiment provides 1-location starter access for evaluation and custom quotes scoped to your active site footprint—without charging per-user license fees for every shift supervisor."
+            "Audiment provides 1-location starter access for evaluation and custom quotes scoped to your active site footprint – without charging per-user license fees for every shift supervisor."
         },
         {
           question: "Do staff have to install a mobile app to follow daily procedures?",

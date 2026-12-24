@@ -69,7 +69,7 @@ export default function CompareFormCom() {
         {
           area: "Pricing Model & Frontline Team Scalability",
           audiment:
-            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations—with zero per-seat penalties so every shift lead and store manager gets an individual login.",
+            "Offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active locations – with zero per-seat penalties so every shift lead and store manager gets an individual login.",
           competitor:
             "Enterprise custom quotes with high annual platform fees, implementation consulting packages, and seat or submission volume charges.",
         },
@@ -134,7 +134,7 @@ export default function CompareFormCom() {
         {
           question: "How do Audiment and Form.com compare on pricing?",
           answer:
-            "Form.com requires enterprise annual contracts with custom quotes and consulting fees. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches—ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
+            "Form.com requires enterprise annual contracts with custom quotes and consulting fees. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes tailored to your active branches – ensuring every shift lead and assistant manager gets a personal login without per-seat fees.",
         },
         {
           question: "How does Audiment prevent fraudulent audits compared to Form.com?",

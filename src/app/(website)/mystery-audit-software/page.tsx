@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Mystery Audit Software — Live Camera & Hidden Checks',
+  title: 'Mystery Audit Software – Live Camera & Hidden Checks',
   description: 'Run unannounced mystery audits in any mobile browser with mystery audit software featuring hidden schedules, live camera proof, and GPS stamps.',
   path: '/mystery-audit-software',
   keywords: [
@@ -64,7 +64,7 @@ export default function MysteryAuditSoftwarePage() {
         {
           question: "Do external mystery evaluators have to download a dedicated app?",
           answer:
-            "No. Audiment is 100% browser-run—evaluators log in via any phone browser over mobile data or Wi-Fi and capture live proof seamlessly."
+            "No. Audiment is 100% browser-run – evaluators log in via any phone browser over mobile data or Wi-Fi and capture live proof seamlessly."
         },
         {
           question: "How do you prove an evaluator actually visited the store or hotel?",

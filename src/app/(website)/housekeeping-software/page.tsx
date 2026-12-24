@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Housekeeping Software — Hotel & Cleaning Photo Proof',
+  title: 'Housekeeping Software – Hotel & Cleaning Photo Proof',
   description: 'Inspect guest rooms, corridors, and commercial cleaning SLAs in any browser with housekeeping software built for live photo proof and CAPAs.',
   path: '/housekeeping-software',
   keywords: [
@@ -42,7 +42,7 @@ export default function HousekeepingSoftwarePage() {
       <SolutionPageTemplate
         industry="Housekeeping & Cleaning"
         heroH1="Housekeeping Software – Photo-Verified Rooms & Cleaning SLAs"
-        heroSubheadline="Housekeeping software from Audiment runs directly in any supervisor's phone browser—verifying room turnovers, public-area cleanliness, and custodial standards with live photo proof and automatic engineering repair tickets."
+        heroSubheadline="Housekeeping software from Audiment runs directly in any supervisor's phone browser – verifying room turnovers, public-area cleanliness, and custodial standards with live photo proof and automatic engineering repair tickets."
         breadcrumbLabel="Housekeeping Software"
         canonicalPath="/housekeeping-software"
         painPoints={[
@@ -54,7 +54,7 @@ export default function HousekeepingSoftwarePage() {
           {
             title: 'Slow Handoff Between Housekeeping & Engineering',
             description:
-              'Spotting a dripping faucet, scuffed wall, or AC fault in Room 402 gets lost in shift chats—leaving rooms out of inventory or embarrassing arriving guests.',
+              'Spotting a dripping faucet, scuffed wall, or AC fault in Room 402 gets lost in shift chats – leaving rooms out of inventory or embarrassing arriving guests.',
           },
           {
             title: 'Uneven Custodial Quality Across Properties or Contracts',
@@ -66,7 +66,7 @@ export default function HousekeepingSoftwarePage() {
           {
             title: 'Mobile-Browser Room & Area Checklists',
             description:
-              'Open room turnover, deep-clean, or public-area templates in seconds on any smartphone browser—no App Store passwords or training manuals needed.',
+              'Open room turnover, deep-clean, or public-area templates in seconds on any smartphone browser – no App Store passwords or training manuals needed.',
           },
           {
             title: 'Live Photo Verification Before Sign-Off',
@@ -101,7 +101,7 @@ export default function HousekeepingSoftwarePage() {
           {
             question: 'Do housekeeping supervisors need to download an app on personal phones?',
             answer:
-              'No. Audiment is completely browser-run—supervisors open a direct link on any phone browser over property Wi-Fi or mobile data with zero downloads.',
+              'No. Audiment is completely browser-run – supervisors open a direct link on any phone browser over property Wi-Fi or mobile data with zero downloads.',
           },
           {
             question: 'Can we separate daily room turnover checks from monthly deep-clean audits?',
@@ -116,7 +116,7 @@ export default function HousekeepingSoftwarePage() {
           {
             question: 'Does Audiment require PMS integration to run inspections?',
             answer:
-              'No PMS or ERP integration is needed—Audiment runs standalone in minutes and exports clean PDF inspection reports.',
+              'No PMS or ERP integration is needed – Audiment runs standalone in minutes and exports clean PDF inspection reports.',
           },
         ]}
         relatedBlogLink="/blog/hotel-operations-audit-checklist"

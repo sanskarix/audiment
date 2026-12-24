@@ -665,7 +665,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     for item in report["similar_topic_pairs"][:25]:
         lines.append(
             f"- **{item['doc_a']['title']}** (`{item['doc_a']['filename']}`) ↔ "
-            f"**{item['doc_b']['title']}** (`{item['doc_b']['filename']}`) — "
+            f"**{item['doc_b']['title']}** (`{item['doc_b']['filename']}`) – "
             f"Semantic sim: `{item['semantic_similarity']}`, Title sim: `{item['title_similarity']}`"
         )
 
@@ -673,7 +673,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     if report["multi_topic_blogs"]:
         for b in report["multi_topic_blogs"][:25]:
             lines.append(
-                f"- **{b['title']}** (`{b['url']}`) — "
+                f"- **{b['title']}** (`{b['url']}`) – "
                 f"{b['section_count']} sections | Mean section sim: `{b['mean_section_similarity']}` | "
                 f"Min section sim: `{b['min_section_similarity']}` | "
                 f"Divergent sections: _{b['most_divergent_sections'][0]}_ vs _{b['most_divergent_sections'][1]}_"

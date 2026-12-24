@@ -45,10 +45,10 @@ export function TypographySection() {
           <div className="space-y-3 p-4 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800/60">
             <div className="text-[11px] font-semibold uppercase text-slate-400">Heading Levels</div>
             <div className="space-y-2">
-              <Heading level={1} size="lg">Level 1 (lg) — Store Audit #4029</Heading>
-              <Heading level={2} size="lg">Level 2 (lg) — FSSAI Hygiene Inspection</Heading>
-              <Heading level={3} size="md">Level 3 (md) — Cold Storage Temperature Log</Heading>
-              <Heading level={4} size="sm">Level 4 (sm) — Immediate Corrective Action</Heading>
+              <Heading level={1} size="lg">Level 1 (lg) – Store Audit #4029</Heading>
+              <Heading level={2} size="lg">Level 2 (lg) – FSSAI Hygiene Inspection</Heading>
+              <Heading level={3} size="md">Level 3 (md) – Cold Storage Temperature Log</Heading>
+              <Heading level={4} size="sm">Level 4 (sm) – Immediate Corrective Action</Heading>
             </div>
           </div>
 
@@ -148,7 +148,7 @@ export function TypographySection() {
         </div>
 
         <div className="max-w-md p-3 rounded-lg border bg-slate-50 dark:bg-slate-950/60 text-xs">
-          <OverflowingTextWithTooltip text="Standard Operating Procedure Checklist — Multi-Store Hazard Analysis & Critical Control Point Inspection (NCR Region, Batch Q4-2026)" />
+          <OverflowingTextWithTooltip text="Standard Operating Procedure Checklist – Multi-Store Hazard Analysis & Critical Control Point Inspection (NCR Region, Batch Q4-2026)" />
         </div>
       </div>
     </div>

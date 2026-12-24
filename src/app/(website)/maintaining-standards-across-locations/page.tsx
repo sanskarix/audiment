@@ -42,7 +42,7 @@ export default function Page() {
 
 At thirty locations, that direct physical connection breaks. 
 
-Leadership no longer sees the floor; they read self-reported status messages, forwarded WhatsApp photos, and weekly spreadsheets. Frontline teams face conflicting pressures: high customer volume, turnover among shift leads, delayed delivery shipments, and local shortcuts. Without ill intent, standards erode imperceptibly—what retail operations researchers call "operational drift":
+Leadership no longer sees the floor; they read self-reported status messages, forwarded WhatsApp photos, and weekly spreadsheets. Frontline teams face conflicting pressures: high customer volume, turnover among shift leads, delayed delivery shipments, and local shortcuts. Without ill intent, standards erode imperceptibly – what retail operations researchers call "operational drift":
 
 • A reach-in low-boy cooler sits at 8°C instead of 4°C, but staff silence the alarm because rush hour started.
 • An apparel promo end-cap is missing promotional shelf-talkers, cutting campaign conversion by 18%.
@@ -109,7 +109,7 @@ Audits can only be submitted when device coordinates confirm the user is physica
 Any failed standard triggers a corrective action ticket assigned to the store manager with a 24- to 48-hour SLA countdown. Closing the ticket requires uploading live photographic proof of correction, which must be signed off by regional leadership.
 
 • Fair, Location-Scoped Pricing:
-Audiment provides 1-location starter access for evaluation, and custom multi-unit quotes tailored to your active branch footprint—allowing brands to give every frontline employee, store manager, and auditor a login with zero per-seat fees.`,
+Audiment provides 1-location starter access for evaluation, and custom multi-unit quotes tailored to your active branch footprint – allowing brands to give every frontline employee, store manager, and auditor a login with zero per-seat fees.`,
           },
         ]}
         faqs={[
@@ -136,7 +136,7 @@ Audiment provides 1-location starter access for evaluation, and custom multi-uni
           {
             question: 'How does Audiment pricing compare to legacy checklist software?',
             answer:
-              'Legacy checklist software charges $20 to $60 per user per month, punishing businesses as they scale frontline staff. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches—with unlimited frontline logins and zero per-seat penalties.',
+              'Legacy checklist software charges $20 to $60 per user per month, punishing businesses as they scale frontline staff. Audiment offers 1-location starter access for evaluation and custom multi-unit quotes scoped to active branches – with unlimited frontline logins and zero per-seat penalties.',
           },
         ]}
         relatedLinks={[

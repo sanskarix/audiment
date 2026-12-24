@@ -305,10 +305,10 @@ export default function AuditorsPage() {
             <span className={cn(
               'metric-value',
               teamAvgCompliance === null ? 'text-muted-text' :
-              teamAvgCompliance >= 85 ? 'text-success' :
-              teamAvgCompliance >= 70 ? 'text-primary' : 'text-destructive'
+                teamAvgCompliance >= 85 ? 'text-success' :
+                  teamAvgCompliance >= 70 ? 'text-primary' : 'text-destructive'
             )}>
-              {teamAvgCompliance === null ? '—' : `${teamAvgCompliance}%`}
+              {teamAvgCompliance === null ? ' – ' : `${teamAvgCompliance}%`}
             </span>
             <span className="metric-note">Average completed score</span>
           </div>

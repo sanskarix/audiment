@@ -48,7 +48,7 @@ export default function ManagerReportDetailPage() {
             responsesData = auditData.scoringTrace.map((t: any, idx: number) => ({
               id: `${auditId}_${t.questionId || idx}`,
               questionId: t.questionId,
-              questionText: t.questionText || '—',
+              questionText: t.questionText || ' – ',
               questionType: t.questionType || 'yes_no',
               severity: t.severity || 'medium',
               answer: typeof t.rawAnswer === 'string' ? t.rawAnswer.toLowerCase() : null,
@@ -75,7 +75,7 @@ export default function ManagerReportDetailPage() {
           const tq = templateQuestions[r.questionId];
           return {
             ...r,
-            questionText: r.questionText || tq?.questionText || '—',
+            questionText: r.questionText || tq?.questionText || ' – ',
             severity: r.severity || tq?.severity || 'medium',
             questionType: r.questionType || tq?.questionType || 'yes_no',
             order: r.order ?? tq?.order ?? 0,

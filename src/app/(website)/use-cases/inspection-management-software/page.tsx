@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Inspection Management Software — Field Proof & CAPA',
+  title: 'Inspection Management Software – Field Proof & CAPA',
   description: 'Run inspection management software in any mobile browser. Capture live GPS-verified photos, enforce 48-hour corrective actions, and export PDFs.',
   path: '/use-cases/inspection-management-software',
   keywords: [
@@ -55,11 +55,11 @@ export default function InspectionManagementSoftware() {
         }
       ]}
       faqs={[
-          {
-            question: "What is Audiment's pricing structure?",
-            answer:
-              "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active sites—without per-seat license fees or integration setup costs."
-          },
+        {
+          question: "What is Audiment's pricing structure?",
+          answer:
+            "Audiment provides 1-location starter access for evaluation and custom multi-unit quotes tailored to your active sites – without per-seat license fees or integration setup costs."
+        },
         {
           question: "How does the software verify that inspections actually happened on-site?",
           answer: "GPS location is checked against the registered branch address. Photos must be taken live on-site – gallery uploads are disabled. If the auditor isn't at the location, the system flags it."

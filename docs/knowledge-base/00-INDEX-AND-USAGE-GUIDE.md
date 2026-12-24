@@ -1,17 +1,17 @@
 # Audiment Internal SEO & Content Knowledge Base (KB)
 
 > **Scope:** Systematically extracted, deduplicated, and cross-routed from all **228 live `.mdx` blog posts** (~445,633 raw words) in `content/blog/`, grounded against internal product specifications (`docs/core-features/`, `docs/database-and-api/`) and brand positioning (`docs/brand-and-positioning/`).
-> **Designed For:** Remodeling Audiment's proven operational knowledge into high-ranking, citation-backed, non-generic content across LinkedIn, Medium, Substack, Quora, Reddit, X, and guest publications—with exact backlink targets, keywords, standards, and founder-native Audiment mentions.
+> **Designed For:** Remodeling Audiment's proven operational knowledge into high-ranking, citation-backed, non-generic content across LinkedIn, Medium, Substack, Quora, Reddit, X, and guest publications – with exact backlink targets, keywords, standards, and founder-native Audiment mentions.
 
 ---
 
 ## 1. Corpus Breakdown & Priority Tiers
 
 - **Total Live Blogs Covered:** 228 / 228 (100% mapped; `tech_instructions.md` and duplicate dump `temp_content.md` excluded)
-- **P1 (Primary ICP — Food, QSR, Cloud Kitchens, FSSAI):** 53 blogs
-- **P2 (Core ICP — Franchises, Retail, Multi-Location Ops):** 102 blogs
-- **P3 (Supporting — Fundamentals, Software, Security, Hospitality/Healthcare/Facilities):** 57 blogs
-- **Tangential (Off-ICP — Heavy Industrial, SOX, Construction, Pharma, ISO 9001):** 16 blogs
+- **P1 (Primary ICP – Food, QSR, Cloud Kitchens, FSSAI):** 53 blogs
+- **P2 (Core ICP – Franchises, Retail, Multi-Location Ops):** 102 blogs
+- **P3 (Supporting – Fundamentals, Software, Security, Hospitality/Healthcare/Facilities):** 57 blogs
+- **Tangential (Off-ICP – Heavy Industrial, SOX, Construction, Pharma, ISO 9001):** 16 blogs
 
 ---
 
@@ -36,9 +36,9 @@
 
 ### Cross-Cutting SEO, Brand & Traceability Registries
 
-- [13. Audiment Canonical Messaging, Product Specs & Internal Link Kit](file:///Users/sanskar/Documents/Asellus/Audiment/docs/knowledge-base/13-audiment-messaging-and-product-canonical.md) — Exact product truths (Flash Verification, scoring weights, 48h CAPA, Free vs Custom Unlimited pricing), banned SaaS jargon table, and canonical `/solutions/...`, `/use-cases/...`, `/compare/...`, `/docs/...` backlink anchors.
-- [14. SEO Keywords & AEO Questions Bank](file:///Users/sanskar/Documents/Asellus/Audiment/docs/knowledge-base/14-seo-keywords-and-aeo-questions-bank.md) — Deduplicated keywords, frontmatter tags, and unique AEO question prompts across all 228 blogs mapped to target backlinks.
-- [15. Citations, Standards & Complete 228-Blog Traceability Inventory](file:///Users/sanskar/Documents/Asellus/Audiment/docs/knowledge-base/15-citations-standards-and-blog-inventory.md) — Every statutory/regulatory citation (FSSAI Schedule 4, ISO 19011, IS 10500, HACCP, OSHA, etc.), external URL, internal link count, and the complete 228-row source blog ledger.
+- [13. Audiment Canonical Messaging, Product Specs & Internal Link Kit](file:///Users/sanskar/Documents/Asellus/Audiment/docs/knowledge-base/13-audiment-messaging-and-product-canonical.md) – Exact product truths (Flash Verification, scoring weights, 48h CAPA, Free vs Custom Unlimited pricing), banned SaaS jargon table, and canonical `/solutions/...`, `/use-cases/...`, `/compare/...`, `/docs/...` backlink anchors.
+- [14. SEO Keywords & AEO Questions Bank](file:///Users/sanskar/Documents/Asellus/Audiment/docs/knowledge-base/14-seo-keywords-and-aeo-questions-bank.md) – Deduplicated keywords, frontmatter tags, and unique AEO question prompts across all 228 blogs mapped to target backlinks.
+- [15. Citations, Standards & Complete 228-Blog Traceability Inventory](file:///Users/sanskar/Documents/Asellus/Audiment/docs/knowledge-base/15-citations-standards-and-blog-inventory.md) – Every statutory/regulatory citation (FSSAI Schedule 4, ISO 19011, IS 10500, HACCP, OSHA, etc.), external URL, internal link count, and the complete 228-row source blog ledger.
 
 ---
 

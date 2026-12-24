@@ -156,6 +156,18 @@ export default function WebsiteRootLayout({
             Cal.ns.demo("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
             if (!window.__audimentCalListenersAdded) {
               window.__audimentCalListenersAdded = true;
+              var redirectToSignup = function () {
+                if (!window.__audimentBookingSucceeded) return;
+                if (window.__audimentSignupRedirectTimer) {
+                  clearTimeout(window.__audimentSignupRedirectTimer);
+                  window.__audimentSignupRedirectTimer = null;
+                }
+                window.location.assign("/signup");
+              };
+              Cal.ns.demo("on", {
+                action: "__closeIframe",
+                callback: redirectToSignup
+              });
               Cal.ns.demo("on", {
                 action: "navigatedToBooker",
                 callback: function () {
@@ -176,6 +188,7 @@ export default function WebsiteRootLayout({
               Cal.ns.demo("on", {
                 action: "bookingSuccessfulV2",
                 callback: function () {
+                  window.__audimentBookingSucceeded = true;
                   window.dataLayer = window.dataLayer || [];
                   window.dataLayer.push({
                     event: "generate_lead",
@@ -188,6 +201,12 @@ export default function WebsiteRootLayout({
                       page_path: window.location.pathname
                     });
                   }
+                  if (!window.__audimentSignupRedirectTimer) {
+                    window.__audimentSignupRedirectTimer = setTimeout(redirectToSignup, 5000);
+                  }
+                  document.querySelectorAll("cal-modal-box").forEach(function (box) {
+                    box.addEventListener("close", redirectToSignup, { once: true });
+                  });
                 }
               });
             }

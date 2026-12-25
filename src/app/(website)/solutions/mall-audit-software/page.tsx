@@ -27,7 +27,7 @@ const mallSoftwareSchema = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-    description: 'Free forever for 1 physical location (up to 3 logins, 25 audits/month); custom flat pricing with unlimited users for multi-mall portfolios.',
+    description: 'Free to try; custom multi-mall quotes scoped by location with zero per-user fees.',
   },
   provider: { '@id': 'https://audiment.in/#organization' },
 }
@@ -57,7 +57,7 @@ export default function MallAuditSoftware() {
         features={[
           {
             title: "Unlimited Users for Rotating Shift Pools",
-            description: "Paid plans include unlimited users and auditor logins on flat custom pricing – onboard your entire 7-person duty manager pool plus maintenance, housekeeping, and security supervisors without per-seat penalties."
+            description: "Onboard your entire 7-person duty manager pool plus maintenance, housekeeping, and security supervisors under custom per-location pricing with zero per-seat fees."
           },
           {
             title: "Live Camera Proof & GPS Check-In",
@@ -90,15 +90,15 @@ export default function MallAuditSoftware() {
         faqs={[
           {
             question: "How does Audiment pricing work for a single mall vs. a multi-mall portfolio?",
-            answer: "Audiment is free forever for 1 physical location with up to 3 auditor logins and 25 audits per month. Multi-location and full-staff mall deployments use custom flat pricing with unlimited locations, unlimited users, and unlimited monthly audits."
+            answer: "Audiment is free to try, and setup takes just a few minutes. Multi-mall and full-staff deployments use custom per-location quotes with zero per-user fees."
           },
           {
             question: "Can all seven duty managers and outsourced agency supervisors log in?",
-            answer: "Yes. On paid plans, there are zero per-seat fees – you can invite every rotating duty manager plus maintenance, housekeeping, and security leads directly through their mobile browser."
+            answer: "Yes. With zero per-seat fees, you can invite every rotating duty manager plus maintenance, housekeeping, and security leads directly through their mobile browser."
           },
           {
             question: "How does Audiment handle basement DG rooms and parking decks with weak signal?",
-            answer: "Audiment supports offline draft auto-save in the mobile browser so plant room and basement rounds do not get wiped when cellular bars drop, syncing once connectivity returns."
+            answer: "Audiment runs in real time inside a mobile browser and requires an active Wi-Fi or cellular data connection to capture live camera photos and verify GPS coordinates at submission. Offline syncing is not supported."
           },
           {
             question: "Can we audit both common areas and individual food court or retail tenants?",

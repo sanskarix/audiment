@@ -74,7 +74,7 @@ const pricingStructuredData = {
           availability: 'https://schema.org/InStock',
           url: 'https://audiment.in/pricing',
           description:
-            'Free forever plan for 1 location. Includes 1 location, up to 3 auditors, 25 audits per month, 3 custom audit templates, live in-app photo & video proof, and GPS submission verification. No credit card required.',
+            'Audiment is free to try (setup takes just a few minutes) to test live in-app photo proof, GPS verification, and 48-hour CAPAs before scoping a multi-location rollout.',
           eligibleQuantity: {
             '@type': 'QuantitativeValue',
             value: 1,
@@ -119,10 +119,10 @@ const pricingStructuredData = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'Can I use Audiment for free?',
+          name: 'Can I try Audiment for free?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Audiment Free is completely free forever with no credit card required. It is designed for single-location operations to run proof-based audits, capture photo evidence, and verify standards with up to 3 auditors and 25 audits per month.',
+            text: 'Yes. Audiment is free to try, and setup takes just a few minutes so you can test live photo proof and GPS checks before scoping a multi-location plan.',
           },
         },
         {

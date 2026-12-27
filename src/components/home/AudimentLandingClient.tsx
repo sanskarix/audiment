@@ -8,6 +8,7 @@ import { Footer } from '@/components/website/Footer';
 import { Header } from '@/components/website/Header';
 import { FAQSection } from '@/components/website/FAQSection';
 import { IconHover3D } from '@/components/website/icon-3d-hover';
+import { LogosSection } from '@/components/website/LogosSection';
 import { initSmoothScroll } from '@/lib/smoothScroll';
 import { getCalAttributes } from '@/lib/cal';
 
@@ -525,6 +526,9 @@ export default function AudimentLandingClient() {
             </div>
           </div>
         </section>
+
+        {/* ── §2 Client Logos Runner ── */}
+        <LogosSection />
 
         {/* ── §3 Problem Section (Home Page Three Areas style) ── */}
         <section className="intro" id="problem">

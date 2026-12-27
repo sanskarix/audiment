@@ -9,7 +9,12 @@
   --foreground: #181818;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 400;
 }
 
@@ -2147,13 +2152,11 @@ footer.site-footer {
   right: 0;
   width: 1px;
   height: 100%;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 15%,
-    rgba(255, 255, 255, 0.08) 85%,
-    transparent 100%
-  );
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 15%,
+      rgba(255, 255, 255, 0.08) 85%,
+      transparent 100%);
 }
 
 /* Divider on the nav cols (2 & 3) */
@@ -2164,13 +2167,11 @@ footer.site-footer {
   right: 0;
   width: 1px;
   height: 100%;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(255, 255, 255, 0.06) 15%,
-    rgba(255, 255, 255, 0.06) 85%,
-    transparent 100%
-  );
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 15%,
+      rgba(255, 255, 255, 0.06) 85%,
+      transparent 100%);
 }
 
 .footer-col--brand .brand {
@@ -2350,9 +2351,7 @@ footer.site-footer {
   background-clip: initial !important;
   color: transparent !important;
   -webkit-text-stroke: 1.8px #FF5400 !important;
-  filter: drop-shadow(0 0 20px rgba(255, 84, 0, 0.85)) 
-          drop-shadow(0 0 50px rgba(255, 84, 0, 0.55)) 
-          drop-shadow(0 0 90px rgba(255, 84, 0, 0.35)) !important;
+  filter: drop-shadow(0 0 20px rgba(255, 84, 0, 0.85)) drop-shadow(0 0 50px rgba(255, 84, 0, 0.55)) drop-shadow(0 0 90px rgba(255, 84, 0, 0.35)) !important;
   transform: none !important;
   animation: none !important;
 }
@@ -2524,6 +2523,7 @@ footer.site-footer {
 }
 
 @media (max-width: 860px) {
+
   nav,
   .header-actions .aud-desktop-login {
     display: none !important;
@@ -3016,8 +3016,15 @@ summary:active {
 
 /* 4. Subtle Ambient Floating Keyframes */
 @keyframes subtle-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 .animate-subtle-float {
@@ -3025,8 +3032,17 @@ summary:active {
 }
 
 @keyframes subtle-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.88; transform: scale(1.02); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.88;
+    transform: scale(1.02);
+  }
 }
 
 .animate-subtle-pulse {
@@ -3048,12 +3064,16 @@ details p {
 
 /* 6. Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .reveal-on-scroll {
     opacity: 1 !important;
     transform: none !important;
@@ -3176,7 +3196,7 @@ img.mix-blend-multiply,
 .logo-cloud-section {
   position: relative;
   width: 100%;
-  padding: 76px 32px 88px;
+  padding: 44px 32px;
   background-color: var(--paper);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -3189,7 +3209,7 @@ img.mix-blend-multiply,
 }
 
 .logo-cloud-heading {
-  margin: 0 0 44px;
+  margin: 0 0 28px;
   font-size: 18px;
   font-weight: 500;
   color: var(--ink);
@@ -3218,12 +3238,12 @@ img.mix-blend-multiply,
   align-items: center;
   justify-content: center;
   padding: 0 44px;
-  height: 140px;
+  height: 100px;
 }
 
 .logo-cloud-item img {
   width: auto;
-  max-height: 120px;
+  max-height: 152px;
   max-width: 320px;
   object-fit: contain;
   opacity: 0.96;

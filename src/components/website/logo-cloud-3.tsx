@@ -20,44 +20,44 @@ export const clientLogos: Logo[] = [
   {
     src: "/logos/aster.svg",
     alt: "Aster DM Healthcare",
-    width: 84,
-    height: 84,
-    style: { height: "84px", width: "84px" },
+    width: 112,
+    height: 112,
+    style: { height: "112px", width: "112px" },
   },
   {
     src: "/logos/ayatana.svg",
     alt: "Ayatana Resorts",
-    width: 94,
-    height: 94,
-    style: { height: "94px", width: "94px" },
+    width: 124,
+    height: 124,
+    style: { height: "124px", width: "124px" },
   },
   {
     src: "/logos/bw.svg",
     alt: "Best Western",
-    width: 92,
-    height: 92,
-    style: { height: "92px", width: "92px" },
+    width: 122,
+    height: 122,
+    style: { height: "122px", width: "122px" },
   },
   {
     src: "/logos/motherhood.svg",
     alt: "Motherhood Hospitals",
-    width: 100,
-    height: 100,
-    style: { height: "100px", width: "100px" },
+    width: 132,
+    height: 132,
+    style: { height: "132px", width: "132px" },
   },
   {
     src: "/logos/tom-and-chee.svg",
     alt: "Tom & Chee",
-    width: 110,
-    height: 110,
-    style: { height: "110px", width: "110px" },
+    width: 144,
+    height: 144,
+    style: { height: "144px", width: "144px" },
   },
   {
     src: "/logos/vrl.svg",
     alt: "VRL Logistics",
-    width: 94,
-    height: 94,
-    style: { height: "94px", width: "94px" },
+    width: 124,
+    height: 124,
+    style: { height: "124px", width: "124px" },
   },
 ];
 
@@ -101,7 +101,7 @@ export function LogoCloud({ className, logos = clientLogos, ...props }: LogoClou
     <div
       {...props}
       className={cn(
-        "overflow-hidden py-2",
+        "overflow-hidden",
         className
       )}
       style={{

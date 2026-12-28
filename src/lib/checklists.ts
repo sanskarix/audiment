@@ -24,7 +24,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplateSpec[] = [
   {
     slug: 'housekeeping-checklist-template',
     keyword: 'housekeeping checklist template',
-    metaTitle: 'Housekeeping Checklist Template – Interactive & Browser-Run',
+    metaTitle: 'Housekeeping Checklist Template (Browser-Run)',
     metaDescription: 'Use this free housekeeping checklist template across hotels and serviced properties. Enforce live photo room checks and instant maintenance CAPAs.',
     category: 'Hospitality & Rooms',
     heroH1: 'Housekeeping Checklist Template – Room & Turnover Standards',
@@ -58,7 +58,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplateSpec[] = [
   {
     slug: 'cleaning-schedule-template',
     keyword: 'cleaning schedule template',
-    metaTitle: 'Cleaning Schedule Template – Multi-Site Custodial Proof',
+    metaTitle: 'Cleaning Schedule Template for Multi-Site Teams',
     metaDescription: 'Standardize daily, weekly, and deep-clean routines with this interactive cleaning schedule template and optional live photo verification.',
     category: 'Facilities & Janitorial',
     heroH1: 'Cleaning Schedule Template – Daily & Shift Sanitation Proof',
@@ -126,7 +126,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplateSpec[] = [
   {
     slug: 'steritech-inspection-checklist',
     keyword: 'steritech inspection checklist',
-    metaTitle: 'Steritech Inspection Checklist – QSR & Retail Pre-Audit',
+    metaTitle: 'Steritech Inspection Checklist (QSR & Retail)',
     metaDescription: 'Run internal pre-inspections with this interactive Steritech inspection checklist covering temperature safety, cleanliness, and brand standards.',
     category: 'Restaurant & QSR Prep',
     heroH1: 'Steritech Inspection Checklist – Brand & Food Safety Self-Checks',
@@ -159,7 +159,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplateSpec[] = [
   {
     slug: 'store-opening-checklist',
     keyword: 'store opening checklist',
-    metaTitle: 'Store Opening Checklist – Retail Readiness & Photo Proof',
+    metaTitle: 'Store Opening Checklist – Retail Photo Proof',
     metaDescription: 'Keep every retail branch consistent at doors-open with this interactive store opening checklist and browser-based camera verification.',
     category: 'Retail & C-Stores',
     heroH1: 'Store Opening Checklist – Every Branch Ready Before Doors Unlock',
@@ -192,7 +192,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplateSpec[] = [
   {
     slug: 'root-cause-analysis-template',
     keyword: 'root cause analysis template',
-    metaTitle: 'Root Cause Analysis Template – Closed-Loop CAPA Guide',
+    metaTitle: 'Root Cause Analysis Template – CAPA Guide',
     metaDescription: 'Stop repeat audit failures using this interactive root cause analysis template paired with automated 48-hour CAPAs and photo-verified fixes.',
     category: 'Quality & CAPA',
     heroH1: 'Root Cause Analysis Template – Prevent Repeat Audit Failures',

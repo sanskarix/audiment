@@ -35,7 +35,7 @@ const DotBtn: React.FC<{
     return (
       <div className={wrapClass}>
         {inner}
-        <a className={btnClass} href="javascript:void(0);" id={id} {...calAttrs}>{label}</a>
+        <button type="button" className={btnClass} id={id} {...calAttrs}>{label}</button>
       </div>
     );
   }
@@ -189,12 +189,12 @@ export function AudimentCompareDetailClient({
                 <h2>
                   {variant === 'clean' ? (
                     <>
-                      Executive summary <span className="muted">&amp; quick verdict</span>
+                      Audiment vs. {competitor}: <span className="muted">Executive summary &amp; verdict</span>
                     </>
                   ) : (
                     <>
-                      Executive summary<br />
-                      &amp; quick <span className="aud-text-orange">verdict.</span>
+                      Audiment vs. {competitor}<br />
+                      executive <span className="aud-text-orange">verdict.</span>
                     </>
                   )}
                 </h2>
@@ -276,11 +276,11 @@ export function AudimentCompareDetailClient({
                 <h2>
                   {variant === 'clean' ? (
                     <>
-                      What switching <span className="muted">actually looks like</span>
+                      Switching from {competitor}: <span className="muted">what migration looks like</span>
                     </>
                   ) : (
                     <>
-                      What switching<br />
+                      Switching from {competitor}<br />
                       actually <span className="aud-text-orange">looks like.</span>
                     </>
                   )}

@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Checklist Software – Mobile Browser Proof & CAPA',
+  title: 'Audit Checklist Software – Mobile Proof & CAPA',
   description: 'Replace paper checklists with audit checklist software built for mobile browsers: live photo proof blocking gallery uploads, GPS checks, and 48h SLAs.',
   path: '/use-cases/audit-checklist-software',
 })

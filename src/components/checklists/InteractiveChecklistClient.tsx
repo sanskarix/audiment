@@ -61,9 +61,9 @@ export function InteractiveChecklistClient({ spec }: { spec: ChecklistTemplateSp
               <p className="aud-sol-detail-hero-sub">{spec.heroSubheadline}</p>
 
               <div className="actions" style={{ justifyContent: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
-                <a className="button button--orange" href="javascript:void(0);" id="aud-chk-hero-signup" {...cal}>
+                <button type="button" className="button button--orange" id="aud-chk-hero-signup" {...cal}>
                   Try for Free
-                </a>
+                </button>
                 <a className="button" href="#interactive-template" style={{ textDecoration: 'none' }}>
                   Preview Checklist
                 </a>
@@ -75,7 +75,7 @@ export function InteractiveChecklistClient({ spec }: { spec: ChecklistTemplateSp
         <section className="aud-sol-detail-section aud-sol-detail-section--paper" id="interactive-template">
           <div className="aud-inner">
             <div className="aud-sol-detail-head" style={{ marginBottom: 28 }}>
-              <h2>Interactive Browser Checklist Preview</h2>
+              <h2>{spec.heroH1.split(' – ')[0]}: Interactive Browser Preview</h2>
               <p>
                 Click Pass or Fail below to see how Audiment flags critical items and routes automated 48-hour corrective actions.
               </p>
@@ -197,9 +197,9 @@ export function InteractiveChecklistClient({ spec }: { spec: ChecklistTemplateSp
                 </p>
               </div>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <a className="button button--orange" href="javascript:void(0);" {...cal}>
+                <button type="button" className="button button--orange" {...cal}>
                   Try for Free
-                </a>
+                </button>
               </div>
             </div>
           </div>

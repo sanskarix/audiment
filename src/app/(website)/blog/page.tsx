@@ -28,12 +28,13 @@ export const metadata = {
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; c?: string }>;
+  searchParams: Promise<{ q?: string; c?: string; page?: string }>;
 }) {
   const posts = getAllPosts();
   const resolvedSearchParams = await searchParams;
   const searchQuery = resolvedSearchParams?.q || '';
   const categoryQuery = resolvedSearchParams?.c || '';
+  const currentPage = Math.max(1, parseInt(resolvedSearchParams?.page || '1', 10) || 1);
 
   const semanticOrder = [
     'Audit Management',
@@ -61,9 +62,10 @@ export default async function BlogPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
       />
       <AudimentBlogHubClient
-        posts={posts.map(({ content, ...rest }) => ({ ...rest, content: '' }))}
+        posts={posts.map(({ content: _content, ...rest }) => rest)}
         initialCategory={categoryQuery}
         initialSearchQuery={searchQuery}
+        initialPage={currentPage}
         semanticCategories={semanticCategories}
       />
     </>

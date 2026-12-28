@@ -4,7 +4,7 @@ import { CHECKLIST_TEMPLATES } from '@/lib/checklists';
 import { ChecklistsHubClient } from '@/components/checklists/ChecklistsHubClient';
 
 export const metadata = buildPageMeta({
-  title: 'Audit & Inspection Checklist Templates (Interactive)',
+  title: 'Interactive Audit & Inspection Checklists',
   description: 'Preview free inspection and audit checklist templates for housekeeping, cleaning schedules, Ecosure, Steritech, retail opening, and root cause CAPA.',
   path: '/checklists',
   keywords: [

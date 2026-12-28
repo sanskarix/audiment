@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Franchise Audit Software – Brand Standards & Proof',
+  title: 'Franchise Audit Software – Brand Standards',
   description: 'Verify franchisee brand standards in any mobile browser with live camera evidence, GPS presence checks, and automated 48-hour cure-period CAPAs.',
   path: '/solutions/franchise-audit-software',
   keywords: [

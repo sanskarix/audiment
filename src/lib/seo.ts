@@ -51,6 +51,6 @@ export function buildPageMeta({
       description,
       images: [image],
     },
-    ...(noIndex && { robots: { index: false, follow: false } }),
+    ...(noIndex && { robots: { index: false, follow: true } }),
   }
 }

@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Inspection Management Software – Field Proof & CAPA',
+  title: 'Inspection Management Software – Field Proof',
   description: 'Run inspection management software in any mobile browser. Capture live GPS-verified photos, enforce 48-hour corrective actions, and export PDFs.',
   path: '/use-cases/inspection-management-software',
   keywords: [

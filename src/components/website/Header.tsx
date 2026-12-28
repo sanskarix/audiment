@@ -100,26 +100,27 @@ export const Header: React.FC<HeaderProps> = ({
           </Link>
           <Link
             href="/login"
+            rel="nofollow"
             className="mobile-only-login"
             onClick={closeMenu}
           >
             Login
           </Link>
           <div className="mobile-only-cta">
-            <a
+            <button
+              type="button"
               className="button button--orange"
-              href="javascript:void(0);"
               onClick={closeMenu}
               id={`${ctaId}-mobile`}
               {...calAttrs}
             >
               Try for Free
-            </a>
+            </button>
           </div>
         </nav>
 
         <div className="header-actions">
-          <Link href="/login" className="aud-desktop-login">
+          <Link href="/login" rel="nofollow" className="aud-desktop-login">
             Login
           </Link>
           <div className="btn-wrapper btn-wrapper--orange">
@@ -131,14 +132,14 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="line horizontal bottom" />
             <span className="line vertical left" />
             <span className="line vertical right" />
-            <a
+            <button
+              type="button"
               className="button button--orange"
-              href="javascript:void(0);"
               id={ctaId}
               {...calAttrs}
             >
               Try for Free
-            </a>
+            </button>
           </div>
           <button
             type="button"

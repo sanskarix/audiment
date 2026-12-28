@@ -124,7 +124,7 @@ const DotBtn: React.FC<{
     return (
       <div className={wrapClass}>
         {inner}
-        <a className={btnClass} href="javascript:void(0);" id={id} {...calAttrs}>{label}</a>
+        <button type="button" className={btnClass} id={id} {...calAttrs}>{label}</button>
       </div>
     );
   }
@@ -207,7 +207,17 @@ const solutionsData = [
     tags: ['Safety walks', 'Equipment checks', 'Shift handovers'],
     href: '/solutions/manufacturing-audit-software',
     iconKey: 'factory',
-    isWide: true,
+    isWide: false,
+  },
+  {
+    num: '08',
+    category: 'SHOPPING MALLS & CENTERS',
+    title: 'Mall Audit Software',
+    description: 'Standardize fire safety, escalator, food court, and facility rounds across shopping malls and commercial complexes with GPS-verified proof and automated CAPAs.',
+    tags: ['Fire & life safety', 'Food court hygiene', 'Facility rounds'],
+    href: '/solutions/mall-audit-software',
+    iconKey: 'building',
+    isWide: false,
   },
 ];
 

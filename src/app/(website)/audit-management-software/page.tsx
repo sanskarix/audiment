@@ -2,8 +2,8 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Management Software – Live Proof & 48h CAPAs',
-  description: 'Standardize branch operations with lightweight audit management software built for browser execution, live camera proof, GPS checks, and CAPAs.',
+  title: 'Audit Management Software – Live Proof & CAPAs',
+  description: 'Standardize branch operations with lightweight audit management software built for browser execution, live camera proof, GPS checks, and 48h CAPAs.',
   path: '/audit-management-software',
   keywords: [
     'audit management software',
@@ -24,35 +24,43 @@ export default function AuditManagementSoftwarePage() {
       primaryKeyword="audit management software"
       operationalScenario={{
         title: "Replacing disconnected spreadsheets with closed-loop operational control",
-        before: "Regional leads export Excel trackers, store managers send photos in chat groups, and corporate executives never know if critical problems spotted last month were actually fixed – until a customer or regulator finds them.",
-        after: "Every scheduled and unannounced inspection feeds one central ledger. Live camera proof eliminates recycled photos, critical failures auto-assign 48-hour remediation tasks, and leadership benchmarks every region in real time."
+        before: "Regional leads export Excel trackers, store managers send photos in chat groups, and corporate executives never know if critical problems spotted last month were actually fixed – until a customer or regulator finds them. Across 10 to 500+ sites, paper binders and generic forms invite pencil-whipping, recycled gallery photos, and silent operational drift between headquarters visits.",
+        after: "Every scheduled and unannounced inspection feeds one central ledger. Live camera proof eliminates recycled photos, GPS coordinates verify on-site presence, critical failures auto-assign 48-hour remediation tasks with mandatory closure photos, and leadership benchmarks every region in real time."
       }}
       features={[
         {
           title: "Central Blueprint & Window Control",
-          description: "Deploy standardized checklists worldwide with weighted scoring (Low, Medium, Critical) and audit lock windows preventing early off-site completion."
+          description: "Deploy standardized checklists worldwide with weighted scoring (Low, Medium, Critical), conditional follow-up questions, and scheduled audit lock windows that prevent early or off-site completion."
         },
         {
           title: "Non-Spoofable Live Evidence & GPS",
-          description: "Enforce in-app live camera captures (blocking saved gallery uploads), server timestamps, and browser geolocation verification at submission."
+          description: "Enforce in-app live camera captures (blocking saved gallery uploads), tamper-evident server timestamps, and browser geolocation verification at submission so every score reflects physical reality."
         },
         {
           title: "Automated CAPA & Drift Escalation",
-          description: "Convert failed standards automatically into 48-hour remediation tasks requiring closure photos, while flagging branches failing three consecutive rounds."
+          description: "Convert failed standards automatically into 48-hour remediation tasks requiring fresh closure photos, while flagging branches that fail three consecutive audit rounds for immediate regional intervention."
+        },
+        {
+          title: "Immutable Audit Trail & PDF Exports",
+          description: "Preserve complete historical inspection logs, reviewer sign-offs, and before-and-after remediation photos in one searchable archive, with one-click PDF exports for regulators and franchise partners."
         }
       ]}
       benefits={[
         {
           title: "Deploy Across Sites Without IT Projects",
-          description: "Standalone browser architecture means zero ERP integrations, zero MDM provisioning, and zero native app distribution headaches."
+          description: "Standalone browser architecture means zero ERP integrations, zero MDM provisioning, and zero native app distribution headaches—frontline teams start in minutes on any mobile browser."
         },
         {
           title: "Global Compliance Flexibility",
-          description: "Configure templates for HACCP, FDA FSMA, UK EHO, Ecosure/Steritech internal prep, 5S, ISO 9001 floor walks, and internal brand audits."
+          description: "Configure templates for HACCP, FDA FSMA, UK EHO, FSSAI hygiene, Ecosure/Steritech internal prep, 5S, ISO 9001 floor walks, and internal brand standards across every territory."
+        },
+        {
+          title: "Executive Benchmarking & Accountability",
+          description: "Compare districts, store managers, and auditors side-by-side on live operational dashboards to spot recurring failure themes before they become customer complaints or regulatory fines."
         },
         {
           title: "Custom Scalable Pricing",
-          description: "Test free on one branch and scale via custom location-based quotes rather than punishing every new frontline user login."
+          description: "Test free on one branch and scale via custom location-based quotes rather than punishing every new frontline user login with per-seat licensing fees."
         }
       ]}
       faqs={[
@@ -80,6 +88,11 @@ export default function AuditManagementSoftwarePage() {
           question: "Can leadership benchmark stores across multiple regions?",
           answer:
             "Yes. Real-time scorecards rank branches, track overdue CAPAs, and surface three-audit drift warnings across every territory."
+        },
+        {
+          question: "How does Audiment prevent pencil-whipping and fake audit photos?",
+          answer:
+            "Auditors cannot upload old photos from their camera roll. Audiment locks evidence capture to the live browser camera, records server-side timestamps, and logs GPS coordinates upon submission."
         }
       ]}
     />

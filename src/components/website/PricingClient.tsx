@@ -81,7 +81,7 @@ const DotBtn: React.FC<{
     return (
       <div className={wrapClass}>
         {inner}
-        <a className={btnClass} href="javascript:void(0);" id={id} {...calAttrs}>{label}</a>
+        <button type="button" className={btnClass} id={id} {...calAttrs}>{label}</button>
       </div>
     );
   }
@@ -476,9 +476,8 @@ export default function PricingClient() {
             </div>
 
             <div className="prefooter-cta-right">
-              <a
+              <button type="button"
                 className="prefooter-cta-button"
-                href="javascript:void(0);"
                 id="pricing-bottom-free"
                 {...calQuote}
               >
@@ -487,7 +486,7 @@ export default function PricingClient() {
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
-              </a>
+              </button>
             </div>
           </div>
         </section>

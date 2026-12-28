@@ -2,7 +2,7 @@ import { buildPageMeta } from '@/lib/seo';
 import PricingClient from '@/components/website/PricingClient';
 
 export const metadata = buildPageMeta({
-  title: 'Audit Management Software Pricing – Custom Plans',
+  title: 'Audit Management Software Pricing',
   description: 'Audit management software pricing built around your locations – not per-seat penalties. Start free for 1 site or request a custom multi-unit quote.',
   path: '/pricing',
   keywords: [

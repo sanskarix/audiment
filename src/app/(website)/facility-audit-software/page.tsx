@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Facility Audit Software – Live Proof & Maintenance CAPAs',
+  title: 'Facility Audit Software – Live Proof & CAPAs',
   description: 'Standardize facility inspections in any browser with facility audit software built for live photo proof, GPS presence, and 48-hour maintenance CAPAs.',
   path: '/facility-audit-software',
   keywords: [

@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Housekeeping Software – Hotel & Cleaning Photo Proof',
+  title: 'Housekeeping Software – Hotel Photo Proof',
   description: 'Inspect guest rooms, corridors, and commercial cleaning SLAs in any browser with housekeeping software built for live photo proof and CAPAs.',
   path: '/housekeeping-software',
   keywords: [

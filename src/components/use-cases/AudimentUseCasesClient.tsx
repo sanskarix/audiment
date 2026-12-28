@@ -80,7 +80,7 @@ const DotBtn: React.FC<{
     return (
       <div className={wrapClass}>
         {inner}
-        <a className={btnClass} href="javascript:void(0);" id={id} {...calAttrs}>{label}</a>
+        <button type="button" className={btnClass} id={id} {...calAttrs}>{label}</button>
       </div>
     );
   }
@@ -122,6 +122,34 @@ const useCasesData = [
     description: 'Auto-generated tasks with 48-hour SLA deadlines and live photo-proof closure keep every issue on track from detection to resolution.',
     href: '/corrective-action-software',
     iconKey: 'shieldCheck',
+  },
+  {
+    num: '05',
+    title: 'Audit Management Software',
+    description: 'Centralize scheduled and surprise inspections across all branches with weighted scoring, live camera proof, and regional scorecards.',
+    href: '/audit-management-software',
+    iconKey: 'clipboardCheck',
+  },
+  {
+    num: '06',
+    title: 'Audit Trail Software',
+    description: 'Maintain tamper-evident inspection histories with server timestamps, GPS coordinates, and photo-verified remediation records.',
+    href: '/audit-trail-software',
+    iconKey: 'shieldCheck',
+  },
+  {
+    num: '07',
+    title: 'Quality Audit Software',
+    description: 'Standardize floor walks, SOP adherence, and product quality checks across outlets and production lines with instant failure alerts.',
+    href: '/quality-audit-software',
+    iconKey: 'search',
+  },
+  {
+    num: '08',
+    title: 'Layered Process Audits',
+    description: 'Run multi-tier daily, weekly, and monthly verification walks across supervisors and plant leads without spreadsheets or paper binders.',
+    href: '/layered-process-audit-software',
+    iconKey: 'mapPin',
   },
 ];
 

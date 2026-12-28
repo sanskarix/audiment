@@ -101,6 +101,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://audiment.in/fssai-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/healthcare-audit-software', changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://audiment.in/pricing', changeFrequency: 'monthly', priority: 0.8 },
+    // Legal pages
+    { url: 'https://audiment.in/privacy-policy', changeFrequency: 'yearly', priority: 0.3 },
+    { url: 'https://audiment.in/terms-of-service', changeFrequency: 'yearly', priority: 0.3 },
+    { url: 'https://audiment.in/cookie-policy', changeFrequency: 'yearly', priority: 0.3 },
     ...checklistUrls,
     ...docUrls,
     ...blogUrls,

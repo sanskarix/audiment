@@ -78,7 +78,7 @@ const DotBtn: React.FC<{
     return (
       <div className={wrapClass}>
         {inner}
-        <a className={btnClass} href="javascript:void(0);" id={id} {...calAttrs}>{label}</a>
+        <button type="button" className={btnClass} id={id} {...calAttrs}>{label}</button>
       </div>
     );
   }
@@ -106,13 +106,17 @@ export interface BlogHubProps {
   posts: BlogPostItem[];
   initialCategory?: string;
   initialSearchQuery?: string;
+  initialPage?: number;
   semanticCategories: string[];
 }
+
+const POSTS_PER_PAGE = 24;
 
 export function AudimentBlogHubClient({
   posts,
   initialCategory,
   initialSearchQuery = '',
+  initialPage = 1,
   semanticCategories,
 }: BlogHubProps) {
   const cal = getCalAttributes('general');
@@ -193,12 +197,16 @@ export function AudimentBlogHubClient({
     return filteredPosts;
   }, [filteredPosts, featuredPost]);
 
+  const totalPages = Math.max(1, Math.ceil(gridPosts.length / POSTS_PER_PAGE));
+  const safePage = Math.min(Math.max(1, initialPage), totalPages);
+
   const paginatedPosts = useMemo(() => {
     if (searchQuery || selectedCategory !== 'All topics') {
       return gridPosts;
     }
-    return gridPosts.slice(0, visibleCount);
-  }, [gridPosts, searchQuery, selectedCategory, visibleCount]);
+    const start = (safePage - 1) * POSTS_PER_PAGE;
+    return gridPosts.slice(start, start + Math.max(visibleCount, POSTS_PER_PAGE));
+  }, [gridPosts, searchQuery, selectedCategory, visibleCount, safePage]);
 
   const allCategories = ['All topics', ...semanticCategories];
 
@@ -569,24 +577,47 @@ export function AudimentBlogHubClient({
                   ))}
                 </div>
 
-                {/* Load More Button */}
-                {!searchQuery && selectedCategory === 'All topics' && visibleCount < gridPosts.length && (
+                {/* Load More & Crawlable Pagination */}
+                {!searchQuery && selectedCategory === 'All topics' && (
                   <div className="aud-blog-loadmore-row">
-                    <button
-                      type="button"
-                      className="aud-blog-loadmore-btn"
-                      onClick={() => {
-                        setVisibleCount((prev) => prev + 12);
-                        requestAnimationFrame(() => {
-                          lenisRef.current?.resize();
-                        });
-                      }}
-                    >
-                      Load More Articles ({gridPosts.length - visibleCount} remaining)
-                    </button>
+                    {safePage === 1 && visibleCount < gridPosts.length && (
+                      <button
+                        type="button"
+                        className="aud-blog-loadmore-btn"
+                        onClick={() => {
+                          setVisibleCount((prev) => prev + 12);
+                          requestAnimationFrame(() => {
+                            lenisRef.current?.resize();
+                          });
+                        }}
+                      >
+                        Load More Articles ({gridPosts.length - visibleCount} remaining)
+                      </button>
+                    )}
                     <span className="aud-blog-loadmore-count">
-                      Showing {Math.min(visibleCount, gridPosts.length)} of {gridPosts.length} field guides
+                      Page {safePage} of {totalPages} · {gridPosts.length} field guides
                     </span>
+                    {totalPages > 1 && (
+                      <nav aria-label="Blog pagination" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '8px' }}>
+                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                          <Link
+                            key={pageNum}
+                            href={pageNum === 1 ? '/blog' : `/blog?page=${pageNum}`}
+                            style={{
+                              padding: '4px 10px',
+                              borderRadius: '6px',
+                              fontSize: '13px',
+                              border: '1px solid var(--border, #e5e7eb)',
+                              fontWeight: pageNum === safePage ? 700 : 400,
+                              opacity: pageNum === safePage ? 1 : 0.75,
+                              textDecoration: 'none',
+                            }}
+                          >
+                            {pageNum}
+                          </Link>
+                        ))}
+                      </nav>
+                    )}
                   </div>
                 )}
               </>

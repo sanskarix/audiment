@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'SOP Software – Turn Procedures Into Photo-Verified Checks',
+  title: 'SOP Software – Photo-Verified Procedures',
   description: 'Convert static handbooks into daily shift routines with browser-run SOP software enforcing live camera proof, GPS checks, and 48-hour CAPAs.',
   path: '/sop-software',
   keywords: [

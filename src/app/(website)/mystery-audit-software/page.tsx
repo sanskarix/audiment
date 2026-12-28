@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Mystery Audit Software – Live Camera & Hidden Checks',
+  title: 'Mystery Audit Software – Live Camera Checks',
   description: 'Run unannounced mystery audits in any mobile browser with mystery audit software featuring hidden schedules, live camera proof, and GPS stamps.',
   path: '/mystery-audit-software',
   keywords: [

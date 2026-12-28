@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Food Safety Audit Software – HACCP, FDA & Hygiene',
+  title: 'Food Safety Audit Software – HACCP & FDA',
   description: 'Standardize HACCP, FDA, EHO, and FSSAI checks across every kitchen with browser-based food safety audit software, live photos, and 48h CAPAs.',
   path: '/solutions/food-safety-audit-software',
   keywords: [

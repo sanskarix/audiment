@@ -34,7 +34,7 @@ const DotBtn: React.FC<{
     return (
       <div className={wrapClass}>
         {inner}
-        <a className={btnClass} href="javascript:void(0);" id={id} {...calAttrs}>{label}</a>
+        <button type="button" className={btnClass} id={id} {...calAttrs}>{label}</button>
       </div>
     );
   }
@@ -234,7 +234,7 @@ export function AudimentCookieClient() {
                 <h3>Opt Out of Targeted Advertising</h3>
                 <ul>
                   <li>
-                    <a href="http://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
                       Digital Advertising Alliance
                     </a>
                   </li>
@@ -244,7 +244,7 @@ export function AudimentCookieClient() {
                     </a>
                   </li>
                   <li>
-                    <a href="http://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer">
                       European Interactive Digital Advertising Alliance
                     </a>
                   </li>

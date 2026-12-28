@@ -36,7 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPostBySlug(resolvedParams.slug);
   if (!post) return {};
 
-  const displayTitle = post.metaTitle || post.title;
+  const rawTitle = (post.metaTitle || post.title).trim();
+  const displayTitle =
+    !/\baudiment\b/i.test(rawTitle) && rawTitle.length <= 48
+      ? `${rawTitle} | Audiment`
+      : rawTitle;
   const metaTitle = displayTitle;
   const ogImageUrl = resolveOgImageUrl(resolvedParams.slug, post.ogImage);
   const keywords = post.targetKeyword

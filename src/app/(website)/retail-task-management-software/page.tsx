@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Retail Task Management Software – Store Proof & CAPAs',
+  title: 'Retail Task Management Software – Store CAPAs',
   description: 'Verify daily store opening tasks, promo rollouts, and merchandising in any mobile browser with retail task management software + live photo proof.',
   path: '/retail-task-management-software',
   keywords: [

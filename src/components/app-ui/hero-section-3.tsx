@@ -192,6 +192,46 @@ const LogoCloud = () => {
                                     unoptimized
                                 />
                             </div>
+                            <div className="flex h-36 items-center justify-center">
+                                <Image
+                                    className="h-full w-auto max-w-none dark:invert object-contain"
+                                    src="/logos/purmaas.png"
+                                    alt="Purmaas Malls & Hotels Logo"
+                                    height={160}
+                                    width={450}
+                                    unoptimized
+                                />
+                            </div>
+                            <div className="flex h-36 items-center justify-center">
+                                <Image
+                                    className="h-full w-auto max-w-none dark:invert object-contain"
+                                    src="/logos/liceria-malls.png"
+                                    alt="Liceria Malls Logo"
+                                    height={160}
+                                    width={450}
+                                    unoptimized
+                                />
+                            </div>
+                            <div className="flex h-36 items-center justify-center">
+                                <Image
+                                    className="h-full w-auto max-w-none dark:invert object-contain"
+                                    src="/logos/rosa.svg"
+                                    alt="Rosa Logo"
+                                    height={160}
+                                    width={450}
+                                    unoptimized
+                                />
+                            </div>
+                            <div className="flex h-36 items-center justify-center">
+                                <Image
+                                    className="h-full w-auto max-w-none dark:invert object-contain"
+                                    src="/logos/catalyst.svg"
+                                    alt="Catalyst Logo"
+                                    height={160}
+                                    width={450}
+                                    unoptimized
+                                />
+                            </div>
                         </InfiniteSlider>
 
                         <div className="bg-linear-to-r from-background absolute inset-y-0 left-0 w-20"></div>

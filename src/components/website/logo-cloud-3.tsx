@@ -59,6 +59,34 @@ export const clientLogos: Logo[] = [
     height: 124,
     style: { height: "124px", width: "124px" },
   },
+  {
+    src: "/logos/purmaas.png",
+    alt: "Purmaas Malls & Hotels",
+    width: 136,
+    height: 136,
+    style: { height: "136px", width: "136px" },
+  },
+  {
+    src: "/logos/liceria-malls.png",
+    alt: "Liceria Malls",
+    width: 124,
+    height: 124,
+    style: { height: "124px", width: "124px" },
+  },
+  {
+    src: "/logos/rosa.svg",
+    alt: "Rosa",
+    width: 124,
+    height: 124,
+    style: { height: "124px", width: "124px" },
+  },
+  {
+    src: "/logos/catalyst.svg",
+    alt: "Catalyst",
+    width: 124,
+    height: 124,
+    style: { height: "124px", width: "124px" },
+  },
 ];
 
 export const techDemoLogos: Logo[] = [

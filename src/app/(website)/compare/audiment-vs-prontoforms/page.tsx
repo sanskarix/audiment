@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs ProntoForms (TrueContext) | 2026 Comparison',
+  title: 'Audiment vs ProntoForms (TrueContext) | 2027 Comparison',
   description: 'Comparing Audiment vs ProntoForms (TrueContext)? Contrast agile retail & restaurant compliance against complex industrial utility workflows.',
   path: '/compare/audiment-vs-prontoforms',
 })
@@ -13,7 +13,7 @@ export default function CompareProntoforms() {
       path="/compare/audiment-vs-prontoforms"
       competitor="ProntoForms (TrueContext)"
       competitorCategory="Heavy Industrial Field Service & Complex Workflow Automation"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs ProntoForms (TrueContext)"
       heroSubtext="ProntoForms (rebranded as TrueContext) is a complex enterprise mobile workflow engine built for certified field engineers servicing heavy utilities, oilfields, and telecom towers. Audiment is an operational accountability system purpose-built for multi-unit food service, retail, and franchise networks that deploys in days, blocks gallery cheating, and enforces automated 48-hour store CAPAs."
       quickVerdict={{

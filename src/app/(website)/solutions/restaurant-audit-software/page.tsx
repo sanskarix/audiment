@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Restaurant Audit Software – Photo Proof & CAPA',
+  title: 'Restaurant Audit Software in 2027 – Photo Proof & CAPA',
   description: 'Run kitchen, food safety, and shift inspections in any mobile browser with live camera proof, GPS verification, and 48-hour corrective actions.',
   path: '/solutions/restaurant-audit-software',
   keywords: [

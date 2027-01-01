@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MyFieldAudits | 2026 Comparison',
+  title: 'Audiment vs MyFieldAudits | 2027 Comparison',
   description: 'Comparing Audiment vs MyFieldAudits? Contrast modern proof-based retail and restaurant audits against legacy venue & stadium concession assessment tools.',
   path: '/compare/audiment-vs-myfieldaudits',
 })
@@ -13,7 +13,7 @@ export default function CompareMyfieldaudits() {
       path="/compare/audiment-vs-myfieldaudits"
       competitor="MyFieldAudits"
       competitorCategory="Venue, Concession & Hospitality Field Audit Tool"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs MyFieldAudits"
       heroSubtext="MyFieldAudits is a niche inspection tool designed for sports stadiums, convention centers, and event food concessions. Audiment is an operational accountability system purpose-built for multi-unit retail, restaurant, and franchise networks with mandatory live-camera captures, GPS submission gating, and automated 48-hour CAPA SLAs."
       quickVerdict={{

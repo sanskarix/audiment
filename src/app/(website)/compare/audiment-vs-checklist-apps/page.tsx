@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Generic Checklist Apps | Full 2026 Comparison',
+  title: 'Audiment vs Generic Checklist Apps | Full 2027 Comparison',
   description: 'Compare Audiment vs generic checklist apps (Google Forms, Excel, ClickUp, Notion, Trello, Jotform).',
   path: '/compare/audiment-vs-checklist-apps',
 })
@@ -13,7 +13,7 @@ export default function CompareChecklistApps() {
       path="/compare/audiment-vs-checklist-apps"
       competitor="Generic Checklist Apps"
       competitorCategory="Digital Forms, Spreadsheets & Generic Task Apps"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Checklist Apps"
       heroSubtext="Generic checklist apps (Google Forms, Excel, ClickUp, Notion, Trello, Jotform) can collect static questionnaire responses. But multi-location operations require proof-based execution, anti-fraud GPS verification, automated 48-hour CAPA workflows, and cross-store drift analytics that simple forms cannot provide."
       quickVerdict={{

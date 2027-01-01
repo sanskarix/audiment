@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Fastpath | 2026 Comparison',
+  title: 'Audiment vs Fastpath | 2027 Comparison',
   description: 'Comparing Audiment vs Fastpath? Contrast physical frontline store audits & food safety with ERP user access controls, Segregation of Duties (SOD) conflicts.',
   path: '/compare/audiment-vs-fastpath',
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareFastpath() {
       path="/compare/audiment-vs-fastpath"
       competitor="Fastpath"
       competitorCategory="Access Control, Segregation of Duties (SOD) & ERP Security Audit Software"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Fastpath"
       heroSubtext="Fastpath (a Delinea company) is a specialized IT security and audit tool for Segregation of Duties (SOD) and user access controls across ERP systems like SAP, NetSuite, Oracle, and Microsoft Dynamics 365. Audiment is an operational audit platform purpose-built for multi-unit retail, restaurant, and franchise networks to verify daily store standards, food safety, and brand execution."
       quickVerdict={{

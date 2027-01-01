@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Checkbuster | Full 2026 Software Comparison',
+  title: 'Audiment vs Checkbuster | Full 2027 Software Comparison',
   description: 'Evaluating Audiment vs Checkbuster? Compare live-only camera enforcement, GPS submission gating, weighted critical-failure scoring, automated 48-hour CAPA.',
   path: "/compare/audiment-vs-checkbuster",
 })
@@ -13,7 +13,7 @@ export default function CompareCheckbuster() {
       path="/compare/audiment-vs-checkbuster"
       competitor="Checkbuster"
       competitorCategory="Mobile Inspection & Safety Audit Software"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Checkbuster"
       heroSubtext="Checkbuster is a European mobile inspection tool used across facility safety and ISO compliance. Audiment is an operational accountability system purpose-built for multi-location food, retail, and franchise networks, combining live camera verification, GPS submission gating, and automated 48-hour CAPA SLAs."
       quickVerdict={{

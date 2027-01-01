@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MeazureUp | 2026 Comparison',
+  title: 'Audiment vs MeazureUp | 2027 Comparison',
   description: 'Comparing Audiment vs MeazureUp? Contrast unified proof-based auditing against dual-app setups (AuditApp & DailyCheck).',
   path: '/compare/audiment-vs-meazureup',
 })
@@ -13,7 +13,7 @@ export default function CompareMeazureUp() {
       path="/compare/audiment-vs-meazureup"
       competitor="MeazureUp"
       competitorCategory="North American Restaurant & Franchise Assessment Software"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs MeazureUp"
       heroSubtext="MeazureUp is a legacy North American assessment tool split across two separate applications (AuditApp for field visits and DailyCheck for store shift logs). Audiment is a unified operational accountability platform purpose-built for multi-unit restaurant and retail brands that eliminates dual-app friction, restricts camera-roll cheating, and enforces automated 48-hour CAPA SLAs."
       quickVerdict={{

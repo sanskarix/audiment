@@ -13,7 +13,7 @@ export default function CompareSafetyCulture() {
       path="/compare/audiment-vs-safetyculture"
       competitor="SafetyCulture (iAuditor)"
       competitorCategory="Industrial EHS & Workplace Inspection Platform"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs SafetyCulture (iAuditor)"
       heroSubtext="SafetyCulture is a heavy enterprise EHS platform built for industrial safety, construction sites, and mining operations. Audiment is an operational accountability system purpose-built for multi-location restaurants, retail networks, and franchise brands requiring verified ground-truth execution, live photo integrity, and automated SLA corrective actions."
       quickVerdict={{

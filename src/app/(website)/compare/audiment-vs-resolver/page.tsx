@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Resolver | 2026 Comparison',
+  title: 'Audiment vs Resolver | 2027 Comparison',
   description: 'Comparing Audiment vs Resolver? Contrast physical store operational compliance & food safety with enterprise corporate security, shrink investigation.',
   path: '/compare/audiment-vs-resolver',
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareResolver() {
       path="/compare/audiment-vs-resolver"
       competitor="Resolver"
       competitorCategory="Corporate Security, Loss Prevention & Incident Investigation Software"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Resolver"
       heroSubtext="Resolver is an enterprise security and risk platform built for loss prevention directors and corporate investigators managing theft, workplace incidents, and legal evidence. Audiment is an operational accountability system purpose-built for multi-unit retail, restaurant, and franchise operators to verify daily store standards, food safety, and brand compliance."
       quickVerdict={{

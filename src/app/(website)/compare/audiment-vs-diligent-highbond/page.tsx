@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Diligent HighBond | 2026 Comparison',
+  title: 'Audiment vs Diligent HighBond | 2027 Comparison',
   description: 'Comparing Audiment vs Diligent HighBond? Contrast frontline physical store audits & food safety with corporate board governance, SOX 404 workpapers, and ACL.',
   path: '/compare/audiment-vs-diligent-highbond',
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareDiligentHighbond() {
       path="/compare/audiment-vs-diligent-highbond"
       competitor="Diligent HighBond"
       competitorCategory="Enterprise Governance, Risk & Internal Audit (GRC) Platform"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Diligent HighBond"
       heroSubtext="Diligent HighBond (formerly Galvanize / ACL) is an enterprise GRC platform built for corporate boards, internal audit executives, and SOX compliance teams managing audit working papers and risk analytics. Audiment is an agile operational audit platform purpose-built for multi-unit retail, restaurant, and franchise networks to verify daily store standards, food safety, and brand execution."
       quickVerdict={{

@@ -2,7 +2,7 @@ import SeoContentPage from '@/components/seo/SeoContentPage';
 import { buildPageMeta } from '@/lib/seo';
 
 export const metadata = buildPageMeta({
-  title: 'Multi-Location Audit Software – Live Proof & GPS',
+  title: 'Multi-Location Audit Software in 2027 – Live Proof & GPS',
   description:
     'Run browser-based inspections across 5 to 500+ sites with live camera proof, GPS verification, weighted scoring, and automated 48-hour CAPAs.',
   path: '/multi-location-audit-software',

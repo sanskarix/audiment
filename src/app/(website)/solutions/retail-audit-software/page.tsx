@@ -2,7 +2,7 @@ import SolutionPageTemplate from '@/components/solutions/SolutionPageTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Retail Audit Software – Store Merchandising',
+  title: 'Retail Audit Software in 2027 – Store Merchandising',
   description: 'Audit visual merchandising, promos, and store compliance in any mobile browser with live camera proof, GPS verification, and 48-hour CAPAs.',
   path: '/solutions/retail-audit-software',
   keywords: [

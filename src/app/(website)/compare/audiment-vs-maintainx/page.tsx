@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MaintainX | 2026 Comparison',
+  title: 'Audiment vs MaintainX | 2027 Comparison',
   description: 'Comparing Audiment vs MaintainX? Contrast store operational compliance & food safety against equipment maintenance & spare parts tracking.',
   path: '/compare/audiment-vs-maintainx',
 })
@@ -13,7 +13,7 @@ export default function CompareMaintainX() {
       path="/compare/audiment-vs-maintainx"
       competitor="MaintainX"
       competitorCategory="Mobile CMMS, Work Order & Facility Maintenance Platform"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs MaintainX"
       heroSubtext="MaintainX is an industry-leading Computerized Maintenance Management System (CMMS) designed for facilities engineers repairing equipment, logging machine downtime, and managing spare parts. Audiment is an operational accountability system purpose-built for multi-unit food service, retail, and franchise operators to verify frontline standards, hygiene, and brand consistency."
       quickVerdict={{

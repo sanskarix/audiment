@@ -13,7 +13,7 @@ export default function CompareJolt() {
       path="/compare/audiment-vs-jolt"
       competitor="Jolt"
       competitorCategory="Kitchen Task Management & Hardware Platform"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Jolt"
       heroSubtext="Jolt is designed for single-store kitchen operations centered around mounted tablets, Bluetooth temperature probes, and proprietary date label printers. Audiment is a 100% cloud-and-mobile platform built for multi-location operational audits, verified floor execution, and network-wide compliance without hardware overhead."
       quickVerdict={{

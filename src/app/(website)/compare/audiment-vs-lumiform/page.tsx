@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Lumiform | 2026 Comparison',
+  title: 'Audiment vs Lumiform | 2027 Comparison',
   description: 'Comparing Audiment vs Lumiform? Contrast retail & restaurant operational audits against industrial safety inspections.',
   path: '/compare/audiment-vs-lumiform',
 })
@@ -13,7 +13,7 @@ export default function CompareLumiform() {
       path="/compare/audiment-vs-lumiform"
       competitor="Lumiform"
       competitorCategory="Industrial Safety, EHS & Generic Mobile Inspection App"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Lumiform"
       heroSubtext="Lumiform is a Berlin-based mobile inspection tool built primarily for industrial manufacturing plants, warehouse EHS compliance, and quality technicians. Audiment is an operational accountability system purpose-built for multi-unit food service, retail, and franchise networks that replaces per-user seat taxes with flat store pricing, blocks camera-roll cheating, and enforces 48-hour store manager remediation."
       quickVerdict={{

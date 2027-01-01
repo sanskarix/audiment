@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MasterControl | 2026 Comparison',
+  title: 'Audiment vs MasterControl | 2027 Comparison',
   description: 'Comparing Audiment vs MasterControl? Contrast physical store operational compliance & food safety with FDA 21 CFR Part 11 eQMS, cleanroom deviation control.',
   path: '/compare/audiment-vs-mastercontrol',
   noIndex: true,
@@ -15,7 +15,7 @@ export default function CompareMastercontrol() {
       path="/compare/audiment-vs-mastercontrol"
       competitor="MasterControl Quality Excellence"
       competitorCategory="Life Sciences eQMS & Electronic Batch Record (EBR) Software"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs MasterControl Quality Excellence"
       heroSubtext="MasterControl is the premier enterprise eQMS and Electronic Batch Record (EBR) suite for FDA-regulated pharmaceutical manufacturing, medical device plants, and clinical laboratories. Audiment is an agile operational accountability platform purpose-built for multi-unit retail, restaurant, and franchise networks to verify daily store standards, food safety, and brand execution."
       quickVerdict={{

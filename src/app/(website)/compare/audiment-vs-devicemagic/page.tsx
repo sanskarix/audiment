@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs DeviceMagic | Full 2026 Comparison',
+  title: 'Audiment vs DeviceMagic | Full 2027 Comparison',
   description: 'Evaluating Audiment vs DeviceMagic? Compare operational brand standard audits vs generic mobile forms, live camera verification vs gallery uploads, weighted.',
   path: "/compare/audiment-vs-devicemagic",
 })
@@ -13,7 +13,7 @@ export default function CompareDevicemagic() {
       path="/compare/audiment-vs-devicemagic"
       competitor="DeviceMagic"
       competitorCategory="Mobile Forms & Field Data Collection Software"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs DeviceMagic"
       heroSubtext="DeviceMagic (now part of GoFormz) is a general mobile forms and field dispatch tool built for construction and field services. Audiment is an operational accountability system purpose-built for multi-location food, retail, and franchise networks with live camera proof and automated 48-hour CAPA SLAs."
       quickVerdict={{

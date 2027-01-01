@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs LogicGate Risk Cloud | 2026 Comparison',
+  title: 'Audiment vs LogicGate Risk Cloud | 2027 Comparison',
   description: 'Comparing Audiment vs LogicGate Risk Cloud? Contrast frontline physical store audits & food safety with desktop no-code corporate risk modeling and vendor.',
   path: '/compare/audiment-vs-logicgate',
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareLogicgate() {
       path="/compare/audiment-vs-logicgate"
       competitor="LogicGate Risk Cloud"
       competitorCategory="No-Code Corporate GRC & Enterprise Risk Management Suite"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs LogicGate Risk Cloud"
       heroSubtext="LogicGate Risk Cloud is a visual no-code GRC platform for enterprise risk management, cyber risk, and third-party vendor compliance. Audiment is an agile operational audit platform purpose-built for multi-unit retail, restaurant, and franchise networks to verify daily store standards, food safety, and brand execution."
       quickVerdict={{

@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Inspection App – Browser-Run Field Tool',
+  title: 'Inspection App in 2027 – Browser-Run Field Tool',
   description: 'Run mobile inspections without App Store installs. Lightweight browser inspection app with live camera proof, GPS verification, and 48-hour CAPAs.',
   path: '/inspection-app',
   keywords: [

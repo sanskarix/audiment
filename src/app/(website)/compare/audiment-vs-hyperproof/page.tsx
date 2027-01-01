@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Hyperproof | Full 2026 Comparison',
+  title: 'Audiment vs Hyperproof | Full 2027 Comparison',
   description: 'Evaluating Audiment vs Hyperproof? Compare physical frontline store audits vs cloud IT security compliance (SOC 2), live camera proof vs API evidence.',
   path: "/compare/audiment-vs-hyperproof",
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareHyperproof() {
       path="/compare/audiment-vs-hyperproof"
       competitor="Hyperproof"
       competitorCategory="Security Assurance, IT Compliance & Evidence Operations Platform"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Hyperproof"
       heroSubtext="Hyperproof is a security compliance and IT risk platform for SOC 2, ISO 27001, and cloud evidence collection. Audiment is an operational audit platform purpose-built for physical store walk-throughs, food hygiene, and brand standards across multi-location retail and hospitality networks."
       quickVerdict={{

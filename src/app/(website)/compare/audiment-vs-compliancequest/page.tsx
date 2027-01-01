@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs ComplianceQuest | Full 2026 Comparison',
+  title: 'Audiment vs ComplianceQuest | Full 2027 Comparison',
   description: 'Evaluating Audiment vs ComplianceQuest? Compare frontline physical store audits vs Salesforce-native industrial QMS, mobile live camera proof vs complex CRM.',
   path: "/compare/audiment-vs-compliancequest",
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareCompliancequest() {
       path="/compare/audiment-vs-compliancequest"
       competitor="ComplianceQuest"
       competitorCategory="Salesforce-Native Enterprise Quality & Safety Management (EQMS/EHS)"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs ComplianceQuest"
       heroSubtext="ComplianceQuest is a heavy Salesforce-native enterprise QMS and EHS platform for industrial manufacturing, medical devices, and aerospace. Audiment is an operational audit platform purpose-built for physical store walk-throughs, food safety, and brand standards across multi-location retail and hospitality networks."
       quickVerdict={{

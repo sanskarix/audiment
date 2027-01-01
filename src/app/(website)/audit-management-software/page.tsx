@@ -2,7 +2,7 @@ import UseCaseTemplate from '@/components/use-cases/UseCaseTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audit Management Software – Live Proof & CAPAs',
+  title: 'Audit Management Software in 2027 – Live Proof & CAPAs',
   description: 'Standardize branch operations with lightweight audit management software built for browser execution, live camera proof, GPS checks, and 48h CAPAs.',
   path: '/audit-management-software',
   keywords: [

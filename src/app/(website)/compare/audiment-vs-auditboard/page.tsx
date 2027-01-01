@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs AuditBoard | Full 2026 Comparison',
+  title: 'Audiment vs AuditBoard | Full 2027 Comparison',
   description: 'Evaluating Audiment vs AuditBoard? Compare frontline physical store audits vs corporate financial SOX GRC, live camera proof vs desktop testing.',
   path: "/compare/audiment-vs-auditboard",
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareAuditboard() {
       path="/compare/audiment-vs-auditboard"
       competitor="AuditBoard"
       competitorCategory="Enterprise Internal Audit, SOX & GRC Management Platform"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs AuditBoard"
       heroSubtext="AuditBoard is the premier cloud GRC platform for corporate internal audit, SOX financial controls, and enterprise risk management. Audiment is an operational audit platform purpose-built for physical store walk-throughs, food safety, and brand standards across multi-location retail and hospitality networks."
       quickVerdict={{

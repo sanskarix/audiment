@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs QT9 QMS | 2026 Comparison',
+  title: 'Audiment vs QT9 QMS | 2027 Comparison',
   description: 'Comparing Audiment vs QT9 QMS? Contrast frontline physical store audits & food safety with manufacturing ISO 9001/13485 quality systems, tool calibration.',
   path: '/compare/audiment-vs-qt9-qms',
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareQt9Qms() {
       path="/compare/audiment-vs-qt9-qms"
       competitor="QT9 QMS"
       competitorCategory="Manufacturing & Medical Device Quality Management Software (ISO 9001 / ISO 13485)"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs QT9 QMS"
       heroSubtext="QT9 QMS is a dedicated Quality Management System for manufacturing plants, machine shops, and medical device fabricators managing ISO 9001, ISO 13485, and equipment calibration. Audiment is an operational audit platform purpose-built for multi-unit retail, restaurant, and franchise networks to verify daily store standards, food safety, and brand execution."
       quickVerdict={{

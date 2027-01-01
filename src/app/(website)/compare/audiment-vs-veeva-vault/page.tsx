@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Veeva Vault Quality | Full 2026 Comparison',
+  title: 'Audiment vs Veeva Vault Quality | Full 2027 Comparison',
   description: 'Evaluating Audiment vs Veeva Vault Quality? Compare frontline physical store audits vs pharmaceutical GxP eQMS, mobile live camera proof vs clinical batch.',
   path: "/compare/audiment-vs-veeva-vault",
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareVeevaVault() {
       path="/compare/audiment-vs-veeva-vault"
       competitor="Veeva Vault Quality"
       competitorCategory="Life Sciences & Pharmaceutical Enterprise QMS"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Veeva Vault Quality"
       heroSubtext="Veeva Vault Quality is the global enterprise standard for pharmaceutical, biotech, and clinical manufacturing GxP compliance. Audiment is an operational audit platform purpose-built for physical store walk-throughs, food safety, and brand standards across multi-location retail and hospitality networks."
       quickVerdict={{

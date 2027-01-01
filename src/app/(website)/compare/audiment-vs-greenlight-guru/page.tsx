@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Greenlight Guru | Full 2026 Comparison',
+  title: 'Audiment vs Greenlight Guru | Full 2027 Comparison',
   description: 'Evaluating Audiment vs Greenlight Guru? Compare frontline physical store audits vs MedTech FDA medical device eQMS, mobile live camera proof vs Design.',
   path: "/compare/audiment-vs-greenlight-guru",
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareGreenlightGuru() {
       path="/compare/audiment-vs-greenlight-guru"
       competitor="Greenlight Guru"
       competitorCategory="MedTech Quality Management System (eQMS)"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Greenlight Guru"
       heroSubtext="Greenlight Guru is the market-leading eQMS built exclusively for medical device companies managing FDA 21 CFR Part 820 and ISO 13485. Audiment is an operational audit platform purpose-built for physical store walk-throughs, food safety, and brand standards across multi-location retail and hospitality networks."
       quickVerdict={{

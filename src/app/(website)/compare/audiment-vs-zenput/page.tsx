@@ -13,7 +13,7 @@ export default function CompareZenput() {
       path="/compare/audiment-vs-zenput"
       competitor="Zenput (Crunchtime)"
       competitorCategory="Enterprise Restaurant Operations & Task Management Suite"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Zenput (Crunchtime)"
       heroSubtext="Zenput is an enterprise restaurant operations platform bundled within the Crunchtime back-office suite. Audiment provides an agile, standalone audit execution and verification system built for rapid 1-2 week deployment, regional compliance (HACCP/FDA/FSSAI), live-camera evidence integrity, and ground-level accountability."
       quickVerdict={{

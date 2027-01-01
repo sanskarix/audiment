@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs MetricStream | 2026 Comparison',
+  title: 'Audiment vs MetricStream | 2027 Comparison',
   description: 'Comparing Audiment vs MetricStream? Contrast frontline physical store audits & food safety with Fortune 500 corporate GRC, Basel III risk modeling.',
   path: '/compare/audiment-vs-metricstream',
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareMetricstream() {
       path="/compare/audiment-vs-metricstream"
       competitor="MetricStream"
       competitorCategory="Enterprise Integrated Risk Management (IRM) & Corporate GRC Platform"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs MetricStream"
       heroSubtext="MetricStream is an enterprise Integrated Risk Management (IRM) suite designed for global banks, energy conglomerates, and corporate compliance departments managing enterprise risk and board oversight. Audiment is an agile operational accountability platform purpose-built for multi-unit retail, restaurant, and franchise networks to verify daily store standards, food safety, and brand execution."
       quickVerdict={{

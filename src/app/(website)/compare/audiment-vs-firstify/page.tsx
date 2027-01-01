@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Firstify (Intellect QMS) | 2026 Comparison',
+  title: 'Audiment vs Firstify (Intellect QMS) | 2027 Comparison',
   description: 'Comparing Audiment vs Firstify (formerly Intellect)? Contrast frontline commercial store compliance against heavy factory ISO 9001/14001 document control.',
   path: '/compare/audiment-vs-firstify',
   noIndex: true,
@@ -14,7 +14,7 @@ export default function CompareFirstify() {
       path="/compare/audiment-vs-firstify"
       competitor="Firstify (formerly Intellect)"
       competitorCategory="Industrial Manufacturing QMS & ISO Document Control Platform"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Firstify (formerly Intellect)"
       heroSubtext="Firstify (formerly Intellect QMS) is an enterprise Quality Management System designed for industrial manufacturing plants managing ISO 9001, document revision control, and engineering change orders (ECOs). Audiment is an operational audit platform purpose-built for physical store walk-throughs, food safety, and brand standards across multi-location retail and hospitality networks."
       quickVerdict={{

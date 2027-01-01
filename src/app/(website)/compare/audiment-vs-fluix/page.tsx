@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Fluix | Full 2026 Comparison',
+  title: 'Audiment vs Fluix | Full 2027 Comparison',
   description: 'Evaluating Audiment vs Fluix? Compare dynamic proof-based audit execution vs static PDF form routing, live camera verification vs gallery uploads, automated.',
   path: "/compare/audiment-vs-fluix",
 })
@@ -13,7 +13,7 @@ export default function CompareFluix() {
       path="/compare/audiment-vs-fluix"
       competitor="Fluix"
       competitorCategory="Mobile Document Workflow & PDF Field Form Automation"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Fluix"
       heroSubtext="Fluix is a document-centric mobile workflow tool for filling, signing, and routing PDF forms in construction and aviation. Audiment is an operational audit and compliance platform purpose-built for multi-location food, retail, and franchise networks with live camera proof and automated 48-hour CAPA SLAs."
       quickVerdict={{

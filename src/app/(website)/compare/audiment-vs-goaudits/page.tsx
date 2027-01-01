@@ -13,7 +13,7 @@ export default function CompareGoAudits() {
       path="/compare/audiment-vs-goaudits"
       competitor="GoAudits"
       competitorCategory="Mobile Inspection & PDF Checklist Tool"
-      lastUpdated="October 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs GoAudits"
       heroSubtext="GoAudits is a digital checklist and PDF reporting tool designed to replace paper clipboards. If you manage 10 to 500+ locations and need verified ground execution, automated 48-hour CAPA SLAs, weighted critical-failure math, and multi-branch operational drift analytics, here is an objective side-by-side breakdown."
       quickVerdict={{

@@ -2,7 +2,7 @@ import CompareTemplate from '@/components/compare/CompareTemplate'
 import { buildPageMeta } from '@/lib/seo'
 
 export const metadata = buildPageMeta({
-  title: 'Audiment vs Form.com (Diversified Logix) | 2026 Comparison',
+  title: 'Audiment vs Form.com (Diversified Logix) | 2027 Comparison',
   description: 'Comparing Audiment vs Form.com? Contrast agile store operational audits with 2-week rollout against heavy enterprise form engines requiring multi-month IT.',
   path: '/compare/audiment-vs-form-com',
 })
@@ -13,7 +13,7 @@ export default function CompareFormCom() {
       path="/compare/audiment-vs-form-com"
       competitor="Form.com (Diversified Logix)"
       competitorCategory="Enterprise Mobile Form Automation & Custom Workflow Platform"
-      lastUpdated="November 2026"
+      lastUpdated="January 2027"
       heroH1="Audiment vs Form.com (Diversified Logix)"
       heroSubtext="Form.com (by Diversified Logix) is a legacy enterprise mobile form engine designed for massive IT data-collection projects that frequently require multi-month custom consulting engagements. Audiment is an agile operational audit and compliance platform purpose-built for multi-unit food, retail, and franchise networks that deploys in days with zero coding."
       quickVerdict={{

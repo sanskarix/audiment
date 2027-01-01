@@ -1,35 +1,50 @@
 ---
 title: "DG Diesel Log Sheet App: Stop Fuel Drift & Fake Readings"
 metaTitle: "DG Diesel Log Sheet App for Malls & Commercial Buildings"
-description: "Replace paper generator registers with a dg diesel log sheet app featuring live gauge photos, offline basement sync, and AMF panel checks."
-date: "2026-12-20"
+description: "Replace paper generator registers with a dg diesel log sheet app featuring live gauge photos, AMF panel checks, GPS timestamps, and CAM cost tracking."
+date: "2027-01-01"
 author: "Audiment Team"
 category: "Facility Management"
-tags: ["dg diesel log sheet app", "generator checklist", "energy management", "CAM cost", "mall utilities", "offline inspection"]
+tags: ["dg diesel log sheet app", "generator checklist", "energy management", "CAM cost", "mall utilities", "browser audit"]
 targetKeyword: "dg diesel log sheet app"
 heroImage: "/images/audittrail.webp"
 heroImageAlt: "Immutable photo-verified generator fuel and utility audit trail"
 featured: false
 ---
 
-A dg diesel log sheet app stops fuel siphoning, backdated readings, and missed generator checks inside commercial malls and office towers. Handwritten registers sitting inside basement DG yards make it easy for operators to invent numbers without checking the fuel gauge.
+A **dg diesel log sheet app** stops fuel siphoning, backdated readings, and missed generator checks inside commercial malls, hospitals, and office towers. Handwritten registers sitting inside basement DG yards make it easy for operators to copy yesterday's numbers from the control room without ever checking the tank gauge, leaving you blind until the grid drops and the chiller plant stalls.
 
-Running backup generators on paper logs is like leaving a cash register open with no receipt tape. You only discover the shortage when the grid drops and the chiller plant stalls.
+Audiment runs 100% in any Android or iOS browser without App Store downloads or MDM setup. An active Wi-Fi or cellular connection is required at submission so live gauge photos, server timestamps, and GPS coordinates capture in real time (offline syncing is not supported).
 
-> **Verify DG fuel and plant rooms with live photos:** Replace paper generator logs across rotating shifts in [Audiment Mall Audit Software](/solutions/mall-audit-software), free for 1 location.
+> **Verify DG fuel and plant rooms with live photos:** Replace paper generator logs across rotating shifts in [Audiment Mall Audit Software](/solutions/mall-audit-software) with unlimited technician logins and custom per-location pricing.
+
+---
 
 ## Why Do Paper DG Fuel Registers Leak Money?
 
-Backup diesel generators consume high-value fuel that disappears quietly during night shifts or delivery top-ups. Across malls and commercial properties, paper logs fail in four ways:
+Backup diesel generators burn high-value fuel that disappears quietly during night shifts or bulk tanker top-ups. Across malls and commercial properties, paper registers break down in four specific ways:
 
-1. **Phantom readings:** Night operators copy yesterday's tank level while sitting in the air-conditioned control room.
-2. **Delivery short-counts:** Without timestamped before-and-after gauge photos, diesel tanker refills go unverified.
-3. **Hidden battery faults:** Dead starter batteries or low coolant stay invisible until a power cut hits during peak weekend hours.
-4. **Lost audit history:** Grease-stained notebooks cannot be searched across shifts when monthly CAM bills spike.
+1. **Phantom readings:** Night operators copy yesterday's tank level from the air-conditioned control room instead of walking to the DG yard.
+2. **Delivery short-counts:** Without timestamped before-and-after gauge photos paired with the vendor challan, partial diesel deliveries go unchallenged.
+3. **Hidden battery and coolant faults:** Dead starter batteries, clogged filters, or low coolant stay invisible until a power cut hits during peak weekend hours.
+4. **Unsearchable audit history:** Grease-stained notebooks cannot be compared across shifts when monthly Common Area Maintenance (CAM) energy bills spike.
+
+---
+
+## How to Audit Every Diesel Tanker Delivery Step-by-Step
+
+The highest fuel variance happens during bulk refills, not normal running hours. Standardize tanker receiving inside your digital log sheet with four mandatory steps:
+
+1. **Pre-delivery gauge photo:** The shift supervisor captures a live, gallery-locked photo of the bulk tank level gauge or dipstick and logs the opening litre reading before the hose connects.
+2. **Flow-meter and challan capture:** Photograph the tanker's sealed meter reading and the delivery invoice together.
+3. **Post-delivery gauge photo:** Take a second live photo 10 minutes after pumping finishes so foam settles and the actual net litre increase is documented.
+4. **Automatic variance flag:** If `Closing Litres - Opening Litres` falls short of the invoiced volume, the checklist flags a critical variance and assigns a review task to the chief engineer with a 48-hour SLA.
+
+---
 
 ## What Should Every Daily DG and Utility Round Capture?
 
-Combine morning readiness fuel checks with evening closing meter reads inside one structured digital template.
+Combine morning readiness fuel checks with evening closing meter reads inside one structured template:
 
 <div className="my-8 overflow-x-auto border border-[#e8e8e8]">
   <table className="w-full min-w-[660px] border-collapse text-left text-sm">
@@ -48,11 +63,11 @@ Combine morning readiness fuel checks with evening closing meter reads inside on
       </tr>
       <tr className="hover:bg-muted/30 transition-colors">
         <td className="p-4 border-b border-border font-medium text-foreground">DG Engine Health</td>
-        <td className="p-4 border-b border-border text-muted-foreground">Battery voltage, coolant level, lube oil, zero hose leaks</td>
+        <td className="p-4 border-b border-border text-muted-foreground">Battery voltage (24V/12V), coolant level, lube oil, zero hose leaks</td>
         <td className="p-4 border-b border-border text-muted-foreground">Live photo of control panel</td>
       </tr>
       <tr className="hover:bg-muted/30 transition-colors">
-        <td className="p-4 border-b border-border font-medium text-foreground">AMF & Transformer</td>
+        <td className="p-4 border-b border-border font-medium text-foreground">AMF &amp; Transformer</td>
         <td className="p-4 border-b border-border text-muted-foreground">Auto-mode active, zero fault alarms, winding temperature</td>
         <td className="p-4 border-b border-border text-muted-foreground">Live photo of LED display</td>
       </tr>
@@ -62,7 +77,7 @@ Combine morning readiness fuel checks with evening closing meter reads inside on
         <td className="p-4 border-b border-border text-muted-foreground">Live photo of pressure gauge</td>
       </tr>
       <tr className="hover:bg-muted/30 transition-colors">
-        <td className="p-4 border-b border-border font-medium text-foreground">Water & STP/WTP</td>
+        <td className="p-4 border-b border-border font-medium text-foreground">Water &amp; STP/WTP</td>
         <td className="p-4 border-b border-border text-muted-foreground">Raw, domestic, and fire reserve tank levels</td>
         <td className="p-4 border-b border-border text-muted-foreground">Live level indicator photo</td>
       </tr>
@@ -70,25 +85,31 @@ Combine morning readiness fuel checks with evening closing meter reads inside on
   </table>
 </div>
 
-## How Does Utility Logging Tie Directly to CAM Cost Savings?
+---
+
+## How Utility Logging Ties Directly to CAM Cost Savings
 
 Diesel is only part of the utility bill. Technical frameworks from India's [Bureau of Energy Efficiency (BEE)](https://beeindia.gov.in/) and [TERI](https://www.teriin.org/) show HVAC takes 50% to 60% of a mall's total electricity load, and lighting adds another 20% to 30%.
 
 Large malls routinely pay Rs. 1 crore to Rs. 2 crore monthly on HT tariffs, flowing straight into tenant Common Area Maintenance (CAM) charges. Structured energy audits and tighter shutdown discipline can cut baseline consumption by 30% to 50%.
 
-Pairing morning DG/meter checks with a strict 9 PM chiller, AHU, and lighting shutdown log catches overnight drift the next morning instead of at month-end billing.
+Pairing morning DG and kWh meter checks with a strict 9 PM chiller, AHU, and lighting shutdown log catches overnight equipment drift the next morning instead of at month-end billing.
 
-## Why Live Camera Locks and Active Connectivity Matter in Plant Rooms
+---
 
-Audiment runs directly in any smartphone browser and requires an active Wi-Fi or cellular connection so live gauge photos, timestamps, and GPS coordinates verify at submission (offline syncing is not supported).
+## Live Camera Locks and Active Connectivity in Plant Rooms
 
-Gallery uploads stay blocked so nobody can reuse an old full-tank photo, and critical low-fuel or fault alerts open tracked [corrective actions](/platform/corrective-actions) immediately.
+Because Audiment runs in a mobile browser and requires an active Wi-Fi or cellular connection at submission, gallery uploads stay blocked so nobody can reuse an old full-tank photo. Each submission logs a server timestamp and browser GPS coordinates, and critical low-fuel or fault alerts open tracked [corrective actions](/platform/corrective-actions) immediately.
+
+For underground DG rooms with weak mobile reception, place a low-cost Wi-Fi access point near the plant room door so technicians capture live gauge photos and submit on the spot.
+
+---
 
 ## Frequently Asked Questions
 
 <details>
 <summary><strong>How does a digital generator log prevent diesel theft?</strong></summary>
-<p>Requiring a live, gallery-locked photo of the fuel gauge at shift handover and after every tanker delivery stops backdated entries and exposes unexplained level drops between shifts.</p>
+<p>Requiring a live, gallery-locked photo of the fuel gauge at shift handover and before and after every tanker delivery stops backdated entries and exposes unexplained level drops between shifts.</p>
 </details>
 
 <details>
@@ -118,7 +139,7 @@ Gallery uploads stay blocked so nobody can reuse an old full-tank photo, and cri
           "name": "How does a digital generator log prevent diesel theft?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Requiring a live, gallery-locked photo of the fuel gauge at shift handover and after every tanker delivery stops backdated entries and exposes unexplained level drops between shifts."
+            "text": "Requiring a live, gallery-locked photo of the fuel gauge at shift handover and before and after every tanker delivery stops backdated entries and exposes unexplained level drops between shifts."
           }
         },
         {
@@ -153,9 +174,9 @@ Gallery uploads stay blocked so nobody can reuse an old full-tank photo, and cri
 ---
 
 **Related reading:**
-- [Mall Inspection Checklist: Readiness, Shift & Closing Audits](/blog/mall-inspection-checklist)
-- [Mall Duty Manager Checklist: Shift Handovers & Vendor SLAs](/blog/mall-duty-manager-checklist)
+- [Mall Inspection Checklist: Readiness, Shift &amp; Closing Audits](/blog/mall-inspection-checklist)
+- [Mall Duty Manager Checklist: Shift Handovers &amp; Vendor SLAs](/blog/mall-duty-manager-checklist)
 - [Shopping Mall Audit Software: What Operations Teams Need](/blog/shopping-mall-audit-software)
 - [Audiment Mall Audit Software](/solutions/mall-audit-software)
 
-Stop guessing how much diesel and power slipped overnight. [Start free on Audiment](/signup).
+Audiment is free to try, and setup takes just a few minutes. [See pricing and book a walkthrough](/pricing).

@@ -49,7 +49,7 @@ export default function CompareTemplate({
   heroH1,
   heroSubtext,
   quickVerdict,
-  lastUpdated = 'October 2026',
+  lastUpdated = 'January 2027',
   competitorCategory,
   whereAudimentWins,
   whoShouldChooseCompetitor,
@@ -118,7 +118,7 @@ export default function CompareTemplate({
       `Evaluating ${competitor}? Here's a practical comparison focused on operational outcomes, rollout realities, and how each platform handles accountability.`,
     inLanguage: 'en-US',
     datePublished: '2025-01-15T00:00:00+05:30',
-    dateModified: '2026-10-22T00:00:00+05:30',
+    dateModified: '2027-01-01T00:00:00+05:30',
     isPartOf: {
       '@id': 'https://audiment.in/#website',
     },

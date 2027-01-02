@@ -13,12 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
   
-  const blogUrls = posts.map(post => ({
-    url: `https://audiment.in/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
+  const blogUrls = posts
+    .filter(post => !post.noIndex)
+    .map(post => ({
+      url: `https://audiment.in/blog/${post.slug}`,
+      lastModified: new Date(post.dateModified || post.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }))
 
   const docUrls = docs.map(doc => ({
     url: `https://audiment.in/docs/${doc.slug}`,

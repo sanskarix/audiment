@@ -68,6 +68,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [ogImageUrl],
     },
     keywords,
+    ...(post.noIndex && { robots: { index: false, follow: true } }),
   };
 }
 

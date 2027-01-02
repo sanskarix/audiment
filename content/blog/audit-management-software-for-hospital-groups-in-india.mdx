@@ -77,18 +77,15 @@ Audiment enforces tamper-proof waste compliance:
 
 ---
 
-## How Does the Software Operate in Shielded Basements and Operation Theatres?
+## How Does Connectivity Work in Shielded Basements and Operation Theatres?
 
-**The software operates in shielded basements and operation theatres by using a resilient offline-first architecture that stores audit data, sensor logs, and encrypted photos locally on mobile devices without freezing, syncing automatically when Wi-Fi is restored.**
+**Shielded operation theatres and deep concrete basements can block cellular and Wi-Fi signals. For zero-signal rooms, hospitals need a native offline-first audit app; for connected wards, clinics, and corridors with Wi-Fi or cellular coverage, browser-based platforms like Audiment run live with zero app installs.**
 
-Modern hospitals present extreme connectivity challenges. Operation theatres (OTs) are lined with copper shielding or lead-lined walls for radiation protection, and central plant rooms, oxygen manifold stations, and morgues are situated deep underground with zero cellular reception.
+Modern hospitals present two different connectivity environments:
+* **Connected Floors & Nursing Stations:** Browser-based tools like Audiment stream live camera photos (gallery uploads blocked) and record browser GPS coordinates and server timestamps at submission over hospital Wi-Fi or cellular data.
+* **Zero-Signal Shielded Zones:** Lead-lined imaging rooms, copper-shielded OTs, and subterranean plant rooms without Wi-Fi require native offline-first apps rather than browser-only platforms (Audiment does not support offline syncing).
 
-Audiment provides uninterrupted healthcare fieldwork:
-* **Zero Disconnection Friction:** Auditors complete 80-question OT readiness checklists, record HEPA filter manometer pressure readouts, and photograph surgical scrub stations completely offline.
-* **Local Data Encryption:** In-progress audit logs and device metadata are stored securely in local device memory, protected by AES-256 encryption.
-* **Background Cloud Sync:** The moment the nurse or facility technician steps out of the OT suite into a connected nursing station corridor, the platform synchronizes all records and generates maintenance tickets in the background.
-
-To evaluate offline technology in healthcare environments, review [hospital facility audit software that works in basements and OTs with weak signal](/blog/best-inspection-checklist-apps).
+To evaluate connectivity trade-offs in healthcare, compare [hospital & healthcare inspection software](/blog/best-hospital-healthcare-inspection-software) or [clinic inspection checklist apps](/blog/clinic-inspection-checklist-app).
 
 ---
 

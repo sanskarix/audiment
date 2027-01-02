@@ -100,7 +100,7 @@ export function AudimentCompareDetailClient({
   heroH1,
   heroSubtext,
   quickVerdict,
-  lastUpdated = 'October 2026',
+  lastUpdated = 'January 2027',
   whereAudimentWins,
   whoShouldChooseCompetitor,
   migrationReality,

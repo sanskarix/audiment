@@ -740,7 +740,7 @@ export function AudimentCompareClient() {
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{ marginBottom: '36px' }}>
               <span style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--orange)', display: 'block', marginBottom: '8px' }}>
-                Industry Evaluations • 2026 Editions
+                Industry Evaluations • 2027 Editions
               </span>
               <h2 style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.03em', color: 'var(--ink)', margin: '0 0 12px' }}>
                 Industry-Specific Audit Software Guides

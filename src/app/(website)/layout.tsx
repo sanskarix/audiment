@@ -36,6 +36,7 @@ const organizationSchema = {
   "description": "Audit management software for multi-location businesses. Run proof-based audits with corrective action tracking across every location.",
   "foundingDate": "2024",
   "legalName": "Asellus LLP",
+  "areaServed": "Worldwide",
   "email": "hello@audiment.in",
   "sameAs": [
     "https://www.linkedin.com/company/audiment",

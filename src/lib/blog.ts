@@ -22,6 +22,7 @@ export interface BlogPost {
   tldr?: string
   readingTime: string
   featured: boolean
+  noIndex?: boolean
   content: string
 }
 
@@ -50,6 +51,7 @@ function parsePostFile(slug: string, fileContents: string): BlogPost {
     tldr: data.tldr || data.quickAnswer || data.quick_answer || undefined,
     readingTime: stats.text,
     featured: data.featured || false,
+    noIndex: Boolean(data.noIndex || data.noindex),
     content,
   }
 }

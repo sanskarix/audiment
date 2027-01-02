@@ -30,7 +30,7 @@ export default async function BlogPage({
 }: {
   searchParams: Promise<{ q?: string; c?: string; page?: string }>;
 }) {
-  const posts = getAllPosts();
+  const posts = getAllPosts().filter((p) => !p.noIndex);
   const resolvedSearchParams = await searchParams;
   const searchQuery = resolvedSearchParams?.q || '';
   const categoryQuery = resolvedSearchParams?.c || '';
